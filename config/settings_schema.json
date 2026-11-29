@@ -490,6 +490,13 @@
     "name": "Cart",
     "settings": [
       {
+        "type": "checkbox",
+        "id": "use_gift_options_plus",
+        "label": "Gift Options Plusを使用する",
+        "info": "カートにギフトオプションのアプリブロックを設置した場合に有効にします。",
+        "default": false
+      },
+      {
         "type": "select",
         "id": "cart_type",
         "label": "Cart type",

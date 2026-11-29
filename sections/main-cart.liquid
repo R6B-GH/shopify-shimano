@@ -1,4 +1,7 @@
-<section>
+{%- if settings.use_gift_options_plus -%}
+  <script src="{{ 'c_cart-actions.js' | asset_url }}" defer></script>
+{%- endif -%}
+<section data-cart-section="{{ section.id }}" data-item-count="{{ cart.item_count }}">
   <div class="container container--medium">
     {%- if cart.item_count > 0 -%}
       <div class="page-header">
@@ -231,6 +234,9 @@
                           %}
 
                           {%- capture quantity_selector_inner -%}
+                            {%- if settings.use_gift_options_plus and line_item.product.handle == 'gift-wrapping' -%}
+                              <span>{{ line_item.quantity }}</span>
+                            {%- else -%}
                             <div class="quantity-selector quantity-selector--small">
                               <a href="{{ routes.cart_change_url }}?quantity={{ line_item.quantity | minus: line_item.variant.quantity_rule.increment | at_least: line_item.variant.quantity_rule.min }}&line={{ forloop.index }}" class="quantity-selector__button" aria-label="{{ 'cart.general.decrease_quantity' | t | escape }}" data-no-instant>
                                 {% render 'icon' with 'minus' %}
@@ -254,6 +260,8 @@
                                 </span>
                               {%- endif -%}
                             </div>
+
+                            {%- endif -%}
 
                             <a href="{{ line_item.url_to_remove }}" class="line-item__remove-button link text--subdued text--xxsmall hidden-tablet-and-up" data-no-instant>{{ 'cart.general.remove' | t }}</a>
                             <a href="{{ line_item.url_to_remove }}" class="line-item__remove-button link text--subdued text--xsmall hidden-phone" data-no-instant>{{ 'cart.general.remove' | t }}</a>
@@ -349,7 +357,7 @@
                 {%- for block in section.blocks -%}
                   {%- case block.type -%}
                     {%- when 'totals' -%}
-                      <div class="cart__recap-block" {{ block.shopify_attributes }}>
+                      <div class="cart__recap-block" data-cart-totals aria-live="polite" {{ block.shopify_attributes }}>
                         <div class="cart__total-container">
                           <span class="heading h6">{{ 'cart.general.total' | t }}</span>
                           <span class="heading h6">{{ cart.total_price | money_with_currency }}</span>

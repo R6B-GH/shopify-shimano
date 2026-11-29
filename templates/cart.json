@@ -19,9 +19,20 @@
         "order_note": {
           "type": "order_note",
           "settings": {}
+        },
+        "gift_options_widget_app_block_4JMmMW": {
+          "type": "shopify://apps/gift-options/blocks/widget-app-block/ba590770-f4d9-482b-99e1-ba3dfe8ede5a",
+          "settings": {
+            "label": "ギフトラッピング",
+            "product": "",
+            "override_settings": false,
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
         }
       },
       "block_order": [
+        "gift_options_widget_app_block_4JMmMW",
         "totals",
         "order_note"
       ],

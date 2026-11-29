@@ -8,6 +8,7 @@
   引数:
     context : 'drawer' | 'page'
 {%- endcomment -%}
+{%- unless settings.use_gift_options_plus -%}
 {%- assign wrap_product = all_products['gift-wrapping'] -%}
 {%- if wrap_product != blank and wrap_product.available -%}
   {%- liquid
@@ -45,3 +46,4 @@
     </c-gift-wrapping>
   {%- endif -%}
 {%- endif -%}
+{%- endunless -%}
