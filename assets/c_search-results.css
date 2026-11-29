@@ -127,8 +127,9 @@ html.c_catalog-drawer-open { overflow: hidden; }
 #snize_results.snize-mobile-design .snize-main-panel > .snize-main-panel-dropdown { grid-area: 1 / 3; max-width: 110px !important; }
 #snize_results.snize-mobile-design .snize-main-panel > .c_catalog-view { grid-area: 1 / 4; }
 #snize_results.snize-mobile-design .snize-main-panel > :is(.snize-selected-filters-container,.snize-main-panel-controls) { grid-column: 1 / -1; }
-#snize_results.snize-mobile-design .snize-main-panel .snize-main-panel-dropdown-button { box-sizing: border-box; padding: 2px 16px 2px 3px !important; }
-#snize_results.snize-mobile-design .snize-main-panel .snize-main-panel-dropdown-button span { width: auto !important; max-width: 100%; font-size: 11px; }
+#snize_results.snize-mobile-design .snize-main-panel .snize-main-panel-dropdown-button { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important;
+  padding: 2px 15px 2px 3px !important; font-size: 11px !important; }
+#snize_results.snize-mobile-design .snize-main-panel .snize-main-panel-dropdown-button span { width: auto !important; max-width: 100%; font-size: 11px !important; }
 
 /* Keep the toolbar inside the same content edges as the product grid. */
 #snize_results.snize .snize-horizontal-wrapper {
@@ -156,8 +157,7 @@ html.c_catalog-drawer-open { overflow: hidden; }
 }
 #snize_results.snize .c_catalog-view { gap: 0; }
 #snize_results .c_catalog-view button { width: 24px; justify-items: end; }
-#snize_results .c_catalog-filter::before,
-#snize_results .snize-main-panel-mobile-filters button::before {
+#snize_results .c_catalog-filter::before {
   content: ''; display: inline-block; width: 1.15em; height: 1.15em;
   margin-inline-end: .55em; vertical-align: -.18em;
   background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white' stroke='%23111'%3E%3Cpath d='M0 5h16M0 11h16'/%3E%3Ccircle cx='5' cy='5' r='2'/%3E%3Ccircle cx='11' cy='11' r='2'/%3E%3C/svg%3E");
@@ -174,4 +174,14 @@ html.c_catalog-drawer-open { overflow: hidden; }
   }
   .shopify-section--collection-banner .page-header__text-wrapper h1 { margin-bottom: 18px; }
   #snize_results.snize-mobile-design .snize-main-panel > .snize-main-panel-dropdown { max-width: 88px !important; }
+}
+
+#snize_results.snize-mobile-design .snize-main-panel > .snize-main-panel-mobile-filters {
+  width: auto !important; padding: 0 !important;
+}
+#snize_results.snize-mobile-design .snize-main-panel-mobile-filters button {
+  font-size: 11px !important; padding: 2px 4px 2px 19px !important;
+}
+#snize_results .snize-horizontal-right .snize-main-panel-dropdown-button {
+  box-sizing: border-box !important; width: 100% !important; min-width: 0 !important;
 }

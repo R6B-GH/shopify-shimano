@@ -3,7 +3,16 @@
   if (!main) return;
   let root;
   const queryInput = main.querySelector('#catalog-query');
-  if (queryInput) queryInput.value = new URLSearchParams(location.search).get('q') || '';
+  if (queryInput) {
+    queryInput.value = new URLSearchParams(location.search).get('q') || '';
+    queryInput.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+      if (queryInput.getAttribute('aria-expanded') === 'true' && queryInput.getAttribute('aria-activedescendant')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      queryInput.form.requestSubmit();
+    }, true);
+  }
   const cards = new Map();
   const pending = new WeakSet();
   const cardSelector = '.c_product-item';
