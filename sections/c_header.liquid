@@ -296,13 +296,13 @@ IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of
               {%- render 'icon' with 'header-customer' -%}
             </a>
             <div class="hidden-phone">
-            <shopify-account menu="{{ section.settings.customer_account_menu }}"{% if section.settings.show_icons %}class="shopify-account--icons"{% endif %}>   
-              <div slot="signed-out-avatar">
-                <span class="header__icon-wrapper tap-area {% unless section.settings.show_icons %}hidden-desk{% endunless %}">
+              {%- if customer -%}
+                <shopify-account menu="{{ section.settings.customer_account_menu }}"{% if section.settings.show_icons %} class="shopify-account--icons"{% endif %}></shopify-account>
+              {%- else -%}
+                <a href="{{ routes.account_url }}" class="header__icon-wrapper tap-area {% unless section.settings.show_icons %}hidden-desk{% endunless %}" aria-label="ログイン・新規会員登録">
                 {%- render 'icon' with 'header-customer' -%}
-                </span>
-              </div>
-            </shopify-account>
+                </a>
+              {%- endif -%}
             </div>
           {%- endif -%}
            
@@ -339,11 +339,11 @@ IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of
             
             {%- if shop.customer_accounts_enabled -%}              
               <li class="header__linklist-item">
-                <shopify-account menu="{{ section.settings.customer_account_menu }}">
-                  <div slot="signed-out-avatar">
-                    <span>{{ 'header.general.login' | t }}</span>
-                  </div>
-                </shopify-account>
+                {%- if customer -%}
+                  <shopify-account menu="{{ section.settings.customer_account_menu }}"></shopify-account>
+                {%- else -%}
+                  <a href="{{ routes.account_url }}">{{ 'header.general.login' | t }}</a>
+                {%- endif -%}
               </li>
             {%- endif -%}
 

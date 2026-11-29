@@ -72,7 +72,7 @@
       },
       "5900536469075577649": {
         "type": "shopify://apps/order-bonus/blocks/app/b982c126-f171-40a0-bcfa-84396a25dc64",
-        "disabled": false,
+        "disabled": true,
         "settings": {
           "floating_button_visibility": "visible",
           "floating_button_position": "bottom-right",
