@@ -109,48 +109,48 @@
   "cart": {
     "general": {
       "title": "カート",
-      "empty": "カートが空です",
-      "start_shopping": "ショッピングを開始する",
-      "free_shipping": "送料無料の対象です！",
-      "free_shipping_remaining_html": "{{ remaining_amount }} 以上のお買い物で、送料が無料になります！",
-      "free": "無料です！",
-      "no_more_stock": "在庫切れです",
-      "shipping_tax_note_html": "チェックアウト時に<a href=\"{{ link }}\" class=\"link\">送料<\/a>と税金が計算されます",
-      "product": "製品",
+      "empty": "カートに商品が入っていません。",
+      "start_shopping": "商品一覧を見る",
+      "free_shipping": "このご注文は送料無料です。",
+      "free_shipping_remaining_html": "あと{{ remaining_amount }}で送料無料になります。",
+      "free": "無料",
+      "no_more_stock": "追加できる在庫がありません",
+      "shipping_tax_note_html": "<a href=\"{{ link }}\" class=\"link\">送料</a>を含むお支払い金額は、購入手続きでご確認ください。",
+      "product": "商品",
       "quantity": "数量",
       "decrease_quantity": "数量を減らす",
       "increase_quantity": "数量を増やす",
       "change_quantity": "数量の変更",
       "remove": "削除する",
-      "order_note": "注文メモ",
-      "add_order_note": "注文メモの追加",
-      "edit_order_note": "注文メモを編集する",
-      "order_note_placeholder": "どのようなご用件でしょうか？",
+      "order_note": "ご注文の備考",
+      "add_order_note": "注文について備考を入力する",
+      "edit_order_note": "備考を編集する",
+      "order_note_placeholder": "ご注文に関するご連絡事項をご入力ください。",
       "order_note_save": "保存",
       "total": "合計",
-      "checkout": "チェックアウト",
-      "go_to_cart": "カートへ移動",
-      "we_accept": "受付可能",
-      "item_added": "アイテムがカートに追加されました！",
-      "item_added_short": "カートに追加されました！",
+      "checkout": "購入手続きへ進む",
+      "go_to_cart": "カートを見る",
+      "we_accept": "ご利用いただけるお支払い方法",
+      "item_added": "商品をカートに追加しました。",
+      "item_added_short": "カートに追加しました。",
       "view_cart": "カートを見る",
       "item_count": {
-        "zero": "{{ count }} アイテム",
-        "one": "{{ count }} アイテム",
-        "other": "{{ count }} アイテム"
+        "zero": "{{ count }}点",
+        "one": "{{ count }}点",
+        "other": "{{ count }}点"
       }
     },
 
     "shipping_estimator": {
-      "estimate_shipping": "送料のお見積もり",
-      "country": "国",
-      "province": "州",
+      "estimate_shipping": "送料を確認する",
+      "country": "国・地域",
+      "province": "都道府県・州",
       "zip_code": "郵便番号",
-      "submit": "見積もり",
+      "submit": "送料を確認する",
       "no_results": "申し訳ありませんが、お客様のご住所への発送は現在行っておりません",
-      "one_result": "お客様のご住所には1つの配送料金が適用されます:",
-      "multiple_results": "お客様のご住所に合わせて、複数の配送料金が選択できます:",
-      "error": "配送料金の取得中に1つ以上のエラーが発生しました:"
+      "one_result": "この配送先に適用される送料は以下のとおりです。",
+      "multiple_results": "この配送先で選べる配送方法は以下のとおりです。",
+      "error": "送料を取得できませんでした。入力内容をご確認ください。"
     }
   },
 
@@ -166,12 +166,12 @@
       "price_filter_from": "から",
       "price_filter_to": "まで",
       "price_filter": "{{min_price}} - {{max_price}}",
-      "no_results_title": "結果なし",
-      "no_results_label": "申し訳ございませんが、検索結果はありませんでした。",
+      "no_results_title": "該当する商品がありません",
+      "no_results_label": "条件を変更して、もう一度お試しください。",
       "no_results_button": "フィルターをリセットする",
-      "empty_title": "コレクションを空にする",
-      "empty_label": "このコレクションは製品が含まれていません。",
-      "empty_button": "今すぐ購入",
+      "empty_title": "現在、商品がありません",
+      "empty_label": "このカテゴリーには、現在掲載中の商品がありません。",
+      "empty_button": "商品一覧を見る",
       "sort_by": "並び替え",
       "products_count": {
         "zero": "{{ count }} 製品",
@@ -273,21 +273,21 @@
 
   "blog": {
     "general": {
-      "empty": "このブログには記事がありません",
+      "empty": "現在、公開中の記事はありません。",
       "back_to_home": "ホームに戻る",
-      "view": "見る",
-      "all_posts": "全ての記事"
+      "view": "カテゴリー",
+      "all_posts": "すべての記事"
     }
   },
 
   "article": {
     "general": {
-      "written_by": "{{ author }}が執筆",
+      "written_by": "執筆：{{ author }}",
       "share": "共有する",
-      "next": "次",
-      "reading": "読む",
+      "next": "次の記事",
+      "reading": "閲覧中の記事",
       "tags": "タグ",
-      "continue_reading": "読み続ける",
+      "continue_reading": "ほかの記事を読む",
       "reading_time": {
         "zero": "{{ count }} 分",
         "one": "{{ count }} 分",
@@ -297,17 +297,17 @@
 
     "comments": {
       "leave_comment": "コメントを書く",
-      "moderated": "全てのコメントは、掲載前にモデレートされます",
+      "moderated": "コメントは内容を確認したうえで掲載します。",
       "name": "名前",
       "email": "メールアドレス",
       "message": "メッセージ",
       "submit": "送信",
-      "comment_sent": "あなたのコメントが送信されました。ショップオーナーが承認すると表示されます！",
-      "comment_published": "あなたのコメントが掲載されました",
+      "comment_sent": "コメントを受け付けました。内容を確認後、掲載します。",
+      "comment_published": "コメントを掲載しました。",
       "comments_count": {
-        "zero": "{{ count }} コメント",
-        "one": "{{ count }} コメント",
-        "other": "{{ count }} コメント"
+        "zero": "コメント{{ count }}件",
+        "one": "コメント{{ count }}件",
+        "other": "コメント{{ count }}件"
       }
     }
   },
@@ -433,13 +433,13 @@
     "general": {
       "title": "検索",
       "terms": "\"{{terms}}\" の検索結果",
-      "search_placeholder": "何をお探しですか？",
-      "no_results": "結果は見つかりませんでした",
+      "search_placeholder": "商品名や品番で検索",
+      "no_results": "該当する検索結果はありません。",
       "new_search": "新規検索",
-      "view_all_results": "全ての検索結果を表示",
-      "products": "製品",
+      "view_all_results": "検索結果をすべて見る",
+      "products": "商品",
       "queries": "候補",
-      "articles": "ジャーナル",
+      "articles": "記事",
       "pages": "ページ",
       "collections": "コレクション一覧"
     }

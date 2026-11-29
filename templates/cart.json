@@ -40,7 +40,9 @@
     },
     "cart-recommendations": {
       "type": "cart-recommendations",
-      "settings": {}
+      "settings": {
+        "title": "おすすめの商品"
+      }
     }
   },
   "order": [

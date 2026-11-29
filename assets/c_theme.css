@@ -590,3 +590,150 @@ wishlist-action .swym-added svg,
 .shopify-policy__body h2 { margin-top: 32px; }
 .c_wishlist-grid { list-style: none; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); }
 .c_wishlist-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: 12px; }
+
+/* Typography shared with the home page. */
+:root {
+  --c-page-title-size: 32px;
+  --c-page-section-size: 20px;
+  --c-card-text-size: 14px;
+}
+
+@media (max-width: 740px) {
+  :root {
+    --c-page-title-size: 22px;
+    --c-page-section-size: 18px;
+    --c-card-text-size: 13px;
+  }
+  .c_section__subtitle { font-size: 10px; }
+}
+.c_section__title { font-size: var(--c-page-title-size); }
+body .c_news-list__title, body .c_magazine__title {
+  font-size: var(--c-card-text-size);
+  font-weight: 400;
+}
+.c_page-guide h1, .shopify-policy__title h1,
+.article__header .article__title, [data-cart-section] h1.heading {
+  font-family: var(--c-font-jp);
+  font-weight: 700;
+  font-size: var(--c-page-title-size);
+  line-height: 1.45;
+  letter-spacing: .02em;
+  overflow-wrap: anywhere;
+}
+.c_page-guide__item h2, .c_page-guide__body.rte h2, .shopify-policy__body h2,
+.article__content h2, .article__prev-next h2.heading, .faq .faq__category,
+.shopify-section--cart-recommendations .section__header h2 {
+  font-size: var(--c-page-section-size);
+  font-weight: 700;
+  line-height: 1.55;
+}
+.c_page-guide .rte, .c_page-guide__link, .shopify-policy__body,
+.article__header .article__excerpt, .article__content, .faq .faq__item {
+  font-family: var(--c-font-jp);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+.faq .faq__item .collapsible-toggle { font-size: 14px; font-weight: 700; }
+.shopify-section--main-blog .page-header__text-wrapper {
+  max-width: none;
+  text-align: start;
+  margin-block: 40px 24px;
+}
+.shopify-section--main-blog .breadcrumb { position: static; padding-top: 24px; }
+.shopify-section--main-blog .breadcrumb + .page-header__text-wrapper { margin-top: 28px; }
+.shopify-section--main-blog .vertical-breather { margin-top: 28px; }
+.shopify-section--main-blog .c_section__heading { max-width: 100%; }
+.c_editorial-date {
+  display: block;
+  color: inherit;
+  opacity: .75;
+  font: 400 11px/1.6 var(--c-font-jp);
+  letter-spacing: .03em;
+}
+:is(.shopify-section--main-blog, .article__prev-next) .article-item__title {
+  margin-top: 6px;
+  font: 400 var(--c-card-text-size)/1.6 var(--c-font-jp);
+  letter-spacing: normal;
+}
+.article-item__title a:hover { text-decoration: underline; }
+.article__header .article__title { margin-top: 8px; }
+.article__header .article__header-content { padding-inline: var(--c-gutter); }
+.article__header:not(:has(.article__image-wrapper)) .article__header-content {
+  width: 100%;
+  max-width: var(--c-container-max);
+}
+.article__prev-next .section__header { text-align: start; }
+[data-cart-section] .page-header__text-wrapper { margin-block: 40px 28px; }
+[data-cart-section] .empty-state .text--large,
+[data-cart-section] .price,
+[data-cart-section] .product-item-meta__title {
+  font: 400 var(--c-card-text-size)/1.6 var(--c-font-jp);
+}
+[data-cart-section] .line-item__price-list-container .price,
+[data-cart-section] .cart__total-container .heading {
+  font-family: var(--c-font-jp);
+  font-weight: 700;
+}
+[data-cart-section] .cart__total-container .heading { font-size: 16px; }
+[data-cart-section] .line-item-table th .heading, [data-cart-section] .product-item-meta__property-list,
+[data-cart-section] .cart__tax-note, [data-cart-section] .cart__recap-note > button {
+  font: 400 12px/1.65 var(--c-font-jp);
+  letter-spacing: normal;
+}
+[data-cart-section] .checkout-button { font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+
+/* The app mounts its listbox on body. Align it to the active drawer's content area. */
+#search-drawer .drawer__content { anchor-name: --shimano-search-content; }
+body:has(#search-drawer[open]) #snize-instant-search-results {
+  position: fixed !important;
+  box-sizing: border-box;
+  width: min(89vw, 500px) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  top: min(var(--header-height-without-bottom-nav), 90px) !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+  max-height: calc(100dvh - 190px) !important;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+body:has(#search-drawer.drawer--from-left[open]) #snize-instant-search-results {
+  right: auto !important;
+  left: 0 !important;
+}
+@supports (top: anchor(top)) {
+  body:has(#search-drawer[open]) #snize-instant-search-results {
+    position-anchor: --shimano-search-content;
+    top: anchor(top) !important;
+    left: anchor(left) !important;
+    right: auto !important;
+    width: anchor-size(width) !important;
+    max-height: anchor-size(height) !important;
+  }
+}
+body:has(#search-drawer[open]) #snize-instant-search-results .snize-ac-results-content {
+  max-height: none !important;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 16px;
+  font: 400 13px/1.6 var(--c-font-jp);
+}
+body:has(#search-drawer[open]) #snize-instant-search-results :is(.snize-dropdown-arrow,.snize-view-all-container,.snize-view-all-link) {
+  display: none !important;
+}
+body:has(#search-drawer[open]) #snize-instant-search-results .snize-title {
+  font: 400 var(--c-card-text-size)/1.6 var(--c-font-jp);
+}
+body:has(#search-drawer[open]) #snize-instant-search-results :is(.snize-label,.snize-price) {
+  font-family: var(--c-font-jp);
+  font-weight: 700;
+}
+body:has(#search-drawer:not([open]) input[aria-expanded="true"]):not(:has(input.snize-input-style:focus)) #snize-instant-search-results {
+  display: none !important;
+}

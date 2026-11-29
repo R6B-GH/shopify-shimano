@@ -49,6 +49,7 @@
       <a href="{{ blog.url }}/tagged/{{ article.tags.first | handle }}" class="article__category heading heading--small">{{ article.tags.first }}</a>
     {%- endif -%}
 
+    <time class="c_editorial-date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%Y.%m.%d' }}</time>
     <h1 class="article__title heading h1">{{ article.title }}</h1>
 
     {%- if article.excerpt != blank -%}

@@ -1,7 +1,13 @@
 <section>
   {%- if blog.articles_count == 0 -%}
     <div class="empty-state text-container">
-      <h1 class="heading h1">{{ blog.title }}</h1>
+      <h1 class="c_section__heading">
+              {%- case blog.handle -%}
+                {%- when 'news' -%}<span class="c_section__subtitle">お知らせ</span>
+                {%- when 'magazine' -%}<span class="c_section__subtitle">マガジン</span>
+              {%- endcase -%}
+              <span class="c_section__title">{{ blog.title | escape }}</span>
+            </h1>
 
       <p class="text--large">{{ 'blog.general.empty' | t }}</p>
 
@@ -11,7 +17,7 @@
     </div>
   {%- else -%}
     {%- if section.settings.show_blog_title -%}
-      <div class="container">
+      <div class="c_container">
         <div class="page-header">
           <nav aria-label="{{ 'general.breadcrumb.title' | t }}" class="breadcrumb breadcrumb--floating text--xsmall hidden-phone">
             <ol class="breadcrumb__list" role="list">
@@ -21,7 +27,7 @@
 
               <li class="breadcrumb__item">
                 {%- if current_tags -%}
-                  <a class="breadcrumb__link" href="{{ collection.url }}">{{ blog.title }}</a>
+                  <a class="breadcrumb__link" href="{{ blog.url }}">{{ blog.title }}</a>
                 {%- else -%}
                   <span class="breadcrumb__link" aria-current="page">{{ blog.title }}</span>
                 {%- endif -%}
@@ -36,7 +42,13 @@
           </nav>
 
           <div class="page-header__text-wrapper text-container">
-            <h1 class="heading h1">{{ blog.title }}</h1>
+            <h1 class="c_section__heading">
+              {%- case blog.handle -%}
+                {%- when 'news' -%}<span class="c_section__subtitle">お知らせ</span>
+                {%- when 'magazine' -%}<span class="c_section__subtitle">マガジン</span>
+              {%- endcase -%}
+              <span class="c_section__title">{{ blog.title | escape }}</span>
+            </h1>
           </div>
         </div>
       </div>
@@ -44,7 +56,7 @@
 
     {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
       <link-bar class="link-bar">
-        <div class="container">
+        <div class="c_container">
           <div class="link-bar__wrapper">
             <span class="link-bar__title heading heading--small text--subdued">{{ 'blog.general.view' | t }}</span>
 
@@ -73,13 +85,27 @@
     {%- endif -%}
 
     <div class="vertical-breather vertical-breather--margin vertical-breather--extra-tight">
-      <div class="container">
+      <div class="c_container">
         {%- paginate blog.articles by section.settings.articles_per_page -%}
+          {%- if blog.handle == 'news' -%}
+            {{ 'c_news-list.css' | asset_url | stylesheet_tag }}
+            <ul class="c_news-list__list" role="list">
+              {%- for article in blog.articles -%}
+                <li class="c_news-list__item">
+                  <a class="c_news-list__link" href="{{ article.url }}">
+                    <time class="c_news-list__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%Y.%m.%d' }}</time>
+                    <span class="c_news-list__title">{{ article.title | escape }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
           <article-list {% if settings.stagger_blog_posts_apparition %}stagger-apparition{% endif %} class="article-list article-list--stacked">
             {%- for article in blog.articles -%}
               {%- render 'article-item', article: article, heading_size: 'h4' -%}
             {%- endfor -%}
           </article-list>
+          {%- endif -%}
 
           {%- render 'pagination', paginate: paginate -%}
         {%- endpaginate -%}
