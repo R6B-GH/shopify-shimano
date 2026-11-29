@@ -1,0 +1,37 @@
+{%- assign policy_path = '/policies/' | append: section.settings.policy_handle -%}
+{%- for store_policy in shop.policies -%}
+  {%- if store_policy.url contains policy_path -%}
+    {%- assign selected_policy = store_policy -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+<section class="c_page-guide c_container">
+  <nav class="c_page-guide__trail" aria-label="パンくずリスト">
+    <a href="{{ routes.root_url }}">ホーム</a><span aria-hidden="true"> / </span><span aria-current="page">{{ page.title | escape }}</span>
+  </nav>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="c_page-guide__body rte">
+    {%- if selected_policy.body != blank -%}
+      {{ selected_policy.body }}
+    {%- else -%}
+      <a href="{{ policy_path }}">{{ page.title | escape }}を確認する</a>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "ストアポリシー",
+  "enabled_on": {"templates": ["page"]},
+  "settings": [
+    {
+      "type": "select", "id": "policy_handle", "label": "表示する規約", "default": "terms-of-service",
+      "options": [
+        {"value": "terms-of-service", "label": "利用規約"},
+        {"value": "privacy-policy", "label": "プライバシーポリシー"},
+        {"value": "legal-notice", "label": "特定商取引法に基づく表記"}
+      ]
+    }
+  ],
+  "presets": [{"name": "ストアポリシー"}]
+}
+{% endschema %}
