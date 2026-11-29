@@ -18,6 +18,13 @@
           <h1 class="heading h2">{{ page.title }}</h1>
         {%- endif -%}
 
+        {%- if page.handle == 'search-results-page' -%}
+          <form class="c_catalog-search-form" action="{{ page.url }}" method="get" role="search">
+            <label class="visually-hidden" for="catalog-query">商品を検索</label>
+            <input id="catalog-query" type="search" name="q" placeholder="商品名・品番で検索">
+            <button type="submit">検索</button>
+          </form>
+        {%- endif -%}
         {%- if template.suffix contains 'contact' or template.suffix contains 'faq' -%}
           {{- page.content -}}
         {%- endif -%}
@@ -25,8 +32,12 @@
     </div>
 
     {%- unless template.suffix contains 'contact' or template.suffix contains 'faq' -%}
-      <div class="page-content page-content--{{ section.settings.page_width }} rte">
-        {{- page.content -}}
+      <div class="page-content page-content--{{ section.settings.page_width }}{% unless page.handle == 'search-results-page' %} rte{% endunless %}">
+        {%- if page.handle == 'search-results-page' -%}
+          <div class="snize" id="snize_results"></div>
+        {%- else -%}
+          {{- page.content -}}
+        {%- endif -%}
       </div>
     {%- endunless -%}
   </div>

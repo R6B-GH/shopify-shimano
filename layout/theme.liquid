@@ -89,6 +89,10 @@ NOTE TO DEVELOPERS: welcome to Focal theme! We hope that you will enjoy editing 
       {{ 'c_catalog.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'c_catalog.js' | asset_url }}" defer></script>
     {%- endif -%}
+    {%- if request.page_type == 'collection' or request.page_type == 'search' or page.handle == 'search-results-page' -%}
+      {{ 'c_search-results.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'c_search-results.js' | asset_url }}" defer></script>
+    {%- endif -%}
     {{ 'c_gift-wrapping.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'c_gift-wrapping.js' | asset_url }}" defer></script>
 
