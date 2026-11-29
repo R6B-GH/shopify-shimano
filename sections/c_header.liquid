@@ -428,18 +428,18 @@ SEARCH DRAWER
     {
       "type": "checkbox",
       "id": "enable_sticky_header",
-      "label": "Enable sticky header",
+      "label": "スクロール時にヘッダーを固定する",
       "default": true
     },
     {
       "type": "header",
-      "content": "Logo"
+      "content": "ロゴ"
     },
     {
       "type": "image_picker",
       "id": "logo",
-      "label": "Image",
-      "info": "280 x 80px .png recommended"
+      "label": "画像",
+      "info": "推奨画像：280 × 80pxのPNG形式"
     },
     {
       "type": "range",
@@ -448,7 +448,7 @@ SEARCH DRAWER
       "max": 300,
       "step": 5,
       "unit": "px",
-      "label": "Image width",
+      "label": "ロゴの幅",
       "default": 140
     },
     {
@@ -458,54 +458,54 @@ SEARCH DRAWER
       "max": 170,
       "step": 5,
       "unit": "px",
-      "label": "Mobile image width",
+      "label": "スマートフォンでのロゴの幅",
       "default": 100
     },
     {
       "type": "header",
-      "content": "Navigation"
+      "content": "ナビゲーション"
     },
     {
       "type": "link_list",
       "id": "navigation_menu",
-      "label": "Menu",
+      "label": "メニュー",
       "default": "main-menu"
     },
     {
       "type": "link_list",
       "id": "sidebar_navigation_menu",
-      "label": "Mobile menu",
-      "info": "Select a different menu for mobile sidebar. If none is set the main menu is used."
+      "label": "スマートフォン用メニュー",
+      "info": "スマートフォン用のメニューを選びます。未設定の場合はメインメニューを使用します。"
     },
     {
       "type": "header",
-      "content": "Desktop",
-      "info": "Those settings apply on large screen only"
+      "content": "パソコン表示",
+      "info": "画面幅が広い場合に適用されます。"
     },
     {
       "type": "select",
       "id": "header_layout",
-      "label": "Layout",
+      "label": "配置",
       "options": [
         {
           "value": "logo_left_navigation_inline",
-          "label": "Logo left, navigation inline"
+          "label": "ロゴを左、メニューをその横に配置"
         },
         {
           "value": "logo_left_navigation_center",
-          "label": "Logo left, navigation center"
+          "label": "ロゴを左、メニューを中央に配置"
         },
         {
           "value": "logo_center_navigation_inline",
-          "label": "Logo center, navigation inline"
+          "label": "ロゴを中央、メニューをその横に配置"
         },
         {
           "value": "logo_center_search_open",
-          "label": "Logo center, search highlighted"
+          "label": "ロゴを中央に配置し、検索欄を表示"
         },
         {
           "value": "drawer",
-          "label": "Drawer"
+          "label": "開閉式メニュー"
         }
       ],
       "default": "logo_left_navigation_inline"
@@ -513,256 +513,256 @@ SEARCH DRAWER
     {
       "type": "checkbox",
       "id": "show_icons",
-      "label": "Show icons",
+      "label": "アイコンを表示する",
       "default": false
     },
     {
       "type": "checkbox",
       "id": "reduce_desktop_padding",
-      "label": "Reduce padding",
+      "label": "上下の余白を狭くする",
       "default": false
     },
     {
       "type": "header",
-      "content": "Language selector",
-      "info": "To add a language, go to your [language settings.](/admin/settings/languages)"
+      "content": "言語の切り替え",
+      "info": "言語は[言語設定](/admin/settings/languages)で追加できます。"
     },
     {
       "type": "checkbox",
       "id": "show_locale_selector",
-      "label": "Show language selector",
+      "label": "言語の選択欄を表示する",
       "default": true
     },
     {
       "type": "header",
-      "content": "Country/region selector",
-      "info": "To add a country/region, go to your [currency settings.](/admin/settings/payments)"
+      "content": "国・地域の切り替え",
+      "info": "国・地域を追加するには[通貨の設定](/admin/settings/payments)をご確認ください。"
     },
     {
       "type": "checkbox",
       "id": "show_country_selector",
-      "label": "Show country/region selector",
+      "label": "国・地域の選択欄を表示する",
       "default": false
     },
     {
       "type": "header",
-      "content": "Transparent header",
-      "info": "Home page only. For best results, use an image section such as slideshow."
+      "content": "透明ヘッダー",
+      "info": "トップページに適用します。スライドショーなどの画像の上にヘッダーを重ねて表示します。"
     },
     {
       "type": "checkbox",
       "id": "enable_transparent_header",
-      "label": "Enable",
+      "label": "有効にする",
       "default": false
     },
     {
       "type": "color",
       "id": "transparent_header_text_color",
-      "label": "Text color",
+      "label": "文字色",
       "default": "#ffffff",
       "visible_if": "{{ section.settings.enable_transparent_header }}"
     },
     {
       "type": "image_picker",
       "id": "transparent_logo",
-      "label": "Logo image",
-      "info": "Uses the dimensions set on your main logo.",
+      "label": "ロゴ画像",
+      "info": "通常のロゴと同じ幅で表示します。",
       "visible_if": "{{ section.settings.enable_transparent_header }}"
     },
     {
       "type": "header",
-      "content": "Search"
+      "content": "検索"
     },
     {
       "type": "link_list",
       "id": "search_menu",
-      "label": "Quick links menu",
-      "info": "Display quick links when empty. This menu has limited support for dropdown items."
+      "label": "検索前に表示するメニュー",
+      "info": "検索欄が空のときに表示します。階層のあるメニューは一部の項目のみ表示されます。"
     },
     {
       "type": "link_list",
       "id": "customer_account_menu",
-      "label": "Customer account menu",
+      "label": "マイページのメニュー",
       "default": "customer-account-main-menu"
     }
   ],
   "blocks": [
     {
       "type": "mega_menu",
-      "name": "Mega menu",
+      "name": "メガメニュー",
       "settings": [
         {
           "type": "text",
           "id": "menu_item",
-          "label": "Menu item",
-          "info": "Enter menu item to apply a mega menu dropdown. [Learn more](https://support.maestrooo.com/article/709-mega-menu)."
+          "label": "対象のメニュー項目",
+          "info": "メガメニューを表示する項目名を入力してください。[設定方法](https://support.maestrooo.com/article/709-mega-menu)"
         },
         {
           "type": "select",
           "id": "images_position",
-          "label": "Images position",
-          "info": "When featuring 4 images or more, we recommend to not use any dropdown links to keep the navigation easy to use.",
+          "label": "画像の配置",
+          "info": "画像を4枚以上使用する場合は、階層のあるリンクを減らすと見やすくなります。",
           "options": [
             {
               "value": "left",
-              "label": "Left"
+              "label": "左"
             },
             {
               "value": "right",
-              "label": "Right"
+              "label": "右"
             }
           ],
           "default": "right"
         },
         {
           "type": "header",
-          "content": "Image 1"
+          "content": "画像1"
         },
         {
           "type": "image_picker",
           "id": "image_1",
-          "label": "Image",
-          "info": "560 x 420px .jpg recommended"
+          "label": "画像",
+          "info": "推奨画像：560 × 420pxのJPEG形式"
         },
         {
           "type": "text",
           "id": "image_1_heading",
-          "label": "Heading"
+          "label": "見出し"
         },
         {
           "type": "text",
           "id": "image_1_text",
-          "label": "Text"
+          "label": "本文"
         },
         {
           "type": "url",
           "id": "image_1_link",
-          "label": "Link"
+          "label": "リンク先"
         },
         {
           "type": "header",
-          "content": "Image 2"
+          "content": "画像2"
         },
         {
           "type": "image_picker",
           "id": "image_2",
-          "label": "Image",
-          "info": "560 x 420px .jpg recommended"
+          "label": "画像",
+          "info": "推奨画像：560 × 420pxのJPEG形式"
         },
         {
           "type": "text",
           "id": "image_2_heading",
-          "label": "Heading"
+          "label": "見出し"
         },
         {
           "type": "text",
           "id": "image_2_text",
-          "label": "Text"
+          "label": "本文"
         },
         {
           "type": "url",
           "id": "image_2_link",
-          "label": "Link"
+          "label": "リンク先"
         },
         {
           "type": "header",
-          "content": "Image 3"
+          "content": "画像3"
         },
         {
           "type": "image_picker",
           "id": "image_3",
-          "label": "Image",
-          "info": "560 x 420px .jpg recommended"
+          "label": "画像",
+          "info": "推奨画像：560 × 420pxのJPEG形式"
         },
         {
           "type": "text",
           "id": "image_3_heading",
-          "label": "Heading"
+          "label": "見出し"
         },
         {
           "type": "text",
           "id": "image_3_text",
-          "label": "Text"
+          "label": "本文"
         },
         {
           "type": "url",
           "id": "image_3_link",
-          "label": "Link"
+          "label": "リンク先"
         },
         {
           "type": "header",
-          "content": "Image 4"
+          "content": "画像4"
         },
         {
           "type": "image_picker",
           "id": "image_4",
-          "label": "Image",
-          "info": "560 x 420px .jpg recommended"
+          "label": "画像",
+          "info": "推奨画像：560 × 420pxのJPEG形式"
         },
         {
           "type": "text",
           "id": "image_4_heading",
-          "label": "Heading"
+          "label": "見出し"
         },
         {
           "type": "text",
           "id": "image_4_text",
-          "label": "Text"
+          "label": "本文"
         },
         {
           "type": "url",
           "id": "image_4_link",
-          "label": "Link"
+          "label": "リンク先"
         },
         {
           "type": "header",
-          "content": "Image 5"
+          "content": "画像5"
         },
         {
           "type": "image_picker",
           "id": "image_5",
-          "label": "Image",
-          "info": "560 x 420px .jpg recommended"
+          "label": "画像",
+          "info": "推奨画像：560 × 420pxのJPEG形式"
         },
         {
           "type": "text",
           "id": "image_5_heading",
-          "label": "Heading"
+          "label": "見出し"
         },
         {
           "type": "text",
           "id": "image_5_text",
-          "label": "Text"
+          "label": "本文"
         },
         {
           "type": "url",
           "id": "image_5_link",
-          "label": "Link"
+          "label": "リンク先"
         },
         {
           "type": "header",
-          "content": "Image 6"
+          "content": "画像6"
         },
         {
           "type": "image_picker",
           "id": "image_6",
-          "label": "Image",
-          "info": "560 x 420px .jpg recommended"
+          "label": "画像",
+          "info": "推奨画像：560 × 420pxのJPEG形式"
         },
         {
           "type": "text",
           "id": "image_6_heading",
-          "label": "Heading"
+          "label": "見出し"
         },
         {
           "type": "text",
           "id": "image_6_text",
-          "label": "Text"
+          "label": "本文"
         },
         {
           "type": "url",
           "id": "image_6_link",
-          "label": "Link"
+          "label": "リンク先"
         }
       ]
     }
