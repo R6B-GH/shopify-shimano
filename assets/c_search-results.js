@@ -55,38 +55,58 @@
     element.textContent = text;
     return element;
   };
-  function showFilters(opener) {
-    const filters = root.querySelector('.snize-filters-sidebar');
-    if (!filters?.childElementCount) return;
-    const dialog = document.createElement('dialog');
-    dialog.className = 'c_catalog-filter-dialog';
-    dialog.setAttribute('aria-label', '絞り込み');
-    const header = document.createElement('header');
-    const heading = document.createElement('strong');
-    heading.textContent = '絞り込み';
-    const close = button('閉じる', 'c_filter-close');
-    const apply = button('結果を表示する', 'c_filter-apply');
-    header.append(heading, close);
-    filters.before(dialog);
-    dialog.append(header, filters, apply);
-    const dismiss = () => dialog.close();
-    close.onclick = apply.onclick = dismiss;
-    dialog.onclick = event => { if (event.target === dialog) {
-      const bounds = dialog.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right) dismiss();
-    }};
-    dialog.addEventListener('close', () => {
-      dialog.before(filters);
-      dialog.remove();
-      if (opener.isConnected) opener.focus();
-    }, { once: true });
-    dialog.showModal();
-    close.focus();
+  let filtersOpen = false;
+  function updateDrawer() {
+    const sidebar = root?.querySelector(':scope > .snize-filters-sidebar');
+    if (!sidebar || !filtersOpen) return;
+    sidebar.setAttribute('role', 'dialog');
+    sidebar.setAttribute('aria-modal', 'true');
+    sidebar.setAttribute('aria-label', '絞り込み');
+    root.classList.add('c_catalog-filters-open');
+    if (!sidebar.querySelector('.c_filter-close')) {
+      const header = document.createElement('header');
+      const heading = document.createElement('strong');
+      heading.textContent = '絞り込み';
+      header.append(heading, button('閉じる', 'c_filter-close'));
+      sidebar.prepend(header);
+      sidebar.append(button('結果を表示する', 'c_filter-apply'));
+    }
   }
-
+  function hideFilters() {
+    filtersOpen = false;
+    document.documentElement.classList.remove('c_catalog-drawer-open');
+    root?.classList.remove('c_catalog-filters-open');
+    const sidebar = root?.querySelector(':scope > .snize-filters-sidebar');
+    for (const attr of ['role', 'aria-modal', 'aria-label']) sidebar?.removeAttribute(attr);
+    sidebar?.querySelector('.c_filter-close')?.parentElement.remove();
+    sidebar?.querySelector('.c_filter-apply')?.remove();
+    root?.querySelector('.c_catalog-filter')?.focus();
+  }
+  document.addEventListener('click', event => {
+    if (event.target.closest('.c_catalog-filter')) {
+      filtersOpen = true;
+      document.documentElement.classList.add('c_catalog-drawer-open');
+      updateDrawer();
+      root.querySelector('.c_filter-close')?.focus();
+    } else if (filtersOpen && (!event.target.closest('.snize-filters-sidebar') || event.target.closest('.c_filter-close,.c_filter-apply'))) {
+      hideFilters();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (!filtersOpen) return;
+    if (event.key === 'Escape') hideFilters();
+    if (event.key === 'Tab') {
+      const first = root.querySelector('.c_filter-close'), last = root.querySelector('.c_filter-apply');
+      if ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    }
+  });
   function updateControls() {
     root = main.querySelector('#snize_results');
     if (!root) return;
+    updateDrawer();
     for (const panel of root.querySelectorAll('.snize-horizontal-right,.snize-main-panel')) {
       const modes = panel.querySelector(':scope > .snize-main-panel-view-mode');
       if (!modes || modes.nextElementSibling?.classList.contains('c_catalog-view')) continue;
@@ -108,7 +128,6 @@
       if (panel.classList.contains('snize-horizontal-right') && root.querySelector('.snize-filters-sidebar')?.childElementCount) {
         const filter = button('絞り込み', 'c_catalog-filter');
         filter.setAttribute('aria-haspopup', 'dialog');
-        filter.onclick = () => showFilters(filter);
         panel.prepend(filter);
       }
     }
@@ -129,10 +148,23 @@
       }
     }
     for (const sort of root.querySelectorAll('.snize-main-panel-dropdown-button')) sort.setAttribute('aria-label', '並び替え');
-    for (const label of root.querySelectorAll('.snize-filter-checkbox span, .snize-product-filters-list .needsclick')) {
-      if (label.childElementCount) continue;
-      const names = {'In Stock':'在庫あり','Out of stock':'在庫なし','Out of Stock':'在庫なし','No discount':'割引なし'};
-      if (names[label.textContent.trim()]) label.textContent = names[label.textContent.trim()];
+    for (const scope of [root, document.querySelector('#snize-modal-mobile-filters-dialog')].filter(Boolean)) {
+      for (const input of scope.querySelectorAll('input.snize-product-filters-checkbox')) {
+        const labels = {'In Stock':'在庫あり','Out of Stock':'在庫なし','Out of stock':'在庫なし','No discount':'割引なし'};
+        const japanese = labels[input.value];
+        const label = input.closest('label');
+        if (!japanese || !label) continue;
+        const text = Array.from(label.querySelectorAll('span.needsclick')).flatMap(span => Array.from(span.childNodes))
+          .find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim() === input.value);
+        if (text) text.textContent = japanese;
+        const count = label.querySelector('.snize-filter-variant-count')?.textContent;
+        input.setAttribute('aria-label', count ? japanese + '、' + count + '件' : japanese);
+      }
+      for (const field of scope.querySelectorAll('input.snize-price-range-input')) {
+        const title = field.classList.contains('snize-range-min-price') ? '最低価格' : '最高価格';
+        field.placeholder = title;
+        for (const label of field.labels || []) if (label.textContent !== title) label.textContent = title;
+      }
     }
     for (const item of root.querySelectorAll('li.snize-product')) {
       if (!pending.has(item)) {
@@ -144,6 +176,6 @@
   let frame;
   new MutationObserver(() => {
     if (!frame) frame = requestAnimationFrame(() => { frame = null; updateControls(); });
-  }).observe(main, { childList: true, subtree: true });
+  }).observe(document.body, { childList: true, subtree: true });
   updateControls();
 })();

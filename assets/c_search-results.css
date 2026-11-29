@@ -42,13 +42,17 @@
 #snize_results .c_catalog-filter { padding: 5px 0; color: #111; white-space: nowrap; font-size: 13px; }
 #snize_results .snize-main-panel-dropdown-button { color: #111; font-size: 13px; }
 #snize_results:has(.c_catalog-filter) > .snize-filters-sidebar { display: none !important; }
-#snize_results .c_catalog-filter-dialog {
-  position: fixed; inset: 0 0 0 auto; margin: 0; width: min(381px,calc(100% - 35px));
-  max-width: none; height: 100dvh; max-height: none; padding: 24px 30px; border: 0; color: #111; background: white;
+html.c_catalog-drawer-open { overflow: hidden; }
+#snize_results.c_catalog-filters-open::before {
+  content: ''; position: fixed; inset: 0; background: rgb(0 0 0 / .42); z-index: 9998;
 }
-#snize_results .c_catalog-filter-dialog::backdrop { background: rgb(0 0 0 / .42); }
-#snize_results .c_catalog-filter-dialog header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-#snize_results .c_catalog-filter-dialog .snize-filters-sidebar { display: block !important; float: none; width: 100%; margin: 0; }
+#snize_results.c_catalog-filters-open > .snize-filters-sidebar {
+  display: block !important; position: fixed !important; inset: 0 0 0 auto; float: none;
+  box-sizing: border-box; width: min(381px,calc(100vw - 35px)); max-width: none;
+  height: 100dvh; overflow-y: auto; overscroll-behavior: contain; z-index: 9999;
+  margin: 0 !important; padding: 24px 30px; border: 0; color: #111; background: white;
+}
+#snize_results.c_catalog-filters-open .snize-filters-sidebar > header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
 #snize_results .c_filter-apply { width: 100%; padding: 12px; background: #111; color: white; margin-top: 20px; }
 #snize_results .snize-main-panel-controls:has(li:only-child),
 #snize_results .snize-main-panel:empty { display: none; }
