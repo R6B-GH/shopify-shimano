@@ -68,6 +68,13 @@
   </div>
 
   <footer {% unless searchanise %}hidden{% endunless %} class="drawer__footer drawer__footer--no-top-padding">
+    {%- if searchanise -%}
+      <a class="button button--primary button--full" data-search-results-link href="{{ pages['search-results-page'].url | default: routes.search_url }}">{{ 'search.general.view_all_results' | t }}</a>
+    {%- else -%}
     <button type="submit" form="predictive-search-form" class="button button--primary button--full">{{ 'search.general.view_all_results' | t }}</button>
+    {%- endif -%}
   </footer>
 </{{ drawer_tag }}>
+{%- if searchanise -%}
+  <script src="{{ 'c_search-drawer.js' | asset_url }}" defer></script>
+{%- endif -%}
