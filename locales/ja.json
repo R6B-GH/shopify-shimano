@@ -12,24 +12,20 @@
     "meta": {
       "page": "ページ {{ page }}"
     },
-
     "label": {
       "color": "カラー",
       "white": "ホワイト",
       "size": "サイズ"
     },
-
     "breadcrumb": {
       "title": "パンくず",
       "home": "ホーム"
     },
-
     "pagination": {
       "previous_page": "前のページ",
       "next_page": "次のページ",
       "go_to_page": "{{page}}ページへ移動"
     },
-
     "accessibility": {
       "skip_to_content": "コンテンツへスキップ",
       "close": "閉じる",
@@ -41,7 +37,6 @@
       "show_product": "「{{title}}」を表示",
       "star_reviews_info": "{{ rating_max }}つ星中{{ rating_value }}つ"
     },
-
     "social": {
       "facebook_share": "Facebookで共有する",
       "pinterest_pin": "Pinterestでピン留めする",
@@ -50,21 +45,17 @@
       "email_label": "メールアドレス",
       "follow_label": "{{ social_media }}でフォローする"
     },
-
     "newsletter": {
       "email": "メールアドレス",
       "subscribe": "メールマガジンに登録する",
       "success": "メールマガジンへの登録が完了しました。"
     },
-
     "faq": {
       "categories": "カテゴリー一覧"
     },
-
     "form": {
       "max_characters": "最大{{ max_chars }}文字"
     },
-
     "onboarding": {
       "blog_post_category": "カテゴリー",
       "blog_post_title": "記事",
@@ -74,7 +65,6 @@
       "collection_title": "コレクション"
     }
   },
-
   "header": {
     "general": {
       "navigation": "ナビゲーション",
@@ -86,26 +76,22 @@
       "country": "国/地域"
     }
   },
-
   "footer": {
     "general": {
       "language": "言語",
       "country": "国/地域",
       "we_accept": "ご利用いただけるお支払い方法"
     },
-
     "newsletter": {
       "email": "メールアドレス",
       "submit": "登録",
       "success": "メールマガジンへの登録が完了しました"
     },
-
     "cookie_bar": {
       "accept": "許可する",
       "decline": "拒否する"
     }
   },
-
   "cart": {
     "general": {
       "title": "カート",
@@ -140,7 +126,6 @@
         "other": "{{ count }}点"
       }
     },
-
     "shipping_estimator": {
       "estimate_shipping": "送料を確認する",
       "country": "国・地域",
@@ -153,7 +138,6 @@
       "error": "送料を取得できませんでした。入力内容をご確認ください。"
     }
   },
-
   "collection": {
     "general": {
       "filters": "絞り込み",
@@ -179,7 +163,6 @@
         "other": "全{{ count }}件"
       }
     },
-
     "product": {
       "sold_out": "売り切れ",
       "discount_html": "{{ savings }}引き",
@@ -193,7 +176,6 @@
       }
     }
   },
-
   "product": {
     "general": {
       "description": "商品説明",
@@ -215,13 +197,11 @@
         "other": "{{ count }}件"
       }
     },
-
     "volume_pricing": {
       "title": "数量別の価格",
       "minimum": "{{ quantity }}個以上",
       "price_at_each": "1点あたり{{ price }}"
     },
-
     "form": {
       "choose_options": "オプションを選択",
       "quantity": "数量",
@@ -239,14 +219,12 @@
       },
       "contact_us": "お問い合わせはこちら"
     },
-
     "quantity": {
       "minimum_of": "最低{{ min }}点",
       "maximum_of": "最大{{ max }}点",
       "increment_of": "{{ step }}点単位"
     }
   },
-
   "store_availability": {
     "general": {
       "view_store_info": "店舗情報を見る",
@@ -257,7 +235,6 @@
       "pick_up_unavailable_at": "現在、{{ location_name }}では店舗受け取りを利用できません"
     }
   },
-
   "list_collections": {
     "general": {
       "title": "コレクション",
@@ -270,7 +247,6 @@
       }
     }
   },
-
   "blog": {
     "general": {
       "empty": "現在、公開中の記事はありません。",
@@ -279,7 +255,6 @@
       "all_posts": "すべての記事"
     }
   },
-
   "article": {
     "general": {
       "written_by": "執筆：{{ author }}",
@@ -294,7 +269,6 @@
         "other": "{{ count }} 分"
       }
     },
-
     "comments": {
       "leave_comment": "コメントを書く",
       "moderated": "コメントは内容を確認したうえで掲載します。",
@@ -311,12 +285,10 @@
       }
     }
   },
-
   "customer": {
     "general": {
       "title": "マイページ"
     },
-
     "login": {
       "title": "ログイン",
       "instructions": "メールアドレスとパスワードを入力してください:",
@@ -327,7 +299,6 @@
       "new_customer": "新規のお客様ですか？",
       "create_account": "アカウントを作成する"
     },
-
     "recover_password": {
       "title": "パスワードの再設定",
       "instructions": "ご登録のメールアドレスを入力してください。",
@@ -337,7 +308,6 @@
       "back_to_login": "ログイン画面に戻る",
       "success": "パスワード再設定の手順をメールでお送りしました。"
     },
-
     "activate_account": {
       "title": "アカウントを有効にする",
       "instructions": "パスワードを入力してアカウントを作成してください:",
@@ -346,7 +316,6 @@
       "submit": "有効にする",
       "cancel": "キャンセル"
     },
-
     "reset_password": {
       "title": "パスワードをリセットする",
       "instructions": "お客様のアカウント用の新しいパスワードを入力してください:",
@@ -354,7 +323,6 @@
       "password_confirmation": "パスワードの確認",
       "submit": "リセット"
     },
-
     "register": {
       "title": "登録",
       "instructions": "以下の項目を入力してください。",
@@ -366,7 +334,6 @@
       "already_have_account": "既にアカウントをお持ちですか？",
       "login": "ログイン"
     },
-
     "orders": {
       "title": "注文内容",
       "no_orders": "注文履歴はありません。",
@@ -399,7 +366,6 @@
       "shipping_address": "配送先住所",
       "billing_address": "請求先住所"
     },
-
     "addresses": {
       "title": "住所一覧",
       "no_address": "登録済みの住所はありません。",
@@ -423,12 +389,10 @@
       "province": "都道府県",
       "set_default": "通常使う住所に設定する"
     },
-
     "logout": {
       "title": "ログアウト"
     }
   },
-
   "search": {
     "general": {
       "title": "検索",
@@ -444,7 +408,6 @@
       "collections": "コレクション一覧"
     }
   },
-
   "contact": {
     "form": {
       "name": "氏名",
@@ -454,7 +417,6 @@
       "successfully_sent": "お問い合わせを送信しました。"
     }
   },
-
   "gift_card": {
     "issued": {
       "subtext": "ギフトカードをお届けします。",
@@ -469,7 +431,6 @@
       "add_to_apple_wallet": "Apple Walletへの登録",
       "go_to_store": "ストアへ行く"
     },
-
     "recipient": {
       "checkbox": "ギフトとして贈る",
       "email_label": "お届け先のメールアドレス",
@@ -478,7 +439,6 @@
       "message_label": "メッセージ（任意）"
     }
   },
-
   "password": {
     "general": {
       "store_owner": "ストアオーナーですか？",
@@ -486,25 +446,29 @@
       "powered_by": "このストアが利用しているシステムは",
       "enter_password": "パスワードを入力する"
     },
-
     "password": {
       "label": "ストアにアクセスするにはパスワードを入力してください",
       "input": "パスワード",
       "submit": "入力"
     },
-
     "newsletter": {
       "success": "メールマガジンに登録されました",
       "email": "メールアドレス",
       "submit": "通知を受け取る"
     }
   },
-
   "404": {
     "general": {
       "title": "ページが見つかりませんでした",
       "description": "申し訳ありませんが、このページは存在しません",
       "back_to_home": "ホームに戻る"
+    }
+  },
+  "customer_accounts": {
+    "sign_in": {
+      "step_one": {
+        "input_field_label": "メールアドレス"
+      }
     }
   }
 }
