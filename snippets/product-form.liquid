@@ -59,7 +59,7 @@
 
               <div class="product-form__option-selector" data-selector-type="{{ selector_type | replace: '_', '-' | escape }}">
                 <div class="product-form__option-info">
-                  <span class="product-form__option-name">{{ option.name }}:</span>
+                  <span class="product-form__option-name">{{ option.name | escape }}{% unless request.locale.iso_code == 'ja' %}:{% endunless %}</span>
 
                   {%- if selector_type != 'dropdown' -%}
                     <span id="{{ option_id }}-value" class="product-form__option-value">{{ option.selected_value }}</span>
@@ -298,7 +298,7 @@
       {%- when 'quantity_selector' -%}
         {%- if request.page_type != 'password' and product.available -%}
           <div data-block-type="quantity-selector" data-block-id="{{ block.id }}" class="product-form__quantity" {{ block.shopify_attributes }}>
-            <span class="product-form__quantity-label">{{ 'product.form.quantity' | t }}:</span>
+            <span class="product-form__quantity-label">{{ 'product.form.quantity' | t }}{% unless request.locale.iso_code == 'ja' %}:{% endunless %}</span>
 
             <quantity-selector class="quantity-selector">
               <button type="button" class="quantity-selector__button">

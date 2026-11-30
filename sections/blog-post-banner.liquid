@@ -1,3 +1,14 @@
+{%- liquid
+  assign breadcrumb_title = blog.title
+  if request.locale.iso_code == 'ja'
+    case blog.handle
+      when 'news'
+        assign breadcrumb_title = 'お知らせ'
+      when 'magazine'
+        assign breadcrumb_title = 'マガジン'
+    endcase
+  endif
+-%}
 <style>
   #shopify-section-{{ section.id }} {
     {%- if section.settings.blog_header_text_color == 'rgba(0,0,0,0)' -%}
@@ -27,7 +38,7 @@
       </li>
 
       <li class="breadcrumb__item">
-        <a class="breadcrumb__link" href="{{ blog.url }}">{{- blog.title -}}</a>
+        <a class="breadcrumb__link" href="{{ blog.url }}">{{ breadcrumb_title | escape }}</a>
       </li>
 
       <li class="breadcrumb__item">

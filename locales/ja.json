@@ -27,7 +27,7 @@
     "pagination": {
       "previous_page": "前のページ",
       "next_page": "次のページ",
-      "go_to_page": "ページに移動する {{page}}"
+      "go_to_page": "{{page}}ページへ移動"
     },
 
     "accessibility": {
@@ -36,25 +36,25 @@
       "previous": "戻る",
       "next": "次へ",
       "play_video": "動画を再生する",
-      "go_to_slide": "スライドに移動 {{num}}",
+      "go_to_slide": "{{num}}枚目のスライドを表示",
       "delete": "削除",
-      "show_product": "製品を表示する {{title}}",
+      "show_product": "「{{title}}」を表示",
       "star_reviews_info": "{{ rating_max }}つ星中{{ rating_value }}つ"
     },
 
     "social": {
       "facebook_share": "Facebookで共有する",
       "pinterest_pin": "Pinterestでピン留めする",
-      "twitter_tweet": "Tweetでつぶやく",
+      "twitter_tweet": "Xで共有する",
       "email_share": "メールで共有する",
-      "email_label": "Eメール",
-      "follow_label": "フォローはこちら {{ social_media }}"
+      "email_label": "メールアドレス",
+      "follow_label": "{{ social_media }}でフォローする"
     },
 
     "newsletter": {
-      "email": "あなたのメールアドレス",
-      "subscribe": "サブスクライブする",
-      "success": "あなたはメールマガジンにサブスクライブしました"
+      "email": "メールアドレス",
+      "subscribe": "メールマガジンに登録する",
+      "success": "メールマガジンへの登録が完了しました。"
     },
 
     "faq": {
@@ -91,11 +91,11 @@
     "general": {
       "language": "言語",
       "country": "国/地域",
-      "we_accept": "受付可能"
+      "we_accept": "ご利用いただけるお支払い方法"
     },
 
     "newsletter": {
-      "email": "あなたのメールアドレス",
+      "email": "メールアドレス",
       "submit": "登録",
       "success": "メールマガジンへの登録が完了しました"
     },
@@ -201,7 +201,7 @@
       "sku": "SKU:",
       "regular_price": "通常価格",
       "sale_price": "セール価格",
-      "view_in_space": "自分のスペースで見る",
+      "view_in_space": "実際の空間に表示する",
       "zoom": "画像を拡大",
       "share": "共有",
       "size_chart": "サイズ表",
@@ -250,11 +250,11 @@
   "store_availability": {
     "general": {
       "view_store_info": "店舗情報を見る",
-      "check_other_stores": "他店での在庫状況を確認する",
-      "pick_up_available": "商品のピックアップ可能",
-      "pick_up_currently_unavailable": "商品のピックアップは現在利用できません",
-      "pick_up_available_at": "{{ location_name }}でピックアップ可能です",
-      "pick_up_unavailable_at": "現在{{ location_name }}でピックアップは利用できません"
+      "check_other_stores": "他の店舗の在庫を確認する",
+      "pick_up_available": "店舗で受け取れます",
+      "pick_up_currently_unavailable": "現在、店舗受け取りは利用できません",
+      "pick_up_available_at": "{{ location_name }}で受け取れます",
+      "pick_up_unavailable_at": "現在、{{ location_name }}では店舗受け取りを利用できません"
     }
   },
 
@@ -262,11 +262,11 @@
     "general": {
       "title": "コレクション",
       "empty": "このストアにコレクションはありません。",
-      "back_to_home": "ホームページに戻る",
+      "back_to_home": "ホームに戻る",
       "products_count": {
-        "zero": "製品なし",
-        "one": "{{count}} 製品あり",
-        "other": "{{count}} 製品あり"
+        "zero": "掲載中の商品はありません",
+        "one": "商品{{count}}点",
+        "other": "商品{{count}}点"
       }
     }
   },
@@ -314,7 +314,7 @@
 
   "customer": {
     "general": {
-      "title": "マイアカウント"
+      "title": "マイページ"
     },
 
     "login": {
@@ -457,13 +457,13 @@
 
   "gift_card": {
     "issued": {
-      "subtext": "あなたのギフトカードはこちらです!",
+      "subtext": "ギフトカードをお届けします。",
       "illustration": "ギフトカードのイラスト",
-      "disabled": "あなたのギフトカードは無効になっています",
-      "expired": "あなたのギフトカードの有効期限は {{expiry}} にて切れました",
+      "disabled": "このギフトカードは無効です。",
+      "expired": "このギフトカードの有効期限は{{expiry}}に終了しました。",
       "expires_on": "有効期限 {{expiry}}",
-      "redeem": "ギフトカードのご利用には、チェックアウト時にこのコードをご利用ください:",
-      "remaining_amount_html": "残りの金額: {{balance}} ({{initial_value}}中)",
+      "redeem": "購入手続きで次のギフトカードコードを入力してください。",
+      "remaining_amount_html": "残高：{{balance}}（発行額：{{initial_value}}）",
       "print": "印刷する",
       "scan_qr_code": "このQRコードを読み取る:",
       "add_to_apple_wallet": "Apple Walletへの登録",
@@ -471,11 +471,11 @@
     },
 
     "recipient": {
-      "checkbox": "ギフトとしてこれを送る",
-      "email_label": "受信者のメール",
-      "name_label": "受信者の名前 (任意）",
-      "send_on_label": "送信日 (任意)",
-      "message_label": "メッセージ (任意)"
+      "checkbox": "ギフトとして贈る",
+      "email_label": "お届け先のメールアドレス",
+      "name_label": "お届け先のお名前（任意）",
+      "send_on_label": "送信日（任意）",
+      "message_label": "メッセージ（任意）"
     }
   },
 
@@ -495,7 +495,7 @@
 
     "newsletter": {
       "success": "メールマガジンに登録されました",
-      "email": "あなたのメールアドレス",
+      "email": "メールアドレス",
       "submit": "通知を受け取る"
     }
   },

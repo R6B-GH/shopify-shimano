@@ -29,7 +29,7 @@
   /* フォント */
   --c-font-jp: "Gen Interface JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
   --c-font-en: "Orbitron", "Gen Interface JP", sans-serif;
-  --c-font-en-sub: "Oxanium", "Orbitron", sans-serif;
+  --c-font-en-sub: "Oxanium", "Orbitron", var(--c-font-jp);
 
   /* レイアウト */
   --c-container-max: 1600px;

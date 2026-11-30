@@ -1,3 +1,14 @@
+{%- liquid
+  assign breadcrumb_title = blog.title
+  if request.locale.iso_code == 'ja'
+    case blog.handle
+      when 'news'
+        assign breadcrumb_title = 'お知らせ'
+      when 'magazine'
+        assign breadcrumb_title = 'マガジン'
+    endcase
+  endif
+-%}
 <section>
   {%- if blog.articles_count == 0 -%}
     <div class="empty-state text-container">
@@ -27,9 +38,9 @@
 
               <li class="breadcrumb__item">
                 {%- if current_tags -%}
-                  <a class="breadcrumb__link" href="{{ blog.url }}">{{ blog.title }}</a>
+                  <a class="breadcrumb__link" href="{{ blog.url }}">{{ breadcrumb_title | escape }}</a>
                 {%- else -%}
-                  <span class="breadcrumb__link" aria-current="page">{{ blog.title }}</span>
+                  <span class="breadcrumb__link" aria-current="page">{{ breadcrumb_title | escape }}</span>
                 {%- endif -%}
               </li>
 
