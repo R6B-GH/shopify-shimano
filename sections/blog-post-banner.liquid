@@ -3,9 +3,9 @@
   if request.locale.iso_code == 'ja'
     case blog.handle
       when 'news'
-        assign breadcrumb_title = 'お知らせ'
+        assign breadcrumb_title = 'NEWS'
       when 'magazine'
-        assign breadcrumb_title = 'マガジン'
+        assign breadcrumb_title = 'MAGAZINE'
     endcase
   endif
 -%}

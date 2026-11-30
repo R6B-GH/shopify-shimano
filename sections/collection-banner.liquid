@@ -25,7 +25,7 @@
     <nav aria-label="{{ 'general.breadcrumb.title' | t }}" class="breadcrumb breadcrumb--floating text--xsmall hidden-phone">
       <ol class="breadcrumb__list" role="list">
         <li class="breadcrumb__item">
-          <a class="breadcrumb__link" href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
+          <a class="breadcrumb__link" href="{{ routes.root_url }}">{% if request.locale.iso_code == 'ja' %}HOME{% else %}{{ 'general.breadcrumb.home' | t }}{% endif %}</a>
         </li>
 
         <li class="breadcrumb__item">
