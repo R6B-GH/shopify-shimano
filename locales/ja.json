@@ -147,7 +147,7 @@
       "province": "都道府県・州",
       "zip_code": "郵便番号",
       "submit": "送料を確認する",
-      "no_results": "申し訳ありませんが、お客様のご住所への発送は現在行っておりません",
+      "no_results": "この住所への配送には対応していません。",
       "one_result": "この配送先に適用される送料は以下のとおりです。",
       "multiple_results": "この配送先で選べる配送方法は以下のとおりです。",
       "error": "送料を取得できませんでした。入力内容をご確認ください。"
@@ -158,7 +158,7 @@
     "general": {
       "filters": "絞り込み",
       "show_filters": "絞り込み",
-      "all_products": "全ての製品",
+      "all_products": "すべての商品",
       "view_results": "絞り込む",
       "apply_filters": "検索",
       "clear_filters": "条件をクリア",
@@ -168,47 +168,47 @@
       "price_filter": "{{min_price}} - {{max_price}}",
       "no_results_title": "該当する商品がありません",
       "no_results_label": "条件を変更して、もう一度お試しください。",
-      "no_results_button": "フィルターをリセットする",
+      "no_results_button": "絞り込みを解除する",
       "empty_title": "現在、商品がありません",
       "empty_label": "このカテゴリーには、現在掲載中の商品がありません。",
       "empty_button": "商品一覧を見る",
-      "sort_by": "並び替え",
+      "sort_by": "並べ替え",
       "products_count": {
-        "zero": "{{ count }} 製品",
-        "one": "{{ count }} 製品",
-        "other": "{{ count }} 製品"
+        "zero": "全{{ count }}件",
+        "one": "全{{ count }}件",
+        "other": "全{{ count }}件"
       }
     },
 
     "product": {
       "sold_out": "売り切れ",
-      "discount_html": "{{ savings }}節約する",
+      "discount_html": "{{ savings }}引き",
       "from_price_html": "{{ price_min }}より",
-      "add_to_cart": "+ カートに追加する",
-      "add_to_cart_short": "カートに追加",
+      "add_to_cart": "カートに入れる",
+      "add_to_cart_short": "カートに入れる",
       "quick_view": "クイックビュー",
       "available_colors_count": {
-        "one": "{{ count }} カラー対応",
-        "other": "{{ count }} カラー対応"
+        "one": "全{{ count }}色",
+        "other": "全{{ count }}色"
       }
     }
   },
 
   "product": {
     "general": {
-      "description": "説明文",
-      "reviews": "口コミ ({{ rating_count }})",
+      "description": "商品説明",
+      "reviews": "レビュー（{{ rating_count }}件）",
       "sku": "SKU:",
       "regular_price": "通常価格",
       "sale_price": "セール価格",
       "view_in_space": "自分のスペースで見る",
-      "zoom": "ズームイン",
+      "zoom": "画像を拡大",
       "share": "共有",
       "size_chart": "サイズ表",
       "need_help": "お困りですか？",
       "view_details": "詳細表示",
-      "include_taxes": "税込み",
-      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link link--accented\">Shipping calculated<\/a> at checkout",
+      "include_taxes": "税込",
+      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link link--accented\">送料</a>は購入手続き時に表示されます。",
       "reviews_count": {
         "zero": "{{ count }}件",
         "one": "{{ count }}件",
@@ -217,33 +217,33 @@
     },
 
     "volume_pricing": {
-      "title": "量による価格",
+      "title": "数量別の価格",
       "minimum": "{{ quantity }}個以上",
-      "price_at_each": "{{ price }}/ユニットで"
+      "price_at_each": "1点あたり{{ price }}"
     },
 
     "form": {
       "choose_options": "オプションを選択",
       "quantity": "数量",
       "variant": "バリエーション",
-      "unavailable": "選択不可能",
+      "unavailable": "選択できません",
       "pre_order": "先行予約",
-      "add_to_cart": "カートに追加する",
+      "add_to_cart": "カートに入れる",
       "sold_out": "売り切れ",
       "in_stock": "在庫あり",
       "oversell_stock": "近日中に再入荷予定",
       "incoming_stock": "{{ next_incoming_date }}再入荷予定",
       "low_stock_with_quantity_count": {
-        "one": "残り在庫数{{count}}",
-        "other": "残り在庫数{{count}}"
+        "one": "残り{{count}}点",
+        "other": "残り{{count}}点"
       },
       "contact_us": "お問い合わせはこちら"
     },
 
     "quantity": {
-      "minimum_of": "{{ min }}の最小",
-      "maximum_of": "{{ max }}の最大",
-      "increment_of": "{{ step }}の増分"
+      "minimum_of": "最低{{ min }}点",
+      "maximum_of": "最大{{ max }}点",
+      "increment_of": "{{ step }}点単位"
     }
   },
 
@@ -329,13 +329,13 @@
     },
 
     "recover_password": {
-      "title": "パスワードの復元",
-      "instructions": "あなたのメールアドレスを入力してください:",
+      "title": "パスワードの再設定",
+      "instructions": "ご登録のメールアドレスを入力してください。",
       "email": "メールアドレス",
-      "submit": "復元",
-      "remember_password": "パスワードを覚えますか？",
+      "submit": "再設定メールを送信する",
+      "remember_password": "パスワードを思い出しましたか？",
       "back_to_login": "ログイン画面に戻る",
-      "success": "あなたのメールアドレスに、パスワードを復元するための手順を記載したメールを送信しました。"
+      "success": "パスワード再設定の手順をメールでお送りしました。"
     },
 
     "activate_account": {
@@ -357,7 +357,7 @@
 
     "register": {
       "title": "登録",
-      "instructions": "以下の項目を入力してください:",
+      "instructions": "以下の項目を入力してください。",
       "first_name": "名",
       "last_name": "姓",
       "email": "メールアドレス",
@@ -369,8 +369,8 @@
 
     "orders": {
       "title": "注文内容",
-      "no_orders": "あなたはまだ何も注文していません",
-      "start_shopping": "ショッピングを開始する",
+      "no_orders": "注文履歴はありません。",
+      "start_shopping": "買い物を続ける",
       "back_to_orders": "注文一覧へ戻る",
       "number": "ご注文番号",
       "order_name": "注文 {{name}}",
@@ -378,15 +378,15 @@
       "payment_status": "お支払い状況",
       "fulfillment_status": "ご注文商品の状況",
       "view_details": "注文内容の確認",
-      "cancelled_at": "キャンセルした日付: {{date}}. 理由: {{reason}}",
-      "fulfillment_with_url_and_number_html": "全ての商品は {{date}}に発送されました。 ご注文商品の追跡は {{tracking_number}} または、<a href=\"{{tracking_url}}\" target=\"_blank\">clicking here</a>より追跡可能です",
-      "fulfillment_with_url_html": "全ての商品は {{date}}に発送されました。ご注文商品の追跡は <a href=\"{{tracking_url}}\" target=\"_blank\">clicking here</a>より可能です",
-      "fulfillment_with_number_html": "全ての商品は {{date}}に発送されました。 ご注文商品の追跡番号は {{tracking_number}}になります",
-      "fulfillment_html": "全ての商品は {{date}}に発送されました。",
-      "line_fulfillment_with_url_and_number_html": "この製品は {{date}}に発送されました。 ご注文商品の追跡番号は {{tracking_number}} または、 <a href=\"{{tracking_url}}\" target=\"_blank\">clicking here</a>より追跡可能です",
-      "line_fulfillment_with_url_html": "この製品は {{date}}に発送されました。 ご注文商品の追跡は <a href=\"{{tracking_url}}\" target=\"_blank\">clicking here</a>より可能です",
-      "line_fulfillment_with_number_html": "この製品は {{date}}に発送されました。 ご注文商品の追跡番号は {{tracking_number}}になります",
-      "line_fulfillment_html": "この製品は {{date}}に発送されました.",
+      "cancelled_at": "キャンセル日：{{date}}（理由：{{reason}}）",
+      "fulfillment_with_url_and_number_html": "{{date}}にすべての商品を発送しました。追跡番号は{{tracking_number}}です。<a href=\"{{tracking_url}}\" target=\"_blank\" rel=\"noopener\">配送状況を確認する</a>",
+      "fulfillment_with_url_html": "{{date}}にすべての商品を発送しました。<a href=\"{{tracking_url}}\" target=\"_blank\" rel=\"noopener\">配送状況を確認する</a>",
+      "fulfillment_with_number_html": "{{date}}にすべての商品を発送しました。追跡番号は{{tracking_number}}です。",
+      "fulfillment_html": "{{date}}にすべての商品を発送しました。",
+      "line_fulfillment_with_url_and_number_html": "{{date}}にこの商品を発送しました。追跡番号は{{tracking_number}}です。<a href=\"{{tracking_url}}\" target=\"_blank\" rel=\"noopener\">配送状況を確認する</a>",
+      "line_fulfillment_with_url_html": "{{date}}にこの商品を発送しました。<a href=\"{{tracking_url}}\" target=\"_blank\" rel=\"noopener\">配送状況を確認する</a>",
+      "line_fulfillment_with_number_html": "{{date}}にこの商品を発送しました。追跡番号は{{tracking_number}}です。",
+      "line_fulfillment_html": "{{date}}にこの商品を発送しました。",
       "total": "合計",
       "subtotal": "小計",
       "discount": "割引",
@@ -402,26 +402,26 @@
 
     "addresses": {
       "title": "住所一覧",
-      "no_address": "あなたはまだ住所を保存していません",
+      "no_address": "登録済みの住所はありません。",
       "add_new": "新規住所の追加",
       "edit": "編集",
       "delete": "削除",
-      "delete_confirm": "このアドレスを削除してよろしいですか？",
+      "delete_confirm": "この住所を削除しますか？",
       "save": "保存",
-      "default_address": "デフォルトの住所",
-      "address_count": "登録された住所数 {{count}}",
-      "fill_address": "以下の項目を入力してください:",
+      "default_address": "通常使う住所",
+      "address_count": "登録済みの住所（{{count}}件）",
+      "fill_address": "以下の項目を入力してください。",
       "first_name": "名",
       "last_name": "姓",
-      "company": "勤め先",
+      "company": "会社名",
       "phone": "電話番号",
       "address1": "住所1",
       "address2": "住所2",
-      "city": "市町村",
+      "city": "市区町村",
       "zip": "郵便番号",
       "country": "国",
       "province": "都道府県",
-      "set_default": "デフォルトとして設定"
+      "set_default": "通常使う住所に設定する"
     },
 
     "logout": {
@@ -432,7 +432,7 @@
   "search": {
     "general": {
       "title": "検索",
-      "terms": "\"{{terms}}\" の検索結果",
+      "terms": "「{{terms}}」の検索結果",
       "search_placeholder": "商品名や品番で検索",
       "no_results": "該当する検索結果はありません。",
       "new_search": "新規検索",
@@ -450,8 +450,8 @@
       "name": "氏名",
       "email": "メールアドレス",
       "message": "メッセージ",
-      "submit": "提出",
-      "successfully_sent": "あなたのメールは送信されました"
+      "submit": "送信する",
+      "successfully_sent": "お問い合わせを送信しました。"
     }
   },
 

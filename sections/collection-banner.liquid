@@ -15,20 +15,22 @@
   ------------------------------------------------------------------------------------------
   {%- endcomment -%}
 
+  {%- if collection.handle == 'all' -%}
+    {%- assign display_title = 'collection.general.all_products' | t -%}
+  {%- else -%}
+    {%- assign display_title = collection.title | replace: '/', '・' -%}
+  {%- endif -%}
+
   {%- capture breadcrumb -%}
     <nav aria-label="{{ 'general.breadcrumb.title' | t }}" class="breadcrumb breadcrumb--floating text--xsmall hidden-phone">
       <ol class="breadcrumb__list" role="list">
         <li class="breadcrumb__item">
-          <a class="breadcrumb__link" href="{{ routes.root_url }}">{% if request.locale.iso_code == 'ja' %}HOME{% else %}{{ 'general.breadcrumb.home' | t }}{% endif %}</a>
+          <a class="breadcrumb__link" href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
         </li>
 
         <li class="breadcrumb__item">
           <span class="breadcrumb__link" aria-current="page">
-            {%- if collection.handle == 'all' -%}
-              {{- 'collection.general.all_products' | t -}}
-            {%- else -%}
-              {{- collection.title -}}
-            {%- endif -%}
+            {{- display_title | escape -}}
           </span>
         </li>
       </ol>
@@ -67,7 +69,7 @@
           <div class="image-overlay__content content-box content-box--{{ section.settings.text_width }} content-box--text-center content-box--center text-container">
             {%- if section.settings.show_collection_title -%}
               <h1 class="heading h1">
-                <split-lines reveal>{{ collection.title | replace: '/', '・' }}</split-lines>
+                <split-lines reveal>{{ display_title | escape }}</split-lines>
               </h1>
             {%- endif -%}
 
@@ -87,7 +89,7 @@
 
         <div class="page-header__text-wrapper text-container">
           {%- if section.settings.show_collection_title -%}
-            <h1 class="heading h1">{{ collection.title | replace: '/', '・' }}</h1>
+            <h1 class="heading h1">{{ display_title | escape }}</h1>
           {%- endif -%}
 
           {%- if section.settings.show_collection_description and collection.description != blank -%}

@@ -44,7 +44,7 @@
                 </span>
               {%- else -%}
                 <span class="price">
-                  <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+                  <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
 
                   {%- if settings.currency_code_enabled -%}
                     {{- product.selected_or_first_available_variant.price | money_with_currency -}}

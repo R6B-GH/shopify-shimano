@@ -175,7 +175,7 @@
 
                                 {%- capture price -%}
                                   <span class="price">
-                                    <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+                                    <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
 
                                     {%- if line_item.original_price == 0 -%}
                                       {{- 'cart.general.free' | t -}}
@@ -187,7 +187,7 @@
 
                                 {%- capture line_price -%}
                                   <span class="price {% if line_item.original_line_price > line_item.final_line_price or line_item.final_line_price == 0 %}price--highlight{% endif %}">
-                                    <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+                                    <span class="visually-hidden">{% if line_item.original_line_price > line_item.final_line_price or line_item.final_line_price == 0 %}{{ 'product.general.sale_price' | t }}{% else %}{{ 'product.general.regular_price' | t }}{% endif %}</span>
 
                                     {%- if line_item.final_line_price == 0 -%}
                                       {{- 'cart.general.free' | t -}}

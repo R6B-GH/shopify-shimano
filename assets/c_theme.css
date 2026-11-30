@@ -613,7 +613,9 @@ body .c_news-list__title, body .c_magazine__title {
   font-weight: 400;
 }
 .c_page-guide h1, .shopify-policy__title h1,
-.article__header .article__title, [data-cart-section] h1.heading {
+.article__header .article__title, [data-cart-section] h1.heading,
+.shopify-section--main-page .page-header h1, [data-search-fallback] h1.heading,
+[data-page-type="404"] main h1, [data-page-type="list-collections"] main h1 {
   font-family: var(--c-font-jp);
   font-weight: 700;
   font-size: var(--c-page-title-size);

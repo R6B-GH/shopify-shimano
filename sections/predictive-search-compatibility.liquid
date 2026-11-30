@@ -80,7 +80,7 @@ IMPORTANT NOTE: this section is not used for most stores. By default, when using
                             </span>
                           {%- else -%}
                             <span class="price">
-                              <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+                              <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
                               {{- 'collection.product.from_price_html' | t: price_min: price_min -}}
                             </span>
                           {%- endif -%}
@@ -98,12 +98,12 @@ IMPORTANT NOTE: this section is not used for most stores. By default, when using
                           {%- assign price_max = product.price_max | money -%}
               
                           <span class="price">
-                            <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+                            <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
                             {{- 'collection.product.from_price_html' | t: price_min: price_min, price_max: price_max -}}
                           </span>
                         {%- else -%}
                           <span class="price">
-                            <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+                            <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
                             {{- product.price | money -}}
                           </span>
                         {%- endif -%}

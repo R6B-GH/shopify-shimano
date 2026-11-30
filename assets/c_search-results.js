@@ -140,7 +140,7 @@
         panel.prepend(filter);
       }
     }
-    const countText = root.querySelector('.snize-header b, .snize-main-panel-collection-results-found b, .snize-products-tab-total')?.textContent.trim()
+    const countText = root.querySelector('.snize-header b, .snize-main-panel-collection-results-found b, .snize-products-tab-total')?.textContent.match(/[0-9][0-9,]*/)?.[0]
       || root.querySelector('.snize-header')?.textContent.match(/[0-9,]+(?=件)/)?.[0];
     if (countText) {
       const bar = root.querySelector('.snize-horizontal-left') || root.querySelector('.snize-main-panel');
@@ -152,11 +152,11 @@
           count.setAttribute('role', 'status');
           bar.prepend(count);
         }
-        const label = '全' + countText + '商品';
+        const label = '全' + countText + '件';
         if (count.textContent !== label) count.textContent = label;
       }
     }
-    for (const sort of root.querySelectorAll('.snize-main-panel-dropdown-button')) sort.setAttribute('aria-label', '並び替え');
+    for (const sort of root.querySelectorAll('.snize-main-panel-dropdown-button')) sort.setAttribute('aria-label', '並べ替え');
     for (const scope of [root, document.querySelector('#snize-modal-mobile-filters-dialog')].filter(Boolean)) {
       for (const input of scope.querySelectorAll('input.snize-product-filters-checkbox')) {
         const labels = {'In Stock':'在庫あり','Out of Stock':'在庫なし','Out of stock':'在庫なし','No discount':'割引なし'};

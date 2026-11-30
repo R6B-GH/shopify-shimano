@@ -149,7 +149,7 @@ html.c_catalog-drawer-open { overflow: hidden; }
   display: flex; align-items: center; gap: 8px; padding-inline: 0 16px !important;
 }
 #snize_results .snize-horizontal-right .snize-main-panel-dropdown-button::before {
-  content: '並び替え'; white-space: nowrap; padding-inline-start: 21px;
+  content: '並べ替え'; white-space: nowrap; padding-inline-start: 21px;
   background: left center / 14px 10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10' fill='none' stroke='%23111'%3E%3Cpath d='M0 1h14M0 5h10M0 9h7'/%3E%3C/svg%3E");
 }
 #snize_results .snize-horizontal-right .snize-main-panel-dropdown-button span {
@@ -184,4 +184,14 @@ html.c_catalog-drawer-open { overflow: hidden; }
 }
 #snize_results .snize-horizontal-right .snize-main-panel-dropdown-button {
   box-sizing: border-box !important; width: 100% !important; min-width: 0 !important;
+}
+
+#snize_results.snize .snize-product:not(.c_catalog-result) .snize-title {
+  font: 400 var(--c-card-text-size)/1.6 var(--c-font-jp);
+}
+#snize_results.snize .snize-product:not(.c_catalog-result) .snize-price {
+  font: 600 15px/1.4 var(--c-font-jp);
+}
+@media (max-width: 740px) {
+  #snize_results.snize .snize-product:not(.c_catalog-result) .snize-price { font-size: 14px; }
 }

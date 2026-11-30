@@ -164,7 +164,7 @@
               </button>
             {%- endif -%}
 
-            <span class="product-facet__meta-bar-item product-facet__meta-bar-item--count" role="status">全{{ collection.products_count }}商品</span>
+            <span class="product-facet__meta-bar-item product-facet__meta-bar-item--count" role="status">{{ 'collection.general.products_count' | t: count: collection.products_count }}</span>
 
             {%- if section.settings.show_sort_by -%}
               <div class="product-facet__meta-bar-item product-facet__meta-bar-item--sort">
