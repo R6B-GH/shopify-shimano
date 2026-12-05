@@ -18,10 +18,10 @@
 <style type="text/css">.wlm-message-pnf{text-align:center}#wlm-pwd-form{padding:30px 0;text-align:center}#wlm-wrapper{display:inline-block}#wlm-pwd-error{display:none;color:#FB8077;text-align:left;margin-top:10px;font-size:1.3rem}#wlm-pwd-error.wlm-error{border:1px solid #FB8077}#wlm-pwd-form-button{display:inline-block !important;height:auto !important;padding:8px 15px !important;background:black;border-radius:0 !important;color:#fff !important;text-decoration:none !important;vertical-align:top}.wlm-instantclick-fix,.wlm-item-selector{position:absolute;z-index:-999;display:none;height:0;width:0;font-size:0;line-height:0}#wlm-pwd-msg{margin-bottom:20px;text-align:left}#wlm-pwd-msg>p{margin-top:0;margin-bottom:0}.wlm-form-holder{display:flex}#wlm-pwd{border-color:black;border-width:1px;border-right:0;padding:0 10px}#wlm-pwd:focus-visible{outline:0}</style>
 
 {% assign wlmLockedTags408755 = false %}
-{% assign wlmLockedTags408754 = false %}
+{% assign wlmLockedTags408756 = false %}
 {% for tag in customer.tags %}
 {% if tag == 'owner_sephia_limited' %}{% assign wlmLockedTags408755 = true %}{% endif %}
-{% if tag == 'owner_sephia_limited' %}{% assign wlmLockedTags408754 = true %}{% endif %}
+{% if tag == 'owner_sephia_limited' %}{% assign wlmLockedTags408756 = true %}{% endif %}
 {% endfor %}
 
 {% unless wlmLockON or wlmSuperPage or template == 'customers/register' %}
@@ -74,7 +74,7 @@
 {% capture wlmPnfMsg %}<p>Sorry, we couldn't find this page.</p>{% endcapture %}
 {% capture wlmRedirectURL %}/account/login{% endcapture %}
 {% else %}
-{% unless wlmLockedTags408754 %}{% assign wlmLockON = true %}{% endunless %}
+{% unless wlmLockedTags408756 %}{% assign wlmLockON = true %}{% endunless %}
 {% if wlmLockON %}
 {% capture wlmPnfHead %}Page not found{% endcapture %}
 {% capture wlmPnfMsg %}<p>Sorry, we couldn't find this page.</p>{% endcapture %}
