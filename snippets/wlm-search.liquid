@@ -1,0 +1,10 @@
+{%- assign w_continue = 'no' -%}
+{% assign wlmHideItem_Search = false %}{% assign wlmLockedTags408753 = false %}
+{% for tag in customer.tags %}
+{% if tag == 'owner_sephia_limited' %}{% assign wlmLockedTags408753 = true %}{% endif %}
+{% endfor %}
+
+
+
+{% if wlmHideItem_Search == true %}{% continue %}{% endif %} {%- if wlm_is_render == 'yes' -%}{{- w_continue -}}{%-endif -%} 
+
