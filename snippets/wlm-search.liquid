@@ -1,11 +1,26 @@
 {%- assign w_continue = 'no' -%}
-{% assign wlmHideItem_Search = false %}{% assign wlmLockedTags408753 = false %}
+{% assign wlmHideItem_Search = false %}{% assign wlmLockedTags408755 = false %}
 {% assign wlmLockedTags408754 = false %}
 {% for tag in customer.tags %}
-{% if tag == 'owner_sephia_limited' %}{% assign wlmLockedTags408753 = true %}{% endif %}
+{% if tag == 'owner_sephia_limited' %}{% assign wlmLockedTags408755 = true %}{% endif %}
 {% if tag == 'owner_sephia_limited' %}{% assign wlmLockedTags408754 = true %}{% endif %}
 {% endfor %}
 
+
+{%  if wlm-search.object_type == 'product' and wlm-search.collections %}
+
+{% for c in wlm-search.collections %}
+
+    {% if c.id == 668723937464 %}
+{% unless customer %}
+{% assign wlmLockON = true %}
+  {% assign wlmHideItem_Search = true %}
+{% else %}
+{% unless wlmLockedTags408755 %}{% assign wlmHideItem_Search = true %}{% endunless %}
+{% endunless %}
+
+{% endif %}
+{% endfor %}{% endif %}
 
 
 {% if wlmHideItem_Search == true %}{% continue %}{% endif %} {%- if wlm_is_render == 'yes' -%}{{- w_continue -}}{%-endif -%} 
