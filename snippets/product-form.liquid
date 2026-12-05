@@ -24,6 +24,11 @@
       ----------------------------------------------------------------------------------------------------------------
       {%- endcomment -%}
       {%- when 'variant_picker' -%}
+        {%- if catalog_detail -%}
+          <div data-block-type="inventory" data-block-id="{{ block.id }}-low-stock" aria-live="polite">
+            {%- render 'c_low-stock-label', product: product, variant: product.selected_or_first_available_variant -%}
+          </div>
+        {%- endif -%}
         {%- unless product.has_only_default_variant -%}
           {%- assign size_chart_page = block.settings.size_chart_page -%}
           {%- assign found_size_option = false -%}

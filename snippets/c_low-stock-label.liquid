@@ -1,0 +1,29 @@
+{%- liquid
+  assign limit = settings.low_stock_label_threshold | default: 3
+  assign quantity = 0
+  if limit > 0 and product.available and product.template_suffix != 'pre-order'
+    if variant
+      if variant.available and variant.inventory_management and variant.inventory_policy == 'deny'
+        assign quantity = variant.inventory_quantity
+      endif
+    elsif product.variants_count == blank or product.variants.size == product.variants_count
+      for item in product.variants
+        if item.available
+          if item.inventory_management == nil or item.inventory_policy != 'deny'
+            assign quantity = 0
+            break
+          endif
+          if item.inventory_quantity > 0
+            assign quantity = quantity | plus: item.inventory_quantity
+          endif
+          if quantity > limit
+            break
+          endif
+        endif
+      endfor
+    endif
+  endif
+-%}
+{%- if quantity > 0 and quantity <= limit -%}
+  <span class="label label--subdued">{{ 'product.form.low_stock_with_quantity_count' | t: count: quantity }}</span>
+{%- endif -%}

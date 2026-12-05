@@ -73,6 +73,7 @@
       {% render 'c_wishlist-button', product: product %}
     </div>
 
+    {%- render 'c_low-stock-label', product: product -%}
     <a class="c_product-item__title" href="{{ product.url }}">{{ product.title | escape }}</a>
     <div class="c_product-item__footer">
       <div class="c_product-item__price">
