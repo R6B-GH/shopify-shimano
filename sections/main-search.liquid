@@ -234,6 +234,9 @@
 
                           <div class="product-list__inner">
                             {%- for product in filtered_results -%}
+                              {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+                              {%- assign wlm_visibility = wlm_visibility | strip -%}
+                              {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
                               {%- render 'product-item', product: product, sizes_attribute: sizes_attribute, reveal: settings.stagger_products_apparition -%}
                             {%- endfor -%}
                           </div>

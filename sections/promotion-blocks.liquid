@@ -206,6 +206,9 @@
                       {%- for i in (1..4) -%}
                         {%- assign option_setting = 'product_' | append: i -%}
                         {%- assign product = block.settings[option_setting] -%}
+                        {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+                        {%- assign wlm_visibility = wlm_visibility | strip -%}
+                        {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
 
                         {%- if product != blank -%}
                           <native-carousel-item {% if shown_products > 0 %}hidden{% endif %} class="promotion-block__product-list-item">

@@ -66,6 +66,9 @@
                 {%- assign id = parsed_term | split: 'id:' | last | times: 1 -%}
 
                 {%- for product in search.results -%}
+                  {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+                  {%- assign wlm_visibility = wlm_visibility | strip -%}
+                  {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
                   {%- if product.id == id -%}
                     {%- assign smallest_image_aspect_ratio = smallest_image_aspect_ratio | at_least: product.featured_media.aspect_ratio -%}
 

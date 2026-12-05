@@ -117,6 +117,9 @@
                 {%- capture sizes_attribute -%}(max-width: 740px) calc({{ 100.0 | divided_by: section.settings.mobile_products_per_row | ceil }}vw - 24px), calc((100vw - 80px) / {{ section.settings.products_per_row }} - {{ gap_width | ceil }}px){%- endcapture -%}
 
                 {%- for product in collection.products limit: section.settings.products_count -%}
+                  {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+                  {%- assign wlm_visibility = wlm_visibility | strip -%}
+                  {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
                   {%- if product.featured_media -%}
                     {%- assign smallest_image_aspect_ratio = smallest_image_aspect_ratio | at_least: product.featured_media.aspect_ratio -%}
                   {%- endif -%}

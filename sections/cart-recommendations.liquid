@@ -10,6 +10,9 @@
   {%- assign acceptable_recommendations_count = 0 -%}
 
   {%- for product in recommendations.products -%}
+    {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+    {%- assign wlm_visibility = wlm_visibility | strip -%}
+    {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
     {%- assign matching_product = cart.items | where: 'product_id', product.id | first -%}
 
     {%- if matching_product == blank -%}
@@ -40,6 +43,9 @@
         <div class="scroller">
           <div class="product-list__inner product-list__inner--scroller product-list__inner--desktop-no-scroller hide-scrollbar">
             {%- for product in recommendations.products -%}
+              {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+              {%- assign wlm_visibility = wlm_visibility | strip -%}
+              {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
               {%- if shown_products_count >= 4 -%}
                 {%- break -%}
               {%- endif -%}

@@ -294,6 +294,9 @@
           <div class="scroller__inner">
             <div class="product-content__featured-products-list">
               {%- for product in recommendations.products -%}
+                {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+                {%- assign wlm_visibility = wlm_visibility | strip -%}
+                {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
                 {%- render 'product-item', product: product, reduced_content: true, reduced_font_size: true, sizes_attribute: '(max-width: 740px) 105px, 215px' -%}
               {%- endfor -%}
             </div>

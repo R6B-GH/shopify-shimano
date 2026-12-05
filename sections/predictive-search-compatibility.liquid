@@ -46,6 +46,9 @@ IMPORTANT NOTE: this section is not used for most stores. By default, when using
 
         <ul class="predictive-search__product-list list--unstyled" role="list" data-type="products">
           {%- for product in product_results limit: 10 -%}
+            {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+            {%- assign wlm_visibility = wlm_visibility | strip -%}
+            {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
             <li class="predictive-search__product-item line-item line-item--centered">
               <a href="{{ product.url }}" class="line-item__content-wrapper">
                 {%- if product.featured_media -%}

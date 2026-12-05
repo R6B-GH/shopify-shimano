@@ -64,6 +64,9 @@
 
         <ul class="predictive-search__product-list list--unstyled" role="list" data-type="products">
           {%- for product in predictive_search.resources.products -%}
+            {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+            {%- assign wlm_visibility = wlm_visibility | strip -%}
+            {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
             <li class="predictive-search__product-item line-item line-item--centered">
               <a href="{{ product.url }}" class="line-item__content-wrapper" data-instant>
                 {%- if product.featured_media -%}
@@ -230,6 +233,9 @@
       <div class="predictive-search__results-categories-item" {% unless is_first %}hidden{% endunless %} id="predictive-search-collections">
         <ul class="predictive-search__product-list list--unstyled" role="list" data-type="collections">
           {%- for collection in predictive_search.resources.collections -%}
+            {%- capture wlm_visibility -%}{%- render 'wlm-collection' with collection, wlm_is_render: 'yes' -%}{%- endcapture -%}
+            {%- assign wlm_visibility = wlm_visibility | strip -%}
+            {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
             <li class="predictive-search__linklist-item">
               <a class="predictive-search__linklist-link" href="{{ collection.url }}" data-instant>
                 {{- collection.title -}}

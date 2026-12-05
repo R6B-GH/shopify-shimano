@@ -99,6 +99,9 @@
             {%- comment -%} 表示件数を先に数える（4点以上ならFocal標準のスライダーにする） {%- endcomment -%}
             {%- assign total = 0 -%}
             {%- for product in tab_collection.products -%}
+              {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+              {%- assign wlm_visibility = wlm_visibility | strip -%}
+              {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
               {%- if filter_tag != blank -%}
                 {%- unless product.tags contains filter_tag -%}{%- continue -%}{%- endunless -%}
               {%- endif -%}
@@ -109,6 +112,9 @@
             {%- capture items_html -%}
               {%- assign shown = 0 -%}
               {%- for product in tab_collection.products -%}
+                {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+                {%- assign wlm_visibility = wlm_visibility | strip -%}
+                {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
                 {%- if filter_tag != blank -%}
                   {%- unless product.tags contains filter_tag -%}{%- continue -%}{%- endunless -%}
                 {%- endif -%}
