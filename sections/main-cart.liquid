@@ -2,6 +2,9 @@
   <script src="{{ 'c_cart-actions.js' | asset_url }}" defer></script>
 {%- endif -%}
 <section data-cart-section="{{ section.id }}" data-item-count="{{ cart.item_count }}">
+<nav class="c_container c_page-guide__trail" aria-label="{{ 'general.breadcrumb.title' | t | escape }}">
+  <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t | escape }}</a><span aria-hidden="true"> / </span><span aria-current="page">{{ 'cart.general.title' | t | escape }}</span>
+</nav>
   <div class="container container--medium">
     {%- if cart.item_count > 0 -%}
       <div class="page-header">

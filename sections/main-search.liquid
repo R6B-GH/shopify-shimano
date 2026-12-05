@@ -60,6 +60,11 @@
   {%- endif -%}
 </style>
 
+{%- assign search_label = 'search.general.title' | t -%}
+<nav class="c_container c_page-guide__trail" aria-label="{{ 'general.breadcrumb.title' | t | escape }}">
+  <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t | escape }}</a><span aria-hidden="true"> / </span><span aria-current="page">{{ pages['search-results-page'].title | default: search_label | escape }}</span>
+</nav>
+
 {%- if search.performed -%}
   <div id="snize_results" class="snize container"></div>
 {%- endif -%}

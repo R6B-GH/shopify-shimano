@@ -70,9 +70,24 @@ managed at the theme level.
           }, {
             "@type": "ListItem",
             "position": 3,
-            "name": {{ blog.title | json }},
+            "name": {{ article.title | json }},
             "item": "{{ shop.url }}{{ article.url }}"
           }
+      {%- elsif request.page_type == 'cart' or request.page_type == 'search' -%}
+        {%- if request.page_type == 'cart' -%}
+          {%- assign current_label = 'cart.general.title' | t -%}
+          {%- assign current_path = routes.cart_url -%}
+        {%- else -%}
+          {%- assign search_label = 'search.general.title' | t -%}
+          {%- assign current_label = pages['search-results-page'].title | default: search_label -%}
+          {%- assign current_path = routes.search_url -%}
+        {%- endif -%}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ current_label | json }},
+          "item": {{ request.origin | append: current_path | json }}
+        }
       {%- elsif request.page_type == 'page' -%}
         ,{
             "@type": "ListItem",
