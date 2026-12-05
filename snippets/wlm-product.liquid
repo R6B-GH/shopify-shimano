@@ -1,7 +1,9 @@
 {%- assign w_continue = 'no' -%}
 {% assign wlmHideItem_Product = false %}{% assign wlmLockedTags408753 = false %}
+{% assign wlmLockedTags408754 = false %}
 {% for tag in customer.tags %}
 {% if tag == 'owner_sephia_limited' %}{% assign wlmLockedTags408753 = true %}{% endif %}
+{% if tag == 'owner_sephia_limited' %}{% assign wlmLockedTags408754 = true %}{% endif %}
 {% endfor %}
 
 
