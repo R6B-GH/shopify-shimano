@@ -1,6 +1,9 @@
 <div class="c_container">
   <div class="c_page-guide__body" data-wishlist-page>
-    <p role="status">{{ section.settings.unavailable | escape }}</p>
+    <p role="status" aria-live="polite">お気に入りを読み込んでいます。</p>
+    <p data-wishlist-fallback hidden>
+      <a href="{{ request.path }}" class="c_page-guide__link">ページを再読み込み</a>
+    </p>
     <ul class="c_wishlist-grid" role="list"></ul>
     <a href="{{ routes.all_products_collection_url }}" class="c_page-guide__link">商品一覧を見る</a>
   </div>

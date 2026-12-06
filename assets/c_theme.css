@@ -592,6 +592,11 @@ wishlist-action .swym-added svg,
 .c_wishlist-grid { list-style: none; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); }
 .c_wishlist-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: 12px; }
 
+/* Use the designed heart button after the wishlist SDK is ready. */
+#MainPaymentContainer:has(wishlist-action .swym-loaded:not([hidden])) .atw-button {
+  display: none !important;
+}
+
 /* Typography shared with the home page. */
 :root {
   --c-page-title-size: 32px;
