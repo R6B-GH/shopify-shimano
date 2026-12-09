@@ -19,6 +19,7 @@
             "video": "shopify://files/videos/マイムービー 25.mp4.mp4",
             "video_url": "",
             "video_url_sp": "",
+            "video_crop": 3,
             "text_position": "bottom_left",
             "label": "",
             "title": "NEW COLLECTION",
@@ -26,8 +27,7 @@
             "text": "今季の新作を、いち早くお届けします。",
             "button_text": "VIEW MORE",
             "button_link": "shopify://collections/all",
-            "link": "",
-            "video_crop": 3
+            "link": ""
           }
         }
       },
@@ -340,6 +340,7 @@
             "video": "shopify://files/videos/マイムービー 24.mp4-compressed.mp4",
             "video_url": "",
             "video_url_sp": "",
+            "video_crop": 10,
             "text_position": "bottom_left",
             "label": "SHIMANO",
             "title": "もっと自然へ、もっと人へ",
@@ -347,8 +348,7 @@
             "text": "ひとと自然がもっと身近になり、ともに生きるよろこびを分かち合うために、\n新しい夢の実現、新しい文化の創造をめざしてまいります。",
             "button_text": "",
             "button_link": "",
-            "link": "",
-            "video_crop": 10
+            "link": ""
           }
         }
       },
@@ -528,7 +528,7 @@
             "max_width": 1100,
             "corner_styling": "soft",
             "quote_marks_style": "serif",
-            "card_color": "#F9F9F9",
+            "card_color": "#f9f9f9",
             "stars_and_quote_marks_color": "#108474",
             "text_color": "#000000",
             "arrows_color": "#000000",
@@ -549,7 +549,7 @@
             "body": "<p>レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。</p>",
             "author": "ユーザー名",
             "date": "2026.12.05",
-            "product": ""
+            "product": "fs-272y"
           }
         },
         "review-2": {
@@ -585,6 +585,8 @@
         "subtitle": "お客様のレビュー",
         "title": "REVIEW",
         "source": "judgeme",
+        "limit": 3,
+        "show_product": true,
         "link_text": "",
         "link_url": "",
         "background": "rgba(0,0,0,0)",

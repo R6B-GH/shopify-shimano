@@ -32,6 +32,7 @@
         },
         "buy_buttons": {
           "type": "buy_buttons",
+          "disabled": true,
           "settings": {
             "show_payment_button": false,
             "show_gift_card_recipient": true,
@@ -64,6 +65,10 @@
         "judge_me_reviews_review_widget_Dw8iLy"
       ],
       "settings": {
+        "show_product_sections": true,
+        "specifications": "",
+        "shipping_guide": "",
+        "return_guide": "",
         "show_vendor": false,
         "show_sku": true,
         "show_badges": false,
@@ -77,8 +82,17 @@
         "enable_image_zoom": true,
         "show_thumbnails_on_mobile": true,
         "desktop_thumbnails_position": "left",
-        "transition_effect": "slide",
-        "show_product_sections": true
+        "transition_effect": "slide"
+      }
+    },
+    "history": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "subheading": "最近見た商品",
+        "title": "CHECKED ITEM",
+        "products_count": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
       }
     },
     "product-recommendations": {
@@ -89,14 +103,6 @@
         "recommendations_count": 4,
         "background": "rgba(0,0,0,0)",
         "text_color": "rgba(0,0,0,0)"
-      }
-    },
-    "history": {
-      "type": "recently-viewed-products",
-      "settings": {
-        "title": "CHECKED ITEM",
-        "subheading": "最近見た商品",
-        "products_count": 8
       }
     },
     "footer_banners": {
