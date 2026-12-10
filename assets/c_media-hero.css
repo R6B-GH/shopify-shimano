@@ -12,6 +12,12 @@
   }
 }
 
+.c_media-hero--opening {
+  aspect-ratio: auto;
+  height: 100vh;
+  height: 100dvh;
+}
+
 .c_media-hero .c_media-hero__slider,
 .c_media-hero__empty {
   position: absolute;

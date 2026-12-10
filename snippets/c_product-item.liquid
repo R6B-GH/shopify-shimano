@@ -1,14 +1,11 @@
-{%- comment -%}
---------------------------------------------------------
-  商品カード
-
-  引数:
-    product    : 商品オブジェクト（空の場合はプレースホルダー表示）
-    badge      : 'none' | 'coming_soon' | 'new' | 'rank'
-    index      : 並び順（rank時の順位表示に使用）
-    sizes      : img sizes属性
-    placeholder_index : プレースホルダー画像番号
-{%- endcomment -%}
+{%- doc -%}
+  Renders a product card with color selectors and a wishlist action.
+  @param {product} [product] - The product to display
+  @param {string} [badge] - Badge type
+  @param {number} [index] - Product rank
+  @param {string} [sizes] - Responsive image sizes
+  @param {number} [placeholder_index] - Placeholder image index
+{%- enddoc -%}
 
 {%- assign sizes = sizes | default: '(max-width: 740px) 45vw, 340px' -%}
 
@@ -35,7 +32,9 @@
 {%- if product != blank -%}
   {%- liquid
     assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />'
-    assign image_alt = product.featured_media.alt | default: product.title
+    assign selected_variant = product.selected_or_first_available_variant
+    assign featured_image = selected_variant.featured_media.preview_image | default: product.featured_media.preview_image
+    assign image_alt = featured_image.alt | default: product.title
     assign color_option = nil
     for option in product.options_with_values
       assign option_name = option.name | downcase
@@ -44,14 +43,19 @@
         break
       endif
     endfor
+    if color_option
+      assign color_index = color_option.position | minus: 1
+      assign active_color = selected_variant.options[color_index]
+      assign color_property = 'option' | append: color_option.position
+    endif
   -%}
   <div class="c_product-item">
     {{ badge_html }}
 
     <a class="c_product-item__image" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
-      {%- if product.featured_media != blank -%}
-        {{- product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', sizes: sizes, widths: '300,400,600,800', alt: image_alt -}}
-        {%- if product.media[1] != blank -%}
+      {%- if featured_image != blank -%}
+        {{- featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: sizes, widths: '300,400,600,800', alt: image_alt -}}
+        {%- if product.media[1] != blank and product.media[1].id != selected_variant.featured_media.id -%}
           {{- product.media[1] | image_url: width: 800 | image_tag: loading: 'lazy', sizes: sizes, widths: '300,400,600,800', class: 'c_product-item__image--hover', alt: '' -}}
         {%- endif -%}
       {%- else -%}
@@ -63,14 +67,52 @@
       {%- if color_option != nil and color_option.values.size > 0 -%}
         <ul class="c_product-item__swatches" aria-label="{{ color_option.name | escape }}">
           {%- for value in color_option.values limit: 6 -%}
-            <li class="c_product-item__swatch{% if forloop.first %} is-first{% endif %}" style="{% render 'color-swatch-style', swatch: value.swatch, value: value, color_swatch_config: color_swatch_config %}" title="{{ value | escape }}"></li>
+            {%- liquid
+              assign color_name = value.name | default: value
+              assign color_variant = value.variant
+              assign color_variants = nil
+              if color_name == active_color
+                assign color_variant = selected_variant
+              endif
+              if color_variant == blank or color_variant.available == false or color_variant.featured_media == blank
+                assign color_variants = product.variants | where: color_property, color_name
+                assign available_color_variant = color_variants | find: 'available', true
+                if color_name != active_color and color_variant.available != true
+                  assign color_variant = available_color_variant | default: color_variant | default: color_variants.first
+                endif
+              endif
+              assign color_image = color_variant.featured_media.preview_image
+              if color_image == blank
+                for same_color_variant in color_variants
+                  if same_color_variant.featured_media != blank
+                    assign color_image = same_color_variant.featured_media.preview_image
+                    break
+                  endif
+                endfor
+              endif
+              assign color_image = color_image | default: product.featured_media.preview_image
+              assign color_alt = color_image.alt | default: product.title
+            -%}
+            <li>
+              <button type="button" class="c_product-item__swatch"
+                aria-label="{{ color_name | escape }}" title="{{ color_name | escape }}"
+                aria-pressed="{% if color_name == active_color %}true{% else %}false{% endif %}"
+                data-card-variant="{{ color_variant.id }}"
+                {% if color_variant == blank %}disabled{% endif %}
+                {% if color_image != blank %}
+                  data-image="{{ color_image | image_url: width: 800 | escape }}"
+                  data-srcset="{{ color_image | image_url: width: 300 | escape }} 300w, {{ color_image | image_url: width: 400 | escape }} 400w, {{ color_image | image_url: width: 600 | escape }} 600w, {{ color_image | image_url: width: 800 | escape }} 800w"
+                  data-image-alt="{{ color_alt | escape }}"
+                {% endif %}
+                style="{% render 'color-swatch-style', swatch: value.swatch, value: color_name, color_swatch_config: color_swatch_config %}"></button>
+            </li>
           {%- endfor -%}
         </ul>
       {%- else -%}
         <span></span>
       {%- endif -%}
 
-      {% render 'c_wishlist-button', product: product %}
+      {% render 'c_wishlist-button', product: product, card: true, card_image: featured_image %}
     </div>
 
     {%- render 'c_low-stock-label', product: product -%}

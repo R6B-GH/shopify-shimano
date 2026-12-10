@@ -177,6 +177,12 @@
     }
   },
   "product": {
+    "wishlist": {
+      "open": "お気に入り一覧を開く",
+      "add": "お気に入りに追加",
+      "remove": "お気に入りから削除",
+      "error": "お気に入りを更新できませんでした。時間をおいてもう一度お試しください。"
+    },
     "general": {
       "description": "商品説明",
       "reviews": "レビュー（{{ rating_count }}件）",

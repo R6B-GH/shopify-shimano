@@ -404,8 +404,24 @@ c-splide.is-static .splide__list {
   background: var(--c-color-gray400) center / cover;
   box-shadow: inset 0 0 0 .5px #0002;
 }
-.c_product-item__swatch.is-first::before,
-#snize_results .c_product-item__swatch.is-first::before {
+.c_product-item__swatches > li {
+  display: flex;
+  align-items: center;
+}
+.c_product-item__swatch {
+  display: block;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.c_product-item__swatch:disabled { cursor: default; }
+.c_product-item__swatch::after {
+  content: "";
+  position: absolute;
+  inset: -7px -4px;
+}
+.c_product-item__swatch[aria-pressed="true"]::before,
+#snize_results .c_product-item__swatch[aria-pressed="true"]::before {
   content: "";
   position: absolute;
   inset: -3px;
@@ -434,6 +450,7 @@ c-splide.is-static .splide__list {
 .c_favorite-selected,
 #snize_results .c_favorite-selected { display: none; }
 .swym-added .c_favorite-selected,
+[data-card-wishlist][aria-pressed="true"] .c_favorite-selected,
 #snize_results .swym-added .c_favorite-selected { display: initial; }
 .c_product-item__meta wishlist-action,
 #snize_results .c_product-item__meta wishlist-action { position: relative; top: var(--heart-y); }
@@ -594,6 +611,32 @@ wishlist-action .c_product-item__fav.swym-button,
 }
 wishlist-action .c_product-item__fav[hidden],
 #snize_results wishlist-action .c_product-item__fav[hidden] { display: none !important; }
+.c_product-item :is(.c_product-item__swatch, .c_product-item__fav):focus:not(:focus-visible) {
+  outline: none;
+}
+.c_product-item :is(.c_product-item__swatch, .c_product-item__fav):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+.c_product-item__fav[aria-busy="true"] { cursor: progress; }
+.c_product-item__fav-status {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 calc(100% + 8px) auto;
+  width: max-content;
+  max-width: 140px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.c_product-item__fav-status:empty {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
 wishlist-action .swym-button::after,
 #snize_results wishlist-action .swym-button::after { content: none !important; }
 wishlist-action .swym-added svg,

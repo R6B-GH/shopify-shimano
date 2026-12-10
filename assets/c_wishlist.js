@@ -2,6 +2,133 @@ let wishlistSdk;
 let refreshFrame;
 const wishlistSelector = 'wishlist-action [data-swaction]';
 
+const cardWishlistSelector = '[data-card-wishlist]';
+const savedVariants = new Set();
+const pendingVariants = new Map();
+let cardWishlistReady = false;
+
+function showCardWishlistButton(button) {
+  if (!cardWishlistReady) return;
+  const selected = savedVariants.has(button.dataset.variantId);
+  button.previousElementSibling.hidden = true;
+  button.hidden = false;
+  button.setAttribute('aria-pressed', String(selected));
+  button.setAttribute('aria-label', selected ? button.dataset.removeLabel : button.dataset.addLabel);
+  button.setAttribute('aria-busy', String(pendingVariants.has(button.dataset.variantId)));
+}
+
+function syncCardWishlistButtons() {
+  document.querySelectorAll(cardWishlistSelector).forEach(showCardWishlistButton);
+}
+
+window.SwymCallbacks = window.SwymCallbacks || [];
+window.SwymCallbacks.push((sdk) => {
+  if (!sdk.fetch || !sdk.addToWishList || !sdk.removeFromWishList) return;
+  wishlistSdk = sdk;
+  const updateSavedVariants = (items) => {
+    savedVariants.clear();
+    for (const item of items || []) {
+      if (item.epi) savedVariants.add(String(item.epi));
+    }
+    cardWishlistReady = true;
+    syncCardWishlistButtons();
+  };
+  sdk.fetch(updateSavedVariants);
+  for (const [eventName, added] of [
+    [sdk.JSEvents?.addedToWishlist, true],
+    [sdk.JSEvents?.removedFromWishlist, false],
+  ]) {
+    if (!eventName) continue;
+    sdk.evtLayer?.addEventListener(eventName, (event) => {
+      const variant = event.detail?.d?.epi;
+      if (!variant) return;
+      if (added) savedVariants.add(String(variant));
+      else savedVariants.delete(String(variant));
+      syncCardWishlistButtons();
+    });
+  }
+});
+
+function selectCardColor(button) {
+  const card = button.closest('.c_product-item');
+  card.querySelectorAll('[data-card-variant]').forEach((swatch) => {
+    swatch.setAttribute('aria-pressed', String(swatch === button));
+  });
+
+  for (const link of card.querySelectorAll('a.c_product-item__image, a.c_product-item__title')) {
+    const url = new URL(link.href);
+    url.searchParams.set('variant', button.dataset.cardVariant);
+    link.href = url.href;
+  }
+
+  const image = card.querySelector('.c_product-item__image img');
+  if (image && button.dataset.image) {
+    image.alt = button.dataset.imageAlt;
+    image.srcset = button.dataset.srcset;
+    image.src = button.dataset.image;
+    const hoverImage = card.querySelector('.c_product-item__image--hover');
+    if (hoverImage) hoverImage.remove();
+  }
+
+  const favorite = card.querySelector(cardWishlistSelector);
+  if (favorite) {
+    favorite.dataset.variantId = button.dataset.cardVariant;
+    favorite.dataset.productImage = button.dataset.image || '';
+    favorite.nextElementSibling.textContent = '';
+    showCardWishlistButton(favorite);
+  }
+}
+
+function toggleCardWishlist(button) {
+  const variantId = button.dataset.variantId;
+  if (!cardWishlistReady || pendingVariants.has(variantId)) return;
+
+  const saved = savedVariants.has(variantId);
+  const status = button.nextElementSibling;
+  const product = {
+    epi: Number(variantId),
+    empi: Number(button.dataset.productId),
+    du: new URL(button.dataset.productUrl, location.origin).href,
+    dt: button.dataset.productTitle,
+    iu: button.dataset.productImage ? new URL(button.dataset.productImage, location.origin).href : '',
+    source: 'collections-grid',
+  };
+
+  status.textContent = '';
+  const request = Symbol();
+  pendingVariants.set(variantId, request);
+  syncCardWishlistButtons();
+
+  const finish = (success) => {
+    clearTimeout(timeout);
+    if (pendingVariants.get(variantId) !== request) return;
+    pendingVariants.delete(variantId);
+    if (success) {
+      if (saved) savedVariants.delete(variantId);
+      else savedVariants.add(variantId);
+    } else if (button.dataset.variantId === variantId) {
+      status.textContent = button.dataset.errorLabel;
+    }
+    syncCardWishlistButtons();
+  };
+  const timeout = setTimeout(() => finish(false), 10000);
+  const method = saved ? 'removeFromWishList' : 'addToWishList';
+  try {
+    wishlistSdk[method](product, () => finish(true), () => finish(false));
+  } catch {
+    finish(false);
+  }
+}
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-card-variant], button[data-card-wishlist]');
+  if (!button || button.disabled) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (button.hasAttribute('data-card-variant')) selectCardColor(button);
+  else toggleCardWishlist(button);
+}, true);
+
 function refreshWishlistButtons() {
   if (!wishlistSdk?.initializeActionButtons || refreshFrame) return;
   refreshFrame = requestAnimationFrame(() => {
@@ -25,7 +152,9 @@ window.SwymCallbacks.push((sdk) => {
 if (!customElements.get('wishlist-action')) {
   customElements.define('wishlist-action', class extends HTMLElement {
     connectedCallback() {
-      refreshWishlistButtons();
+      const button = this.querySelector(cardWishlistSelector);
+      if (button) showCardWishlistButton(button);
+      else refreshWishlistButtons();
     }
   });
 }

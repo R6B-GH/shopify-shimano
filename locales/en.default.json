@@ -195,6 +195,12 @@
   },
 
   "product": {
+    "wishlist": {
+      "open": "Open wishlist",
+      "add": "Add to wishlist",
+      "remove": "Remove from wishlist",
+      "error": "Your wishlist could not be updated. Please try again."
+    },
     "general": {
       "description": "Description",
       "reviews": "Reviews ({{ rating_count }})",
