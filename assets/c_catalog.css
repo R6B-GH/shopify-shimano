@@ -384,6 +384,14 @@ body[data-page-type="collection"] #facet-filters.drawer {
   border-radius: 999px;
 }
 [data-page-type="product"] .jdgm-write-review-modal__btn:not(:disabled) { background: var(--jdgm-primary-color); color: white; }
+[data-page-type="product"] .jdgm-write-review-modal :is(
+  .jdgm-write-review-modal__nav-btn-next,
+  .jdgm-write-review-modal__nav-btn-close
+):not(:disabled) {
+  background-color: var(--jdgm-primary-color) !important;
+  border-color: var(--jdgm-primary-color);
+  color: #fff !important;
+}
 [data-page-type="product"] .jdgm-write-review-modal .jdgm-star:is(.jdgm--on,:hover) { color: var(--jdgm-star-color) !important; }
 
 /* Keep the selected product image in view while reading the purchase details. */
