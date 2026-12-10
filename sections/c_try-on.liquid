@@ -1,0 +1,184 @@
+{{ 'c_try-on.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign product_image = section.settings.detail_image | default: images['fs-272y-1.jpg']
+  assign flow_id = 'TryOnFlow-' | append: section.id
+  assign fit_id = 'TryOnFit-' | append: section.id
+  assign faq_id = 'TryOnFaq-' | append: section.id
+-%}
+
+<div class="c_try-on">
+  <div class="c_container">
+    <nav class="c_try-on__breadcrumb" aria-label="パンくずリスト">
+      <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ page.title | escape }}</span>
+    </nav>
+
+    <section class="c_try-on__hero" aria-labelledby="TryOnTitle-{{ section.id }}">
+      <div class="c_try-on__intro">
+        <p class="c_try-on__service">{{ section.settings.service_label | escape }}</p>
+        <h1 id="TryOnTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+        <div class="rte">{{ section.settings.intro }}</div>
+        {% if section.settings.flow_link_label != blank %}
+          <a class="c_try-on__button" href="#{{ flow_id }}">{{ section.settings.flow_link_label | escape }} <span aria-hidden="true">↓</span></a>
+        {% endif %}
+      </div>
+      <figure class="c_try-on__hero-visual">
+        {%- if section.settings.hero_image != blank -%}
+          {{ section.settings.hero_image | image_url: width: 1440 | image_tag: widths: '480,720,960,1200,1440', sizes: '(min-width: 741px) 55vw, 100vw', fetchpriority: 'high' }}
+        {%- else -%}
+          <img src="{{ 'c_try-on-at-home.webp' | asset_url }}" width="1440" height="960" fetchpriority="high" alt="室内でフィッシングシューズのフィット感を確認するイメージ">
+        {%- endif -%}
+        {% if section.settings.hero_caption != blank %}<figcaption>{{ section.settings.hero_caption | escape }}</figcaption>{% endif %}
+      </figure>
+    </section>
+
+    {%- if section.settings.notice != blank -%}
+      <p class="c_try-on__notice">{{ section.settings.notice | escape }}</p>
+    {%- endif -%}
+
+    <dl class="c_try-on__facts" aria-label="試着サービスの概要">
+      <div><dt>対象商品</dt><dd>{{ section.settings.eligible | escape }}</dd></div>
+      <div><dt>お試し期間</dt><dd>{{ section.settings.period | escape }}</dd></div>
+      <div><dt>商品代金</dt><dd>{{ section.settings.payment | escape }}</dd></div>
+      <div><dt>返送料</dt><dd>{{ section.settings.return_fee | escape }}</dd></div>
+    </dl>
+
+    <section class="c_try-on__section" id="{{ flow_id }}" aria-labelledby="{{ flow_id }}-title">
+      <h2 id="{{ flow_id }}-title">{{ section.settings.flow_heading | escape }}</h2>
+      {%- if section.settings.flow_intro != blank -%}
+        <div class="c_try-on__flow-intro rte">{{ section.settings.flow_intro }}</div>
+      {%- endif -%}
+      <ol class="c_try-on__steps" role="list" style="--step-art: url('{{ 'c_try-on-flow.webp' | asset_url }}');">
+        {%- assign step = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'step' -%}
+            {%- assign step = step | plus: 1 -%}
+            <li {{ block.shopify_attributes }}>
+              <div class="c_try-on__step-heading">
+                <span class="c_try-on__step-number" aria-hidden="true">{{ step }}</span>
+                <h3>{{ block.settings.title | escape }}</h3>
+              </div>
+              {%- if block.settings.image != blank -%}
+                <div class="c_try-on__step-visual">
+                  {{ block.settings.image | image_url: width: 360 | image_tag: widths: '96,160,240,360', sizes: '(max-width: 740px) 96px, 144px', loading: 'lazy' }}
+                </div>
+              {%- elsif block.settings.illustration != blank and block.settings.illustration != 'none' -%}
+                <div class="c_try-on__step-visual" aria-hidden="true">
+                  <span class="c_try-on__step-art c_try-on__step-art--{{ block.settings.illustration }}"></span>
+                </div>
+              {%- endif -%}
+              <div class="c_try-on__step-body rte">{{ block.settings.body }}</div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    </section>
+
+    <section class="c_try-on__section c_try-on__fit" aria-labelledby="{{ fit_id }}">
+      {%- if product_image != blank -%}
+        <figure class="c_try-on__detail-visual">
+          {{ product_image | image_url: width: 1000 | image_tag: widths: '360,540,720,1000', sizes: '(min-width: 741px) 50vw, 100vw', loading: 'lazy' }}
+          {% if section.settings.detail_caption != blank %}<figcaption>{{ section.settings.detail_caption | escape }}</figcaption>{% endif %}
+        </figure>
+      {%- endif -%}
+      <div class="c_try-on__fit-text">
+        <h2 id="{{ fit_id }}">{{ section.settings.fit_heading | escape }}</h2>
+        <div class="rte">{{ section.settings.fit_body }}</div>
+        {%- if section.settings.size_guide_url != blank and section.settings.size_guide_label != blank -%}
+          <a class="c_try-on__button c_try-on__button--secondary" href="{{ section.settings.size_guide_url | escape }}">{{ section.settings.size_guide_label | escape }} <span aria-hidden="true">→</span></a>
+        {%- endif -%}
+      </div>
+    </section>
+
+    <section class="c_try-on__section c_try-on__faq" aria-labelledby="{{ faq_id }}">
+      <h2 id="{{ faq_id }}">{{ section.settings.faq_heading | escape }}</h2>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'question' -%}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.title | escape }}<span aria-hidden="true"></span></summary>
+            <div class="rte">{{ block.settings.body }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </section>
+
+    {%- if section.settings.contact_url != blank -%}
+      <div class="c_try-on__contact">
+        {% if section.settings.contact_text != blank %}<p>{{ section.settings.contact_text | escape }}</p>{% endif %}
+        <a class="c_try-on__button c_try-on__button--secondary" href="{{ section.settings.contact_url | escape }}">{{ section.settings.contact_label | escape }} <span aria-hidden="true">→</span></a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "自宅で試着のご案内",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "text", "id": "service_label", "label": "サービス名" },
+    { "type": "text", "id": "heading", "label": "メイン見出し" },
+    { "type": "richtext", "id": "intro", "label": "サービスの説明" },
+    { "type": "image_picker", "id": "hero_image", "label": "メイン写真" },
+    { "type": "text", "id": "hero_caption", "label": "メイン写真の補足", "default": "写真はイメージです" },
+    { "type": "text", "id": "notice", "label": "サービスの案内・注記" },
+    { "type": "text", "id": "eligible", "label": "対象商品" },
+    { "type": "text", "id": "period", "label": "お試し期間" },
+    { "type": "text", "id": "payment", "label": "商品代金" },
+    { "type": "text", "id": "return_fee", "label": "返送料" },
+    { "type": "header", "content": "ご利用の流れ" },
+    { "type": "text", "id": "flow_link_label", "label": "メインボタンの文言", "default": "ご利用の流れを見る" },
+    { "type": "text", "id": "flow_heading", "label": "流れの見出し", "default": "ご利用の流れ" },
+    { "type": "richtext", "id": "flow_intro", "label": "流れの説明" },
+    { "type": "header", "content": "試着とサイズのご案内" },
+    { "type": "image_picker", "id": "detail_image", "label": "補足の写真" },
+    { "type": "text", "id": "detail_caption", "label": "補足写真の注記", "default": "商品画像はイメージです" },
+    { "type": "text", "id": "fit_heading", "label": "試着の見出し", "default": "試着で確認したいこと" },
+    { "type": "richtext", "id": "fit_body", "label": "試着のポイント" },
+    { "type": "text", "id": "size_guide_label", "label": "サイズ表ボタンの文言", "default": "フットウェア目安表（PDF）" },
+    { "type": "url", "id": "size_guide_url", "label": "サイズ表のリンク" },
+    { "type": "header", "content": "よくあるご質問とお問い合わせ" },
+    { "type": "text", "id": "faq_heading", "label": "よくあるご質問の見出し", "default": "よくあるご質問" },
+    { "type": "text", "id": "contact_text", "label": "お問い合わせの案内文", "default": "サイズ選びや試着サービスについてご不明な点は、お問い合わせください。" },
+    { "type": "text", "id": "contact_label", "label": "お問い合わせボタンの文言", "default": "お問い合わせ" },
+    { "type": "url", "id": "contact_url", "label": "お問い合わせ先" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "ご利用の流れ",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "title", "label": "見出し" },
+        { "type": "richtext", "id": "body", "label": "内容" },
+        {
+          "type": "select",
+          "id": "illustration",
+          "label": "標準イラスト",
+          "options": [
+            { "value": "none", "label": "表示しない" },
+            { "value": "choose", "label": "商品を選ぶ" },
+            { "value": "order", "label": "申し込む" },
+            { "value": "arrive", "label": "商品が届く" },
+            { "value": "try", "label": "試着して決める" },
+            { "value": "pay", "label": "代金のお支払い" }
+          ],
+          "default": "none"
+        },
+        { "type": "image_picker", "id": "image", "label": "差し替え画像", "info": "選択すると標準イラストの代わりに表示します。" }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "よくあるご質問",
+      "settings": [
+        { "type": "text", "id": "title", "label": "質問" },
+        { "type": "richtext", "id": "body", "label": "回答" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "自宅で試着のご案内" }]
+}
+{% endschema %}
