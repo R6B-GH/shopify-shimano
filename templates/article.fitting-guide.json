@@ -11,13 +11,14 @@
   "sections": {
     "banner": {
       "type": "blog-post-banner",
-      "settings": {}
+      "settings": {
+        "show_category": true,
+        "blog_header_background": "#f5f5f5",
+        "blog_header_text_color": "#282828"
+      }
     },
     "content": {
       "type": "c_page-guide",
-      "settings": {
-        "show_heading": false
-      },
       "blocks": {
         "guide": {
           "type": "topic",
@@ -31,10 +32,15 @@
       },
       "block_order": [
         "guide"
-      ]
+      ],
+      "settings": {
+        "show_heading": false,
+        "intro": ""
+      }
     },
     "related": {
       "type": "blog-post-prev-next",
+      "disabled": true,
       "settings": {}
     }
   },
