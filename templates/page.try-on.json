@@ -10,33 +10,101 @@
 {
   "sections": {
     "guide": {
-      "type": "c_page-guide",
+      "type": "c_try-on",
       "settings": {
-        "intro": "<p>フィッシングウェアのサイズ選びに迷ったときは、次の順にご確認ください。</p>"
+        "service_label": "自宅で試着サービス",
+        "heading": "釣りの装備を、ご自宅で試してから選ぶ。",
+        "intro": "<p>対象のフィッシングシューズやウェーダーをご自宅でお試しいただけます。サイズや着用感を確かめてから、購入する商品をお選びください。</p>",
+        "notice": "サービス開始前のご案内です。対象品番や利用条件は、開始時にお知らせします。",
+        "eligible": "対象のフィッシングシューズ・ウェーダー",
+        "period": "商品到着から14日以内の予定",
+        "payment": "購入する商品分を試着後にお支払い",
+        "return_fee": "1点以上の購入で当ストア負担予定",
+        "flow_intro": "<p>商品選びから返品のお申し込み、お支払いまでの流れをご案内します。</p>",
+        "fit_body": "<p>シューズは、普段の釣行で使う靴下を履き、つま先のゆとりや足幅、かかとの収まりをご確認ください。</p><p>ウェーダーは、普段着用するインナーに合わせて、足まわりやウエストのゆとり、膝を曲げたときの動きやすさを室内でお確かめください。</p>",
+        "size_guide_url": "https://fish.shimano.com/content/dam/Shimanofish/LocalJP/Contentsrelated/support/product-related/apparel/footwear_sizelist/pdf/footwearsize_2024_v1.pdf#page=1",
+        "contact_url": "shopify://pages/contact"
       },
       "blocks": {
-        "topic1": {
-          "type": "topic",
+        "order": {
+          "type": "step",
           "settings": {
-            "title": "ご注文前のサイズ確認",
-            "text": "<ol><li>商品ページでカラーとサイズをお選びください。</li><li>サイズ表を、お手持ちのウェアや身体の寸法と照らし合わせてください。</li><li>ご不明な場合は商品名と品番、ご検討中のサイズを添えてご相談ください。</li></ol>",
-            "url": "/pages/contact",
-            "label": "サイズ選びについて相談する"
+            "title": "商品を選ぶ",
+            "body": "<p>対象商品ページで「自宅でお試し」を選びます。サイズや色を比べたいときは、複数点をお申し込みいただけます。</p>",
+            "illustration": "choose"
           }
         },
-        "topic2": {
-          "type": "topic",
+        "authorize": {
+          "type": "step",
           "settings": {
-            "title": "試着サービスの受付について",
-            "text": "<p>オンラインストアでの受付開始時期、対象商品、利用条件、お申し込み方法は、決まり次第こちらでご案内します。</p>",
-            "url": "",
-            "label": ""
+            "title": "0円で申し込む",
+            "body": "<p>クレジットカードの利用枠を一時的に確保します。お申し込み時に商品代金は請求されません。</p>",
+            "illustration": "order"
+          }
+        },
+        "delivery": {
+          "type": "step",
+          "settings": {
+            "title": "商品が届く",
+            "body": "<p>商品をご自宅にお届けします。到着日からお試し期間が始まります。箱・タグ・付属品は保管してください。</p>",
+            "illustration": "arrive"
+          }
+        },
+        "fit": {
+          "type": "step",
+          "settings": {
+            "title": "試着して決める",
+            "body": "<p>ご自宅でサイズや着用感を確かめ、購入する商品をお手元に残します。購入しない商品は、期限内にマイページから返品をお申し込みください。</p>",
+            "illustration": "try"
+          }
+        },
+        "keep": {
+          "type": "step",
+          "settings": {
+            "title": "残した商品のみお支払い",
+            "body": "<p>お試し期間の終了後、お手元に残した商品の代金が自動で決済されます。</p>",
+            "illustration": "pay"
+          }
+        },
+        "payment_question": {
+          "type": "question",
+          "settings": {
+            "title": "申し込みの時点で商品代金は請求されますか？",
+            "body": "<p>お申し込み時はクレジットカードの利用可能額を一時的に確保します。商品代金の請求は試着後です。カード会社によっては、一時的な利用枠の確保が明細に表示される場合があります。</p>"
+          }
+        },
+        "return_question": {
+          "type": "question",
+          "settings": {
+            "title": "購入しない商品はどのように返送しますか？",
+            "body": "<p>お試し期間内に返送をお申し込みいただき、ご案内に沿って返送する想定です。期限までに返送のお申し込みがない商品は、購入扱いになります。具体的な手続きは、サービス開始時にご案内します。</p>"
+          }
+        },
+        "shipping_question": {
+          "type": "question",
+          "settings": {
+            "title": "返送料はかかりますか？",
+            "body": "<p>1点以上ご購入いただいた場合は、返送料を当ストアが負担する予定です。すべての商品を返送する場合の費用や適用条件は、サービス開始時にご案内します。</p>"
+          }
+        },
+        "condition_question": {
+          "type": "question",
+          "settings": {
+            "title": "屋外で試着できますか？",
+            "body": "<p>お試しは室内でのサイズ確認を想定しています。屋外での使用はお控えください。返送時の商品の状態や箱・タグなどの条件は、サービス開始時にご案内します。</p>"
           }
         }
       },
       "block_order": [
-        "topic1",
-        "topic2"
+        "order",
+        "authorize",
+        "delivery",
+        "fit",
+        "keep",
+        "payment_question",
+        "return_question",
+        "shipping_question",
+        "condition_question"
       ]
     }
   },
