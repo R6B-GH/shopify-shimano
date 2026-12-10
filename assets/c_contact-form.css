@@ -14,6 +14,10 @@
   margin: 0 0 1em;
 }
 
+.c_contact-form__intro + .c_contact-form__form {
+  margin-block-start: 20px;
+}
+
 .c_contact-form__phone {
   margin: 0 0 40px;
   padding: clamp(16px, 4vw, 24px);
