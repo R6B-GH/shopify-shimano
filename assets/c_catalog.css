@@ -173,6 +173,11 @@ body[data-page-type="collection"] #facet-filters.drawer {
 .c_product-specs dd { margin: 0; }
 .shopify-section--main-product :is(.product, .product__info, .product__media, .product__media-list-wrapper) { min-width: 0; }
 @media (min-width: 1000px) {
+  #main .shopify-section--main-product > section > .container {
+    max-width: var(--c-container-max);
+    padding-inline-start: var(--c-gutter);
+  }
+
   .shopify-section--main-product .product {
     display: grid; grid-template-columns: minmax(0, 886fr) minmax(0, 475fr);
     gap: clamp(32px, 5vw, 80px); margin: 48px min(2.5vw, 40px) 0 0;
