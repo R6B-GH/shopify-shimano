@@ -80,6 +80,11 @@
   box-sizing: border-box;
 }
 
+.c_contact-form .globo-formbuilder .gfb__footer button[type="submit"] {
+  --gfb-primary-color: var(--c-color-ink);
+  background-color: var(--c-color-ink);
+}
+
 .c_contact-form__form [data-inquiry-type]:not([hidden]) {
   margin: 0 0 20px;
   padding: 12px 16px;
