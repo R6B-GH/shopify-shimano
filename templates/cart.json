@@ -36,7 +36,9 @@
         "totals",
         "order_note"
       ],
-      "settings": {}
+      "settings": {
+        "show_shipping_estimator": false
+      }
     },
     "cart-recommendations": {
       "type": "cart-recommendations",
