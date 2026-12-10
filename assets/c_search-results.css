@@ -104,7 +104,7 @@ html.c_catalog-drawer-open { overflow: hidden; }
   height: var(--heart-height) !important;
 }
 .c_catalog-search-form { display: flex; width: min(100%, 490px); margin-top: 20px; }
-.c_catalog-search-form input { flex: 1; min-width: 0; border: 1px solid #bdbdbd; padding: 10px 14px; }
+.c_catalog-search-form input { flex: 1; min-width: 0; border: 1px solid #bdbdbd; padding: 10px 14px; text-align: start; }
 .c_catalog-search-form button[type="submit"] {
   padding: 10px 24px;
   border-radius: 999px;
@@ -112,24 +112,40 @@ html.c_catalog-drawer-open { overflow: hidden; }
   color: white;
 }
 .shopify-section--main-page:has(.c_catalog-search-form) .page-header__text-wrapper {
-  text-align: start; max-width: none; margin-inline: 0;
+  text-align: center;
+  max-width: none;
+  margin-inline: auto;
 }
 .c_search-page-header { margin-block-start: 28px; }
 @media screen and (max-width: 740px) {
   .c_search-page-header { margin-block-start: 16px; }
 }
+.shopify-section--main-page .page-header__text-wrapper:has(.c_catalog-search-form) > h1,
 .c_search-page-header h1 {
   margin-block: 0;
   text-align: center;
   text-transform: none;
 }
+.shopify-section--main-page .page-header .c_catalog-search-form,
 .c_search-page-header .c_catalog-search-form {
   margin-block-start: 16px;
   margin-inline: auto;
 }
 @media screen and (max-width: 740px) {
+  .shopify-section--main-page .page-header .c_catalog-search-form,
   .c_search-page-header .c_catalog-search-form {
     width: 100%;
+  }
+}
+.shopify-section--main-page:has(#snize_results .snize-no-products-found) .page-header__text-wrapper {
+  margin-block-end: 0;
+}
+.shopify-section--main-page #snize_results:has(.snize-no-products-found) {
+  margin-block-start: 28px;
+}
+@media screen and (max-width: 740px) {
+  .shopify-section--main-page #snize_results:has(.snize-no-products-found) {
+    margin-block-start: 16px;
   }
 }
 .c_search-page-results { padding-block-end: 100px; }
@@ -138,10 +154,10 @@ html.c_catalog-drawer-open { overflow: hidden; }
 }
 .c_search-page-results #snize_results { width: 100%; }
 .c_search-page-results [data-search-fallback] .page-content { margin-block-end: 0; }
-.c_search-page-results #snize_results ul.snize-search-results-content:has(.snize-no-products-found) {
+:is(.c_search-page-results, .shopify-section--main-page) #snize_results ul.snize-search-results-content:has(.snize-no-products-found) {
   grid-template-columns: minmax(0, 1fr);
 }
-.c_search-page-results #snize_results .snize-no-products-found {
+:is(.c_search-page-results, .shopify-section--main-page) #snize_results .snize-no-products-found {
   /* Searchanise が指定する0件メッセージの列幅を上書きする。 */
   width: 100% !important;
   max-width: none;
@@ -150,7 +166,7 @@ html.c_catalog-drawer-open { overflow: hidden; }
   margin: 0 auto;
   padding: 0;
 }
-.c_search-page-results #snize_results .snize-no-products-found,
+:is(.c_search-page-results, .shopify-section--main-page) #snize_results .snize-no-products-found,
 .c_search-page-empty {
   text-align: center;
   overflow-wrap: anywhere;
@@ -159,7 +175,7 @@ html.c_catalog-drawer-open { overflow: hidden; }
 @media screen and (max-width: 740px) {
   .c_search-page-empty { margin-block-start: 16px; }
 }
-.c_search-page-results #snize_results .snize-no-products-found a,
+:is(.c_search-page-results, .shopify-section--main-page) #snize_results .snize-no-products-found a,
 .c_search-page-empty a {
   display: table;
   margin: 8px auto 0;
