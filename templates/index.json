@@ -585,6 +585,7 @@
         "subtitle": "お客様のレビュー",
         "title": "REVIEW",
         "source": "judgeme",
+        "excluded_product_tag": "review-hide",
         "limit": 3,
         "show_product": true,
         "link_text": "",

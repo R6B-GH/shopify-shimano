@@ -5,6 +5,31 @@
 {{ 'c_review-list.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'c_review-list.js' | asset_url }}" defer></script>
 
+{%- liquid
+  assign app_blocks = section.blocks | where: 'type', '@app'
+  assign review_blocks = section.blocks | where: 'type', 'review'
+  assign feed_blocks = section.blocks | where: 'type', 'review_feed'
+  assign excluded_tag = section.settings.excluded_product_tag | strip
+  assign jdgm_html = shop.metafields.judgeme.featured_carousel
+-%}
+
+{%- capture review_card -%}
+  <template data-review-card>
+    <li class="c_review-list__item">
+      <article class="c_review-list__card">
+        <p class="c_review-list__stars" data-review-stars></p>
+        <h3 class="c_review-list__title" data-review-title></h3>
+        <div class="c_review-list__body" data-review-body></div>
+        <p class="c_review-list__meta" data-review-meta></p>
+        <a class="c_review-list__product" data-review-product>
+          <span class="c_review-list__product-image"><img data-review-product-image alt="" loading="lazy" width="120" height="120"></span>
+          <span class="c_review-list__product-title" data-review-product-title></span>
+        </a>
+      </article>
+    </li>
+  </template>
+{%- endcapture -%}
+
 {%- comment -%}
 --------------------------------------------------------
   インラインスタイル（動的な余白・背景色）
@@ -36,44 +61,64 @@
       link_text: section.settings.link_text
     %}
 
-    {%- liquid
-      comment
-        表示方法
-        - judgeme        ：Judge.me のレビューをデザイン通りのカードで表示（Judge.me のショップメタフィールドから取得）
-        - judgeme_widget ：Judge.me のアプリブロック（ウィジェット）をそのまま表示
-        - manual         ：手入力のレビューブロックを表示
-      endcomment
-      assign app_blocks = section.blocks | where: 'type', '@app'
-      assign review_blocks = section.blocks | where: 'type', 'review'
-      assign jdgm_html = shop.metafields.judgeme.featured_carousel
-    -%}
-
-    {%- if section.settings.source == 'judgeme' and jdgm_html != blank -%}
-      <c-review-list class="c_review-list__judgeme" data-limit="{{ section.settings.limit }}" data-show-product="{{ section.settings.show_product }}">
+    {%- if feed_blocks.size > 0 -%}
+      {%- for block in feed_blocks -%}
+        {%- liquid
+          assign review_collection = collections.all
+          if block.settings.scope == 'collection'
+            assign review_collection = block.settings.collection
+          endif
+        -%}
+        <c-review-list
+          class="c_review-list__judgeme"
+          data-review-block="{{ block.id }}"
+          data-section-id="{{ section.id }}"
+          data-limit="{{ section.settings.limit }}"
+          data-show-product="{{ section.settings.show_product }}"
+          data-rating-label="{{ 'general.accessibility.star_reviews_info' | t: rating_value: '[rating]', rating_max: 5 | escape }}"
+          {{ block.shopify_attributes }}
+        >
+          <ul class="c_review-list__list" role="list" data-review-list hidden></ul>
+          {{ review_card }}
+          <div data-review-page>
+            {%- if block.settings.scope == 'product' -%}
+              {% render 'c_review-list-source', review_product: block.settings.product, excluded_tag: excluded_tag %}
+            {%- elsif review_collection != blank -%}
+              {%- paginate review_collection.products by 50 -%}
+                {%- for review_product in review_collection.products -%}
+                  {% render 'c_review-list-source', review_product: review_product, excluded_tag: excluded_tag %}
+                {%- endfor -%}
+                {%- if paginate.next -%}
+                  <template data-review-next="{{ paginate.current_page | plus: 1 }}"></template>
+                {%- endif -%}
+              {%- endpaginate -%}
+            {%- endif -%}
+          </div>
+          {%- if request.design_mode -%}
+            <p class="c_review-list__notice" data-review-empty hidden>{{ 'product.general.reviews' | t: rating_count: 0 }}</p>
+          {%- endif -%}
+        </c-review-list>
+      {%- endfor -%}
+    {%- elsif section.settings.source == 'judgeme' and jdgm_html != blank -%}
+      <c-review-list class="c_review-list__judgeme" data-limit="{{ section.settings.limit }}" data-show-product="{{ section.settings.show_product }}" data-exclude-products="{% if excluded_tag != blank %}true{% endif %}" data-rating-label="{{ 'general.accessibility.star_reviews_info' | t: rating_value: '[rating]', rating_max: 5 | escape }}">
         <ul class="c_review-list__list" role="list" data-review-list></ul>
         <template data-review-source>{{ jdgm_html }}</template>
-        {%- comment -%} Judge.me のデータには商品URLが無いため、商品名→URLの対応表を出力（見つからない場合は検索結果へリンク） {%- endcomment -%}
-        <script type="application/json" data-review-products>
-          {
-            {%- for product in collections.all.products -%}
-              {{ product.title | json }}: {{ product.url | json }}{% unless forloop.last %},{% endunless %}
+        <template data-review-products>
+          [
+            {%- for review_product in collections.all.products -%}
+              {%- capture product_entry -%}
+                {
+                  "id": {{ review_product.id | append: '' | json }},
+                  "title": {{ review_product.title | json }},
+                  "url": {{ review_product.url | json }},
+                  "excluded": {% if excluded_tag != blank and review_product.tags contains excluded_tag %}true{% else %}false{% endif %}
+                }
+              {%- endcapture -%}
+              {{- product_entry | escape -}}{% unless forloop.last %},{% endunless %}
             {%- endfor -%}
-          }
-        </script>
-        <template data-review-card>
-          <li class="c_review-list__item">
-            <article class="c_review-list__card">
-              <p class="c_review-list__stars" data-review-stars></p>
-              <h3 class="c_review-list__title" data-review-title></h3>
-              <div class="c_review-list__body" data-review-body></div>
-              <p class="c_review-list__meta" data-review-meta></p>
-              <a class="c_review-list__product" data-review-product hidden>
-                <span class="c_review-list__product-image"><img data-review-product-image alt="" loading="lazy" width="120" height="120"></span>
-                <span class="c_review-list__product-title" data-review-product-title></span>
-              </a>
-            </article>
-          </li>
+          ]
         </template>
+        {{ review_card }}
       </c-review-list>
     {%- elsif section.settings.source == 'judgeme_widget' and app_blocks.size > 0 -%}
       <div class="c_review-list__app">
@@ -83,9 +128,15 @@
       </div>
     {%- elsif section.settings.source != 'manual' and request.design_mode -%}
       <p class="c_review-list__notice">Judge.me に公開中のレビューがまだありません（または Judge.me の「Reviews Carousel」設定でレビューが選ばれていません）。</p>
-    {%- elsif review_blocks.size > 0 -%}
+    {%- elsif section.settings.source == 'manual' and review_blocks.size > 0 -%}
       <ul class="c_review-list__list" role="list">
         {%- for block in review_blocks -%}
+          {%- if excluded_tag != blank and block.settings.product.tags contains excluded_tag -%}
+            {%- if request.design_mode -%}
+              <li class="c_review-list__notice" {{ block.shopify_attributes }}>{{ 'product.general.reviews' | t: rating_count: 0 }}</li>
+            {%- endif -%}
+            {%- continue -%}
+          {%- endif -%}
           {%- assign rating = block.settings.rating -%}
           <li class="c_review-list__item" {{ block.shopify_attributes }}>
             <article class="c_review-list__card">
@@ -157,7 +208,14 @@
         { "value": "manual", "label": "手入力のレビュー（ブロック）" }
       ],
       "default": "judgeme",
-      "info": "「Judge.me のレビュー」は Judge.me 管理画面の「Reviews Carousel」で選ばれたレビューを表示します。"
+      "info": "「商品レビュー一覧」ブロックがないときに使います。「Judge.me のレビュー」は Reviews Carousel の掲載設定に従います。"
+    },
+    {
+      "type": "text",
+      "id": "excluded_product_tag",
+      "label": "除外する商品タグ",
+      "default": "review-hide",
+      "info": "Shopifyの商品タグを1つ入力してください。該当商品のレビューをこのセクションのデザインカードから除外します。"
     },
     {
       "type": "range",
@@ -240,6 +298,35 @@
       "type": "@app"
     },
     {
+      "type": "review_feed",
+      "name": "商品レビュー一覧",
+      "settings": [
+        {
+          "type": "select",
+          "id": "scope",
+          "label": "表示対象",
+          "options": [
+            { "value": "all", "label": "すべての商品のレビュー" },
+            { "value": "collection", "label": "コレクションのレビュー" },
+            { "value": "product", "label": "商品のレビュー" }
+          ],
+          "default": "all"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "対象コレクション",
+          "info": "表示対象が「コレクションのレビュー」の場合に使用します。"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "対象商品",
+          "info": "表示対象が「商品のレビュー」の場合に使用します。"
+        }
+      ]
+    },
+    {
       "type": "review",
       "name": "レビュー",
       "settings": [
@@ -291,9 +378,7 @@
       "name": "カスタム:お客様のレビュー",
       "category": "カスタムパーツ",
       "blocks": [
-        { "type": "review" },
-        { "type": "review", "settings": { "title": "サイズ感はやや大きめでした" } },
-        { "type": "review", "settings": { "title": "ソール交換がかんたんでグリップも良好" } }
+        { "type": "review_feed" }
       ]
     }
   ]

@@ -111,6 +111,15 @@
   display: block;
 }
 
+.c_review-list__list[hidden],
+.c_section--review-list:has([data-review-block]):not(:has([data-review-list]:not([hidden]), [data-review-empty])) {
+  display: none;
+}
+
+.c_review-list__judgeme:has([data-review-list]:not([hidden])) ~ .c_review-list__judgeme:has([data-review-list]:not([hidden])) {
+  margin-block-start: 28px;
+}
+
 .c_review-list__card {
   display: flex;
   flex-direction: column;
