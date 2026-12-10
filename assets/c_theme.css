@@ -790,8 +790,8 @@ nav.c_try-on__breadcrumb {
   border-radius: 999px;
 }
 
-/* Use the designed heart button after the wishlist SDK is ready. */
-#MainPaymentContainer:has(wishlist-action .swym-loaded:not([hidden])) .atw-button {
+/* Hide the duplicate app button whenever the product form renders its own wishlist control. */
+#MainPaymentContainer:has(wishlist-action > .c_product-item__fav) .atw-button {
   display: none !important;
 }
 
