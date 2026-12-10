@@ -275,13 +275,13 @@ body[data-page-type="collection"] #facet-filters.drawer {
 }
 
 [data-page-type="product"] :is(.jdgm-preview-badge, .jdgm-review-widget, .jdgm-write-review-modal) {
-  --jdgm-star-color: var(--c-color-star);
+  --jdgm-star-color: #000;
   --jm-review-widget-star-and-histogram-color: var(--c-color-star);
   --jm-widget-primary-color: #111;
 }
 [data-page-type="product"] .jdgm-preview-badge .jdgm-star,
 [data-page-type="product"] .jdgm-write-review-modal .jdgm-star {
-  color: var(--c-color-star) !important;
+  color: var(--jdgm-star-color) !important;
 }
 [data-page-type="product"] :is(.jdgm-preview-badge, .jdgm-write-review-modal) .jdgm-star.jdgm--off {
   color: #d2d2d2 !important;
@@ -317,7 +317,7 @@ body[data-page-type="collection"] #facet-filters.drawer {
 }
 
 [data-page-type="product"] .jdgm-review-widget .jm-star-rating {
-  --jm-review-widget-star-and-histogram-color: #f08300 !important;
+  --jm-review-widget-star-and-histogram-color: #000 !important;
 }
 .jdgm-review-widget .jm-button.jm-action-buttons__button { min-width: 0; }
 [data-page-type="product"] .jdgm-review-widget .jm-action-buttons__button[data-testid="write-review-button"] {
@@ -358,8 +358,7 @@ body[data-page-type="collection"] #facet-filters.drawer {
   }
 }
 [data-page-type="product"] .jdgm-write-review-modal {
-  --jdgm-primary-color: #0065a8;
-  --jdgm-star-color: #f08300;
+  --jdgm-primary-color: #000;
   font-family: var(--c-font-jp);
 }
 [data-page-type="product"] .jdgm-write-review-modal__content {
@@ -384,8 +383,8 @@ body[data-page-type="collection"] #facet-filters.drawer {
 [data-page-type="product"] .jdgm-write-review-modal__btn {
   border-radius: 999px;
 }
-[data-page-type="product"] .jdgm-write-review-modal__btn:not(:disabled) { background: #0065a8; color: white; }
-[data-page-type="product"] .jdgm-write-review-modal .jdgm-star:is(.jdgm--on,:hover) { color: #f08300 !important; }
+[data-page-type="product"] .jdgm-write-review-modal__btn:not(:disabled) { background: var(--jdgm-primary-color); color: white; }
+[data-page-type="product"] .jdgm-write-review-modal .jdgm-star:is(.jdgm--on,:hover) { color: var(--jdgm-star-color) !important; }
 
 /* Keep the selected product image in view while reading the purchase details. */
 @media screen and (min-width: 1200px) {

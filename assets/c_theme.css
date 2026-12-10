@@ -784,7 +784,14 @@ nav.c_try-on__breadcrumb {
 }
 .c_product-item__fav.c_wishlist__remove { position: relative; }
 .c_wishlist__remove:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.c_wishlist__all-products { margin-block-start: 12px; }
+.c_wishlist__all-products {
+  display: flex;
+  width: fit-content;
+  margin: 12px auto 0;
+}
+[data-wishlist-page]:has(> .c_wishlist-grid > li) .c_wishlist__all-products {
+  margin-block-start: clamp(32px, 4vw, 52px);
+}
 
 #MainPaymentContainer .atw-button {
   border-radius: 999px;
