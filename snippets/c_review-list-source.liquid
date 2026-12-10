@@ -1,0 +1,35 @@
+{% doc %}
+  Outputs the Judge.me data for a product eligible for this review list.
+  @param {product} review_product - Product to check and supply reviews for.
+  @param {string} excluded_tag - Exact Shopify product tag to exclude.
+{% enddoc %}
+
+{%- liquid
+  assign widget_data = review_product.metafields.judgeme.review_widget_data
+  assign legacy_widget = review_product.metafields.judgeme.widget | append: ''
+-%}
+{%- if review_product != blank -%}
+  {%- unless excluded_tag != blank and review_product.tags contains excluded_tag -%}
+    {%- if widget_data != blank or legacy_widget contains 'jdgm-rev' -%}
+      <template
+        data-product-review-source
+        data-product-url="{{ review_product.url }}"
+        data-product-title="{{ review_product.title | escape }}"
+        {% if review_product.featured_image %}data-product-image="{{ review_product.featured_image | image_url: width: 240 | escape }}"{% endif %}
+      >
+        {%- if widget_data != blank -%}
+          <template data-product-review-json>
+            {%- if widget_data.type == 'json' -%}
+              {{ widget_data.value | json | escape }}
+            {%- else -%}
+              {{ widget_data | escape }}
+            {%- endif -%}
+          </template>
+        {%- endif -%}
+        {%- if legacy_widget contains 'jdgm-rev' -%}
+          <template data-product-review-html>{{ legacy_widget | escape }}</template>
+        {%- endif -%}
+      </template>
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
