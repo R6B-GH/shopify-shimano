@@ -37,7 +37,7 @@
     "currency_code_enabled": false,
     "stagger_products_apparition": true,
     "round_color_swatches": true,
-    "color_swatch_config": "ブラック:#161616\nリアルブラック:#151515\nホワイト:#ffffff\nリアルホワイト:#ffffff\nオフホワイト:#f2efe8\nレッド:#ba2533\nネイビー:#222d47\nチャコール:#505155\nブルーグレー:#758898\nブラウンベージュ:#b19b82\nWライトグレー:#cbcccd\nWカーキ:#797a60\nピュアホワイト:#eeeeee\nカーキグレー:#7f7f74",
+    "color_swatch_config": "ブラック:#161616\nリアルブラック:#151515\nホワイト:#ffffff\nリアルホワイト:#ffffff\nオフホワイト:#f2efe8\nレッド:#ba2533\nネイビー:#222d47\nチャコール:#505155\nブルーグレー:#758898\nブラウンベージュ:#b19b82\nWライトグレー:#cbcccd\nWカーキ:#797a60\nピュアホワイト:#eeeeee\nカーキグレー:#7f7f74\nダークグレー:#4c4944\nオシアネイビー:#233952\nグレー:#616161\nベージュ:#8d857a\nリミテッドブラック:#151515\nライトグレー:#c2c5ca\nブルー:#3b6f9c\nブラッドレッド:#8d2432\nミントグリーン:#a4c9b6\nネイビーブルー:#2b4260\nビッグフィッシュ ホワイト:#ffffff\nRLホワイト:#ffffff\nRLグレー:#616161\nフィッシュライン ブルーグレー:#758898\nビッグフィッシュ ブラック:#161616\nフィッシュライン ネイビー２:#222d47\nツナ×ブラック:#161616\nアジ×グレー:#616161\nシーバス×ホワイト:#ffffff\nバス×チャコールラベンダー:#686174\nチャコールラベンダー:#686174\nカーキブラウン:#786b53\nリミテッドホワイト:#ffffff\nブラックHUNカモ:#333637\nシェルホワイト:#f1efe8\nグレータイダイ:#9c9ba0",
     "show_vendor": false,
     "show_secondary_image": true,
     "show_product_rating": false,
