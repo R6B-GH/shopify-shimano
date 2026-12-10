@@ -311,6 +311,43 @@ body[data-page-type="collection"] #facet-filters.drawer {
   --jm-review-widget-star-and-histogram-color: #f08300 !important;
 }
 .jdgm-review-widget .jm-button.jm-action-buttons__button { min-width: 0; }
+[data-page-type="product"] .jdgm-review-widget .jm-action-buttons__button[data-testid="write-review-button"] {
+  width: 130px;
+  max-width: 100%;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+.jdgm-review-widget .jm-action-buttons__button[data-testid="write-review-button"]:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+.jdgm-review-widget .jm-review-widget-minimal-header > .jm-cluster:has([data-testid="write-review-button"]) {
+  flex-direction: column;
+  align-items: stretch;
+}
+.jdgm-review-widget .jm-review-widget-minimal-header__button-and-filters:has([data-testid="write-review-button"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.jdgm-review-widget .jm-review-widget-minimal-header__action-buttons:has([data-testid="write-review-button"]) {
+  grid-column: 2;
+  justify-content: center;
+  width: auto;
+}
+.jdgm-review-widget .jm-review-widget-minimal-header__button-and-filters:has([data-testid="write-review-button"]) > .jm-review-widget-minimal-header__filters {
+  grid-column: 3;
+  justify-self: end;
+}
+@media (max-width: 740px) {
+  .jdgm-review-widget .jm-review-widget-minimal-header__button-and-filters:has([data-testid="write-review-button"]) {
+    display: flex;
+    align-items: center;
+  }
+  .jdgm-review-widget .jm-review-widget-minimal-header__button-and-filters:has([data-testid="write-review-button"]) > .jm-review-widget-minimal-header__filters {
+    align-self: stretch;
+  }
+}
 [data-page-type="product"] .jdgm-write-review-modal {
   --jdgm-primary-color: #0065a8;
   --jdgm-star-color: #f08300;
@@ -380,8 +417,4 @@ body[data-page-type="collection"] #facet-filters.drawer {
 @media (max-width: 740px) {
   .shopify-section--main-product .product-meta .price--large { font-size: 16px; }
   .c_product-details .rte :is(h1, h2, h3, h4) { font-size: 15px; }
-}
-
-.product-form:has(.jdgm-review-widget :is(.jm-action-buttons__button, .jdgm-write-rev-link)) .c_product-review-fallback {
-  display: none;
 }
