@@ -3,7 +3,7 @@
   カスタム:お問い合わせフォーム（Powerful Form Builder）
   - フォームはアプリ「Powerful Form Builder」で作成・管理する
   - 「フォームID」にアプリのフォームコード（data-id）を入力すると表示される
-  - 商品に関するお問い合わせは電話窓口へ案内する（要件定義 課題No.4）
+  - 仕様・アフターサービスのお問い合わせは釣具の専用窓口へ案内する
 {%- endcomment -%}
 {{ 'c_contact-form.css' | asset_url | stylesheet_tag }}
 
@@ -22,19 +22,33 @@
 
 <section class="c_contact-form c_section">
   <div class="c_container c_contact-form__inner">
-    {%- if section.settings.intro != blank -%}
-      <div class="c_contact-form__intro">{{ section.settings.intro }}</div>
-    {%- endif -%}
-
-    {%- if section.settings.phone_title != blank or section.settings.phone_text != blank -%}
+    {%- if section.settings.phone_title != blank or section.settings.phone_number != blank or section.settings.phone_text != blank or section.settings.web_inquiry_url != blank -%}
       <div class="c_contact-form__phone">
         {%- if section.settings.phone_title != blank -%}
-          <p class="c_contact-form__phone-title">{{ section.settings.phone_title | escape }}</p>
+          <h2 class="c_contact-form__heading">{{ section.settings.phone_title | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.phone_number != blank -%}
+          <p class="c_contact-form__phone-label">釣具お客様相談窓口</p>
+          <p class="c_contact-form__phone-number">
+            <a href="tel:{{ section.settings.phone_number | remove: '-' | remove: ' ' | escape }}">{{ section.settings.phone_number | escape }}</a>
+          </p>
         {%- endif -%}
         {%- if section.settings.phone_text != blank -%}
           <div class="c_contact-form__phone-text">{{ section.settings.phone_text }}</div>
         {%- endif -%}
+        {%- if section.settings.web_inquiry_url != blank -%}
+          <a class="c_button-outline c_button-outline--dark c_contact-form__web-link" href="{{ section.settings.web_inquiry_url | escape }}">
+            Webお問い合わせ
+          </a>
+        {%- endif -%}
       </div>
+    {%- endif -%}
+
+    {%- if section.settings.form_title != blank -%}
+      <h2 class="c_contact-form__heading">{{ section.settings.form_title | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="c_contact-form__intro">{{ section.settings.intro }}</div>
     {%- endif -%}
 
     {%- if section.settings.form_id != blank -%}
@@ -116,15 +130,30 @@
     },
     {
       "type": "text",
+      "id": "form_title",
+      "label": "ECお問い合わせの見出し"
+    },
+    {
+      "type": "text",
       "id": "phone_title",
       "label": "電話窓口の見出し",
       "default": "商品に関するお問い合わせ"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "電話番号"
     },
     {
       "type": "richtext",
       "id": "phone_text",
       "label": "電話窓口の案内",
       "default": "<p>商品の仕様・使い方などは「SHIMANO 釣具お客様相談窓口」までお電話でお問い合わせください。</p>"
+    },
+    {
+      "type": "url",
+      "id": "web_inquiry_url",
+      "label": "Webお問い合わせのURL"
     },
     {
       "type": "header",

@@ -16,7 +16,11 @@
     "form": {
       "type": "c_contact-form",
       "settings": {
-        "phone_text": "<p>商品の仕様や使い方については、<a href=\"https://shimanofishingservice.jp/customer.php\">釣具お客様相談窓口</a>をご利用ください。</p>"
+        "phone_title": "仕様、アフターサービスに関するお問い合わせ",
+        "phone_number": "0120-861130",
+        "phone_text": "<p>受付時間 9:00〜12:00／13:00〜17:00（土・日・祝日・弊社休業日を除く）</p><ul><li>休日明けは電話が混み合います。つながりにくい場合は、時間をおいておかけ直しください。</li><li>発信者番号を通知しておかけください。非通知設定の場合は、電話番号の先頭に「186」を付けておかけください。</li><li>お問い合わせ時の個人情報の取り扱いは、<a href=\"https://www.shimanofishingservice.jp/privacypolicy.php\">プライバシーポリシー</a>をご確認ください。</li><li>カスタマーハラスメントへの対応は、<a href=\"https://www.shimano.com/jp/img/pdf/company/compliance_human_rights/customer_harassment_policy.pdf\">カスタマーハラスメントに対する基本方針</a>をご確認ください。</li></ul>",
+        "web_inquiry_url": "https://shimano-ssj.my.site.com/fishinquiry/s/?language=ja",
+        "form_title": "オンラインストアに関するお問い合わせ"
       },
       "blocks": {
         "inquiry1": {
