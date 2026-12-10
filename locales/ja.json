@@ -184,6 +184,7 @@
       "error": "お気に入りを更新できませんでした。時間をおいてもう一度お試しください。"
     },
     "general": {
+      "write_review": "レビューを書く",
       "description": "商品説明",
       "reviews": "レビュー（{{ rating_count }}件）",
       "sku": "SKU:",

@@ -202,6 +202,7 @@
       "error": "Your wishlist could not be updated. Please try again."
     },
     "general": {
+      "write_review": "Write a review",
       "description": "Description",
       "reviews": "Reviews ({{ rating_count }})",
       "sku": "SKU:",

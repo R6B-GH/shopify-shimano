@@ -381,3 +381,7 @@ body[data-page-type="collection"] #facet-filters.drawer {
   .shopify-section--main-product .product-meta .price--large { font-size: 16px; }
   .c_product-details .rte :is(h1, h2, h3, h4) { font-size: 15px; }
 }
+
+.product-form:has(.jdgm-review-widget :is(.jm-action-buttons__button, .jdgm-write-rev-link)) .c_product-review-fallback {
+  display: none;
+}
