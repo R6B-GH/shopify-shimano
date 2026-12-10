@@ -103,11 +103,30 @@ html.c_catalog-drawer-open { overflow: hidden; }
   width: var(--heart-width) !important;
   height: var(--heart-height) !important;
 }
-.c_catalog-search-form { display: flex; width: min(100%, 490px); margin-top: 20px; }
-.c_catalog-search-form input { flex: 1; min-width: 0; border: 1px solid #bdbdbd; padding: 10px 14px; text-align: start; }
+.c_catalog-search-form {
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 490px);
+  margin-top: 20px;
+}
+.c_catalog-search-form input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #bdbdbd;
+  border-radius: 0;
+  border-start-start-radius: 999px;
+  border-end-start-radius: 999px;
+  padding-block: 10px;
+  padding-inline: 20px 14px;
+  text-align: start;
+  -webkit-appearance: none;
+  appearance: none;
+}
 .c_catalog-search-form button[type="submit"] {
   padding: 10px 24px;
-  border-radius: 999px;
+  border-radius: 0;
+  border-start-end-radius: 999px;
+  border-end-end-radius: 999px;
   background: #111;
   color: white;
 }
