@@ -14,11 +14,7 @@
           {%- render 'icon' with 'header-tote-bag' -%}
       {%- endcase -%}
 
-      {%- if cart.item_count == 0 -%}
-        {{- 'cart.general.title' | t -}}
-      {%- else -%}
-        {{- 'cart.general.item_count' | t: count: cart.item_count -}}
-      {%- endif -%}
+      {{- 'cart.general.title' | t -}}
     </p>
 
     <button type="button" class="drawer__close-button tap-area" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
