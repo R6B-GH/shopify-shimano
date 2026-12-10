@@ -16,13 +16,6 @@
         {%- endif -%}
 
       {%- when '@app' -%}
-        {%- if request.page_type == 'product' and context != 'quick-buy' and product.handle == 'ra-021z' and block.id contains 'judge_me_reviews_review_widget' -%}
-          <div class="button-wrapper c_product-review-fallback">
-            <a class="button button--secondary" href="https://judge.me/product_reviews/a3d721ab-a4a3-4bbf-892f-41fa2891f5d9/new?id=10710073508024&amp;source=shareable-link">
-              {{- 'product.general.write_review' | t -}}
-            </a>
-          </div>
-        {%- endif -%}
         {%- render block -%}
 
       {%- comment -%}
@@ -503,6 +496,14 @@
         {%- endif -%}
     {%- endcase -%}
   {%- endfor -%}
+
+  {%- if catalog_detail and request.page_type == 'product' and product.handle == 'ra-021z' -%}
+    <div class="button-wrapper c_product-review-fallback">
+      <a class="button button--secondary" href="https://judge.me/product_reviews/a3d721ab-a4a3-4bbf-892f-41fa2891f5d9/new?id=10710073508024&amp;source=shareable-link">
+        {{- 'product.general.write_review' | t -}}
+      </a>
+    </div>
+  {%- endif -%}
 
   {%- comment -%}
   IMPLEMENTATION NOTE: under rare circumstances, merchant may want to show selectors but hide the add to cart button. This
