@@ -205,6 +205,10 @@ body[data-page-type="collection"] #facet-filters.drawer {
   .shopify-section--collection-banner .page-header__text-wrapper { padding-block: 70px 44px; }
 }
 @media (max-width: 740px) {
+  #main .shopify-section--main-product > section > .container {
+    --container-gutter: var(--c-gutter);
+  }
+
   .shopify-section--collection-banner .page-header__text-wrapper { padding-block: 48px 40px; }
   .shopify-section--collection-banner h1 { font-size: 20px; }
   .shopify-section--collection-banner .text-container > :last-child:not(:first-child) { font-size: 12px; line-height: 1.85; }
