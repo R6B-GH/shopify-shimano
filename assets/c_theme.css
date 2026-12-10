@@ -1057,3 +1057,43 @@ body:has(#search-drawer[open]) #snize-instant-search-results :is(.snize-label,.s
 body:has(#search-drawer:not([open]) input[aria-expanded="true"]):not(:has(input.snize-input-style:focus)) #snize-instant-search-results {
   display: none !important;
 }
+
+.c_wishlist-grid .c_wishlist__purchase {
+  display: grid;
+  gap: 8px;
+  margin: 14px var(--card-inset, 15px) 0;
+}
+.c_wishlist-grid .c_wishlist__variant {
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.c_wishlist-grid .c_wishlist__purchase .button {
+  min-height: 44px;
+  padding: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+[data-cart-section] .cart__recap [data-dw-page-type="cart"] .gop-checkbox__root {
+  line-height: 1.5;
+}
+[data-cart-section] .cart__recap [data-dw-page-type="cart"] .gop-option-form-layout__layout {
+  margin-block-start: 12px;
+}
+[data-cart-section] .cart__recap [data-dw-page-type="cart"] .gop-option-form-layout__media {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+[data-cart-section] .cart__recap [data-dw-page-type="cart"] .gop-select__root {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 32px 9px 12px;
+  font-size: 14px !important;
+  line-height: 1.5;
+}
+[data-cart-section] .cart__recap-block:has([data-dw-page-type="cart"]) {
+  margin-block-end: 20px;
+}

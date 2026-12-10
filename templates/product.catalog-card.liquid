@@ -1,2 +1,31 @@
 {%- layout none -%}
 {%- render 'c_product-item', product: product, badge: 'auto' -%}
+{%- liquid
+  assign variant = product.selected_variant
+  assign rule = variant.quantity_rule
+-%}
+{%- if variant != blank and product.handle != 'gift-wrapping' -%}
+  {%- capture visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+  {%- if visibility != blank -%}
+    <template data-wishlist-purchase>
+      <div class="c_wishlist__purchase" data-wishlist-variant="{{ variant.id }}">
+        {%- unless product.has_only_default_variant -%}
+          <span class="c_wishlist__variant">{{ variant.title | escape }}</span>
+        {%- endunless -%}
+        {%- if variant.available == false -%}
+          <button type="button" class="button button--ternary button--full" disabled>{{ 'product.form.sold_out' | t }}</button>
+        {%- elsif product.gift_card? or variant.requires_selling_plan or product.template_suffix == 'pre-order' or rule.min > 1 or rule.increment > 1 -%}
+          <a class="button button--secondary button--full" href="{{ variant.url | escape }}">{{ 'product.general.view_details' | t }}</a>
+        {%- else -%}
+          {%- assign form_id = 'wishlist-product-' | append: variant.id -%}
+          {%- form 'product', product, is: 'product-form', id: form_id -%}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <button type="submit" is="loader-button" class="button button--primary button--full">
+              {{- 'product.form.add_to_cart' | t -}}
+            </button>
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+    </template>
+  {%- endif -%}
+{%- endif -%}

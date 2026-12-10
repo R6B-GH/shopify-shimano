@@ -77,6 +77,11 @@ function selectCardColor(button) {
     favorite.nextElementSibling.textContent = '';
     showCardWishlistButton(favorite);
   }
+
+  if (card.closest('[data-wishlist-page]')) {
+    card.querySelector('.c_wishlist__purchase')?.remove();
+    fillWishlistPurchase(card, new URL(card.querySelector('.c_product-item__title').href));
+  }
 }
 
 function toggleCardWishlist(button) {
@@ -164,6 +169,30 @@ const WISHLIST_CARD_MARGIN = '400px';
 const WISHLIST_REMOVE_SELECTOR = '.c_wishlist__remove';
 const WISHLIST_IMAGE_SELECTOR = '.c_product-item__image';
 const WISHLIST_TITLE_SELECTOR = '.c_product-item__title';
+function renderWishlistPurchase(card, source, variantId) {
+  const purchase = source.querySelector('template[data-wishlist-purchase]')?.content.firstElementChild;
+  const link = card.querySelector('.c_product-item__title');
+  if (!purchase || !card.isConnected || !link || purchase.dataset.wishlistVariant !== variantId
+    || new URL(link.href).searchParams.get('variant') !== variantId) return;
+  if (card.querySelector('.c_wishlist__purchase')) return;
+  card.append(purchase.cloneNode(true));
+}
+
+async function fillWishlistPurchase(card, productUrl) {
+  const variantId = productUrl.searchParams.get('variant');
+  if (!variantId) return;
+  const url = new URL(productUrl);
+  url.searchParams.set('view', 'catalog-card');
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return;
+    const source = new DOMParser().parseFromString(await response.text(), 'text/html');
+    renderWishlistPurchase(card, source, variantId);
+  } catch {
+    return;
+  }
+}
+
 const wishlistPage = document.querySelector('[data-wishlist-page]');
 let wishlistPageTimeout;
 
@@ -220,6 +249,7 @@ async function loadWishlistCard(row) {
     card.querySelector(WISHLIST_IMAGE_SELECTOR).href = productUrl.href;
     action.replaceWith(remove);
     row.replaceChildren(card);
+    renderWishlistPurchase(card, documentFragment, productUrl.searchParams.get('variant'));
     if (restoreFocus) remove.focus();
   } catch {
     // 保存済みのカードはそのまま操作できる。
