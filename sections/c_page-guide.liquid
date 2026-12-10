@@ -19,7 +19,7 @@
   }
 {%- endstyle -%}
 
-<section class="c_page-guide c_container{% if template.suffix == 'wishlist' %} c_page-guide--wishlist{% endif %}">
+<section class="c_page-guide c_container{% if template.suffix == 'wishlist' %} c_page-guide--wishlist{% endif %}"{% if page.handle == 'company' %} style="max-width: 900px;"{% endif %}>
   {% if section.settings.show_heading %}
     <nav class="c_page-guide__trail" aria-label="パンくずリスト">
       <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t | escape }}</a><span aria-hidden="true"> / </span><span aria-current="page">{{ page.title | escape }}</span>

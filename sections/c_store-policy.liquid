@@ -19,7 +19,7 @@
     {%- break -%}
   {%- endif -%}
 {%- endfor -%}
-<section class="c_page-guide c_container">
+<section class="c_page-guide c_container"{% if page.handle == 'privacy-policy' or page.handle == 'terms-of-service' or page.handle == 'legal-notice' %} style="max-width: 900px;"{% endif %}>
   <nav class="c_page-guide__trail" aria-label="パンくずリスト">
     <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t | escape }}</a><span aria-hidden="true"> / </span><span aria-current="page">{{ page.title | escape }}</span>
   </nav>
