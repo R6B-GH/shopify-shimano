@@ -21,8 +21,9 @@
         "payment": "購入する商品分を試着後にお支払い",
         "return_fee": "1点以上の購入で当ストア負担予定",
         "flow_intro": "<p>商品選びから返品のお申し込み、お支払いまでの流れをご案内します。</p>",
-        "fit_body": "<p>シューズは、普段の釣行で使う靴下を履き、つま先のゆとりや足幅、かかとの収まりをご確認ください。</p><p>ウェーダーは、普段着用するインナーに合わせて、足まわりやウエストのゆとり、膝を曲げたときの動きやすさを室内でお確かめください。</p>",
-        "size_guide_url": "https://fish.shimano.com/content/dam/Shimanofish/LocalJP/Contentsrelated/support/product-related/apparel/footwear_sizelist/pdf/footwearsize_2024_v1.pdf#page=1",
+        "fit_body": "<p>シューズは、普段の釣行で使う靴下を履き、つま先のゆとりや足幅、かかとの収まりをご確認ください。</p><p>ウェーダーは、普段着用するインナーに合わせて、足まわりやウエストのゆとり、膝を曲げたときの動きやすさを室内でお確かめください。</p><p>サイズ表は、シマノ公式ページの「フットウェア」欄にある「サイズ目安表 PDF」からご確認いただけます。</p>",
+        "size_guide_url": "https://fish.shimano.com/ja-JP/support/c/product-related/wear_footwear.html",
+        "size_guide_label": "フットウェア目安表（シマノ公式）",
         "contact_url": "shopify://pages/contact"
       },
       "blocks": {
