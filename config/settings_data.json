@@ -43,7 +43,9 @@
     "show_product_rating": false,
     "product_color_display": "count",
     "product_image_size": "natural",
+    "use_gift_options_plus": true,
     "cart_type": "message",
+    "cart_icon": "shopping_cart",
     "cart_show_free_shipping_threshold": true,
     "favicon": "shopify://shop_images/imgi_1_faviconV2_6.png",
     "accent_color": "#00a0e9",
@@ -110,11 +112,6 @@
         "disabled": false,
         "settings": {}
       },
-      "17447719578500346756": {
-        "type": "shopify://apps/al-customermetasync/blocks/login-redirect/019d396b-baaf-7205-8eee-4d0ce4028121",
-        "disabled": false,
-        "settings": {}
-      },
       "6279071938380501511": {
         "type": "shopify://apps/powerful-form-builder/blocks/app-embed/e4bcb1eb-35b2-42e6-bc37-bfe0e1542c9d",
         "disabled": false,
@@ -171,8 +168,7 @@
           "proxy_subpath": "proxy"
         }
       }
-    },
-    "use_gift_options_plus": true
+    }
   },
   "installed_preset_name": "Focal",
   "presets": {
