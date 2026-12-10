@@ -1,3 +1,17 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.background | default: 'transparent' }};
+    padding-top: {{ section.settings.padding_top | default: 28 }}px;
+    padding-bottom: {% if section.settings.padding_bottom == 100 or section.settings.padding_bottom == blank %}var(--c-section-space){% else %}{{ section.settings.padding_bottom | default: 100 }}px{% endif %};
+  }
+  @media screen and (max-width: 740px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_sp | default: 28 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_sp | default: 60 }}px;
+    }
+  }
+{%- endstyle -%}
+
 {%- assign policy_path = '/policies/' | append: section.settings.policy_handle -%}
 {%- for store_policy in shop.policies -%}
   {%- if store_policy.url contains policy_path -%}
@@ -7,7 +21,7 @@
 {%- endfor -%}
 <section class="c_page-guide c_container">
   <nav class="c_page-guide__trail" aria-label="パンくずリスト">
-    <a href="{{ routes.root_url }}">ホーム</a><span aria-hidden="true"> / </span><span aria-current="page">{{ page.title | escape }}</span>
+    <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t | escape }}</a><span aria-hidden="true"> / </span><span aria-current="page">{{ page.title | escape }}</span>
   </nav>
   <h1>{{ page.title | escape }}</h1>
   <div class="c_page-guide__body rte">
@@ -30,7 +44,13 @@
         {"value": "privacy-policy", "label": "プライバシーポリシー"},
         {"value": "legal-notice", "label": "特定商取引法に基づく表記"}
       ]
-    }
+    },
+    {"type": "color", "id": "background", "label": "背景色", "info": "未設定の場合は透明になります。"},
+    {"type": "header", "content": "上下の余白"},
+    {"type": "range", "id": "padding_top", "label": "上部の余白（PC）", "info": "PCでのセクション上部の余白。", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 28},
+    {"type": "range", "id": "padding_bottom", "label": "下部の余白（PC）", "info": "初期値のままの場合は、タブレットで80pxになります。", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 100},
+    {"type": "range", "id": "padding_top_sp", "label": "上部の余白（SP）", "info": "スマートフォンでのセクション上部の余白。", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 28},
+    {"type": "range", "id": "padding_bottom_sp", "label": "下部の余白（SP）", "info": "スマートフォンでのセクション下部の余白。", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 60}
   ],
   "presets": [{"name": "ストアポリシー"}]
 }

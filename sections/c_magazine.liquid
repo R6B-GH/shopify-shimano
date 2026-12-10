@@ -4,6 +4,9 @@
 {%- endcomment -%}
 {{ 'c_magazine.css' | asset_url | stylesheet_tag }}
 
+{%- assign mask_color = section.settings.mask_color | default: '#07567e' -%}
+{%- assign mask_opacity = section.settings.mask_opacity | default: 40 | divided_by: 100.0 -%}
+
 {%- comment -%}
 --------------------------------------------------------
   インラインスタイル（動的な余白・背景色）
@@ -11,11 +14,14 @@
 {%- style -%}
   #shopify-section-{{ section.id }} {
     --c-magazine-band: {{ section.settings.band_color }};
+    --c-magazine-mask-color: {{ mask_color | color_modify: 'alpha', mask_opacity }};
+    --c-magazine-mask-width: {{ section.settings.mask_width_pc | default: 70 }}%;
     margin-top: {{ section.settings.margin_top }}px;
     margin-bottom: {{ section.settings.margin_bottom }}px;
   }
   @media screen and (max-width: 740px) {
     #shopify-section-{{ section.id }} {
+      --c-magazine-mask-width: {{ section.settings.mask_width_sp | default: 100 }}%;
       margin-top: {{ section.settings.margin_top_sp }}px;
       margin-bottom: {{ section.settings.margin_bottom_sp }}px;
     }
@@ -45,6 +51,9 @@
         </picture>
       {%- else -%}
         {{- 'lifestyle-2' | placeholder_svg_tag: 'c_magazine__bg-image c_magazine__placeholder' -}}
+      {%- endif -%}
+      {%- if mask_opacity > 0 -%}
+        <span class="c_magazine__mask"></span>
       {%- endif -%}
     </div>
 
@@ -196,6 +205,44 @@
       "id": "background_image_sp",
       "label": "背景画像(SP)",
       "info": "未設定の場合はPC用を表示します。"
+    },
+    {
+      "type": "color",
+      "id": "mask_color",
+      "label": "背景マスクの色",
+      "default": "#07567e"
+    },
+    {
+      "type": "range",
+      "id": "mask_opacity",
+      "label": "背景マスクの濃さ",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mask_width_pc",
+      "label": "背景マスクの幅（PC）",
+      "info": "背景画像の左端から透明になる位置までの割合です。",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "mask_width_sp",
+      "label": "背景マスクの幅（SP）",
+      "info": "背景画像の左端から透明になる位置までの割合です。",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100
     },
     {
       "type": "color",

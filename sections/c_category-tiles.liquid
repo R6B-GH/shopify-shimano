@@ -11,6 +11,8 @@
 {%- style -%}
   #shopify-section-{{ section.id }} {
     background: {{ section.settings.background }};
+    --c-category-mask-opacity: {{ section.settings.mask_opacity | default: 70 | divided_by: 100.0 }};
+    --c-category-mask-height: {{ section.settings.mask_height_pc | default: 31 }}%;
     padding-top: {{ section.settings.padding_top }}px;
     padding-bottom: {{ section.settings.padding_bottom }}px;
   }
@@ -19,6 +21,7 @@
   }
   @media screen and (max-width: 740px) {
     #shopify-section-{{ section.id }} {
+      --c-category-mask-height: {{ section.settings.mask_height_sp | default: 31 }}%;
       padding-top: {{ section.settings.padding_top_sp }}px;
       padding-bottom: {{ section.settings.padding_bottom_sp }}px;
     }
@@ -116,6 +119,36 @@
       "id": "background",
       "label": "背景色",
       "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "range",
+      "id": "mask_opacity",
+      "label": "下部のマスクの濃さ",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "mask_height_pc",
+      "label": "下部のマスクの高さ（PC）",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 31
+    },
+    {
+      "type": "range",
+      "id": "mask_height_sp",
+      "label": "下部のマスクの高さ（SP）",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 31
     },
     {
       "type": "header",

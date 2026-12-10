@@ -1,11 +1,32 @@
-<section class="c_page-guide c_container">
+{%- assign has_body = false -%}
+{%- assign default_bottom_spacing = '0px' -%}
+{%- if section.settings.intro != blank or section.blocks.size > 0 -%}
+  {%- assign has_body = true -%}
+  {%- assign default_bottom_spacing = 'var(--c-section-space)' -%}
+{%- endif -%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.background | default: 'transparent' }};
+    padding-top: {{ section.settings.padding_top | default: 28 }}px;
+    padding-bottom: {% if section.settings.padding_bottom == 100 or section.settings.padding_bottom == blank %}{{ default_bottom_spacing }}{% else %}{{ section.settings.padding_bottom }}px{% endif %};
+  }
+  @media screen and (max-width: 740px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_sp | default: 28 }}px;
+      padding-bottom: {% if section.settings.padding_bottom_sp == 60 or section.settings.padding_bottom_sp == blank %}{{ default_bottom_spacing }}{% else %}{{ section.settings.padding_bottom_sp }}px{% endif %};
+    }
+  }
+{%- endstyle -%}
+
+<section class="c_page-guide c_container{% if template.suffix == 'wishlist' %} c_page-guide--wishlist{% endif %}">
   {% if section.settings.show_heading %}
     <nav class="c_page-guide__trail" aria-label="パンくずリスト">
-      <a href="{{ routes.root_url }}">ホーム</a><span aria-hidden="true"> / </span><span aria-current="page">{{ page.title | escape }}</span>
+      <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t | escape }}</a><span aria-hidden="true"> / </span><span aria-current="page">{{ page.title | escape }}</span>
     </nav>
     <h1>{{ page.title | escape }}</h1>
   {% endif %}
-  {% if section.settings.intro != blank or section.blocks.size > 0 %}
+  {% if has_body %}
     <div class="c_page-guide__body">
       {% if section.settings.intro != blank %}<div class="rte">{{ section.settings.intro }}</div>{% endif %}
       {% for block in section.blocks %}
@@ -26,7 +47,13 @@
   "enabled_on": {"templates": ["page", "article"]},
   "settings": [
     {"type": "checkbox", "id": "show_heading", "label": "ページタイトルとパンくずを表示", "default": true},
-    {"type": "richtext", "id": "intro", "label": "リード文"}
+    {"type": "richtext", "id": "intro", "label": "リード文"},
+    {"type": "color", "id": "background", "label": "背景色", "info": "未設定の場合は透明になります。"},
+    {"type": "header", "content": "上下の余白"},
+    {"type": "range", "id": "padding_top", "label": "上部の余白（PC）", "info": "PCでのセクション上部の余白。", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 28},
+    {"type": "range", "id": "padding_bottom", "label": "下部の余白（PC）", "info": "初期値のままの場合は、タブレットで80pxになります。 本文がない場合、初期値の下余白は付きません。", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 100},
+    {"type": "range", "id": "padding_top_sp", "label": "上部の余白（SP）", "info": "スマートフォンでのセクション上部の余白。", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 28},
+    {"type": "range", "id": "padding_bottom_sp", "label": "下部の余白（SP）", "info": "スマートフォンでのセクション下部の余白。 本文がない場合、初期値の下余白は付きません。", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 60}
   ],
   "blocks": [
     {"type": "topic", "name": "案内項目", "settings": [

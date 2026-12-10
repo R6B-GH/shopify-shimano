@@ -35,23 +35,29 @@
       {%- comment -%} リンク列（ブロック） {%- endcomment -%}
       <div class="c_footer__nav">
         {%- for block in section.blocks -%}
-          {%- if block.type == 'links' -%}
-            {%- assign menu = block.settings.menu -%}
-            <div class="c_footer__column" {{ block.shopify_attributes }}>
-              <details class="c_footer__accordion" open>
-                <summary class="c_footer__heading">{{ block.settings.title | default: menu.title | escape }}</summary>
-                {%- if menu.links.size > 0 -%}
-                  <ul class="c_footer__links" role="list">
-                    {%- for link in menu.links -%}
-                      <li><a class="c_footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
-                    {%- endfor -%}
-                  </ul>
-                {%- elsif request.design_mode -%}
-                  <p class="c_footer__link">メニューを選択してください</p>
-                {%- endif -%}
-              </details>
-            </div>
-          {%- endif -%}
+          {%- if block.type != 'links' -%}{%- continue -%}{%- endif -%}
+          {%- assign menu = block.settings.menu -%}
+          <div class="c_footer__column" {{ block.shopify_attributes }}>
+            <details class="c_footer__accordion" open>
+              <summary class="c_footer__heading">
+                {{- block.settings.title | default: menu.title | escape -}}
+                <span class="c_footer__accordion-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="c_footer__accordion-body">
+                <div class="c_footer__accordion-body-inner">
+                  {%- if menu.links.size > 0 -%}
+                    <ul class="c_footer__links" role="list">
+                      {%- for link in menu.links -%}
+                        <li><a class="c_footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- elsif request.design_mode -%}
+                    <p class="c_footer__link">メニューを選択してください</p>
+                  {%- endif -%}
+                </div>
+              </div>
+            </details>
+          </div>
         {%- endfor -%}
       </div>
 
@@ -96,9 +102,61 @@
 
 <script>
   (() => {
-    /* SPではリンク列のアコーディオンを閉じた状態にする */
-    if (!window.matchMedia('(max-width: 740px)').matches) return;
-    document.querySelectorAll('#shopify-section-{{ section.id }} .c_footer__accordion[open]').forEach((el) => el.removeAttribute('open'));
+    const section = document.getElementById('shopify-section-{{ section.id }}');
+    if (!section) return;
+
+    const mobileViewport = window.matchMedia('(max-width: 740px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ANIMATION_OPTIONS = { duration: 380, easing: 'ease-out', fill: 'both' };
+    const COLLAPSED = { gridTemplateRows: '0fr', opacity: 0 };
+    const EXPANDED = { gridTemplateRows: '1fr', opacity: 1 };
+    const controller = new AbortController();
+    const listenerOptions = { signal: controller.signal };
+
+    section.addEventListener('shopify:section:unload', () => controller.abort(), { once: true });
+
+    section.querySelectorAll('.c_footer__accordion').forEach((details) => {
+      const summary = details.querySelector('.c_footer__heading');
+      const body = details.querySelector('.c_footer__accordion-body');
+      let animation = null;
+
+      // 幅をまたいだときは再生中の効果を取り除き、その幅の初期状態に戻す。
+      const resetAccordion = () => {
+        if (animation) {
+          animation.onfinish = null;
+          animation.cancel();
+          animation = null;
+        }
+        delete details.dataset.uiState;
+        details.open = !mobileViewport.matches;
+      };
+
+      resetAccordion();
+      mobileViewport.addEventListener('change', resetAccordion, listenerOptions);
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) animation?.finish();
+      }, listenerOptions);
+
+      summary.addEventListener('click', (event) => {
+        if (!mobileViewport.matches || reducedMotion.matches || !body.animate) return;
+        event.preventDefault();
+        if (animation) return;
+
+        const isOpening = !details.open;
+        details.dataset.uiState = isOpening ? 'opening' : 'closing';
+        details.open = true;
+        const keyframes = isOpening ? [COLLAPSED, EXPANDED] : [EXPANDED, COLLAPSED];
+        animation = body.animate(keyframes, ANIMATION_OPTIONS);
+
+        // 閉じるときは最終フレームまで open を維持して本文を描画する。
+        animation.onfinish = () => {
+          details.open = isOpening;
+          animation.cancel();
+          animation = null;
+          delete details.dataset.uiState;
+        };
+      }, listenerOptions);
+    });
   })();
 </script>
 

@@ -1,17 +1,23 @@
 .c_media-hero {
   position: relative;
-  height: clamp(500px, 34.375vw, 550px);
+  aspect-ratio: var(--c-media-hero-desktop-aspect-ratio);
   overflow: hidden;
   background: var(--c-color-black);
   color: var(--c-media-hero-text-color, #fff);
 }
 
-.c_media-hero--opening {
-  height: 100vh;
-  height: 100dvh;
+@media screen and (max-width: 740px) {
+  .c_media-hero {
+    aspect-ratio: var(--c-media-hero-mobile-aspect-ratio);
+  }
 }
 
-.c_media-hero__slider,
+.c_media-hero .c_media-hero__slider,
+.c_media-hero__empty {
+  position: absolute;
+  inset: 0;
+}
+
 .c_media-hero .splide__track,
 .c_media-hero .splide__list,
 .c_media-hero__slide {
@@ -57,8 +63,26 @@
   position: absolute;
   inset: 0;
   background: var(--c-media-hero-overlay, #000);
-  opacity: var(--c-media-hero-overlay-opacity, 0.3);
+  opacity: var(--c-media-hero-overlay-opacity, 0);
   pointer-events: none;
+}
+
+.c_media-hero__mask {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+.c_media-hero__mask--top {
+  top: 0;
+  height: var(--c-media-hero-top-mask-height);
+  background: linear-gradient(to bottom, rgb(0 0 0 / var(--c-media-hero-top-mask-opacity)), transparent);
+}
+
+.c_media-hero__mask--bottom {
+  bottom: 0;
+  height: var(--c-media-hero-bottom-mask-height);
+  background: linear-gradient(to top, rgb(0 0 0 / var(--c-media-hero-bottom-mask-opacity)), transparent);
 }
 
 /* テキスト */
@@ -113,6 +137,15 @@
   line-height: 1.3;
   letter-spacing: 0.02em;
 }
+@media screen and (max-width: 740px) {
+  .c_media-hero__title--en {
+    max-width: 100%;
+    font-size: 28px;
+    line-height: 1.25;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+}
 
 .c_media-hero__title--jp {
   font-family: var(--c-font-jp);
@@ -129,6 +162,11 @@
 
 .c_media-hero__button {
   margin-top: 24px;
+}
+
+:is(#main, #main > wlm.wlm-content) > :nth-child(1 of .c_section--media-hero) .c_media-hero__button {
+  padding-inline: 16px;
+  font-size: 12px;
 }
 
 .c_media-hero__full-link {
@@ -173,7 +211,6 @@
 
 .c_media-hero__empty {
   display: grid;
-  height: 100%;
   place-items: center;
   color: var(--c-color-white);
 }
@@ -181,12 +218,6 @@
 @media screen and (max-width: 740px) {
   .c_media-hero__content {
     padding-bottom: 28px;
-  }
-
-  .c_media-hero__title--en {
-    max-width: 210px;
-    font-size: 28px;
-    line-height: 1.1;
   }
 
   .c_media-hero__title--jp {
@@ -218,8 +249,4 @@
   left: 0;
   top: calc(var(--c-video-crop) / (1 - 2 * var(--c-video-crop)) * -100%);
   height: calc(100% / (1 - 2 * var(--c-video-crop)));
-}
-
-@media (max-width: 740px) {
-  .c_media-hero__title--en { max-width: 100%; word-break: normal; overflow-wrap: normal; }
 }

@@ -65,11 +65,30 @@
   <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t | escape }}</a><span aria-hidden="true"> / </span><span aria-current="page">{{ pages['search-results-page'].title | default: search_label | escape }}</span>
 </nav>
 
+<header class="c_container c_search-page-header">
+  <h1 class="heading h2">
+    {%- if search.performed -%}
+      {%- assign escaped_search_terms = search.terms | escape -%}
+      {{- 'search.general.terms' | t: terms: escaped_search_terms -}}
+    {%- else -%}
+      {{- search_label | escape -}}
+    {%- endif -%}
+  </h1>
+
+  <form class="c_catalog-search-form" action="{{ routes.search_url }}" method="get" role="search">
+    {%- if search.performed -%}
+      <input type="hidden" name="type" value="{{ search.results.first.object_type | default: 'product' | escape }}">
+    {%- endif -%}
+    <label class="visually-hidden" for="MainSearchQuery-{{ section.id }}">{{ search_label | escape }}</label>
+    <input id="MainSearchQuery-{{ section.id }}" type="search" name="q" autocomplete="off" autocorrect="off" placeholder="{{ 'search.general.search_placeholder' | t | escape }}" value="{{ search.terms | escape }}">
+    <button type="submit">{{ search_label | escape }}</button>
+  </form>
+</header>
+
+<div class="c_container c_search-page-results">
 {%- if search.performed -%}
-  <div id="snize_results" class="snize container"></div>
-{%- endif -%}
-<section data-search-fallback>
-  {%- if search.performed -%}
+  <div id="snize_results" class="snize"></div>
+  <section data-search-fallback>
     {%- assign first_matching_type = search.results.first.object_type -%}
     {%- assign complete_for = '' -%}
 
@@ -87,32 +106,21 @@
       {%- endcase -%}
     {%- endcapture -%}
 
-    <div class="page-header {% if search.results_count == 0 %}page-header--clear{% endif %} page-header--secondary">
-      <div class="page-header__text-wrapper container">
-        <h1 class="heading h2">{{ 'search.general.terms' | t: terms: search.terms }}</h1>
-
-        <form class="main-search__form" action="{{ routes.search_url }}" method="get">
-          <input type="hidden" name="type" value="{{ search.results.first.object_type | default: 'product' }}">
-
-          <button class="main-search__submit tap-area" type="submit">{%- render 'icon' with 'header-search' -%}</button>
-          <input class="main-search__input input__field" type="search" name="q" autocomplete="off" autocorrect="off" aria-label="{{ 'search.general.title' | t }}" placeholder="{{ 'search.general.search_placeholder' | t }}" value="{{ search.terms | escape }}">
-        </form>
-
-        {%- if search.results_count > 0 or search.filters != empty -%}
-          <tabs-nav id="search-tabs-nav" class="tabs-nav tabs-nav--center tabs-nav--no-border tabs-nav--edge2edge">
-            <scrollable-content class="tabs-nav__scroller hide-scrollbar">
-              <div class="tabs-nav__scroller-inner">
-                <div class="tabs-nav__item-list">
-                  <button class="tabs-nav__item heading heading--small" data-type="{{ first_matching_type | escape }}" aria-expanded="true" aria-controls="search-{{ section.id }}-{{ first_matching_type }}">{{ label }}</button>
-                </div>
+    {%- if search.results_count > 0 or search.filters != empty -%}
+      <div class="page-header page-header--secondary">
+        <tabs-nav id="search-tabs-nav" class="tabs-nav tabs-nav--center tabs-nav--no-border tabs-nav--edge2edge">
+          <scrollable-content class="tabs-nav__scroller hide-scrollbar">
+            <div class="tabs-nav__scroller-inner">
+              <div class="tabs-nav__item-list">
+                <button class="tabs-nav__item heading heading--small" data-type="{{ first_matching_type | escape }}" aria-expanded="true" aria-controls="search-{{ section.id }}-{{ first_matching_type }}">{{ label }}</button>
               </div>
-            </scrollable-content>
-          </tabs-nav>
-        {%- endif -%}
+            </div>
+          </scrollable-content>
+        </tabs-nav>
       </div>
-    </div>
+    {%- endif -%}
 
-    <div class="container">
+    <div>
       {%- if search.results_count > 0 or search.filters != empty -%}
         <div class="page-content page-content--fluid">
           <search-page section-id="{{ section.id }}" terms="{{ search.terms | escape }}" complete-for="{{ complete_for }}" class="main-search__results">
@@ -287,24 +295,15 @@
           </search-page>
         </div>
       {%- else -%}
-        <div class="empty-state empty-state--bottom-only">
-          <p class="text--large">{{ 'search.general.no_results' | t }}</p>
+        <div class="c_search-page-empty">
+          <p>{{ 'search.general.no_results_message' | t: terms: search.terms }}</p>
+          <a href="{{ routes.all_products_collection_url }}">{{ 'search.general.no_results_link' | t }}</a>
         </div>
       {%- endif -%}
     </div>
-  {%- else -%}
-    <div class="container">
-      <div class="empty-state">
-        <h1 class="heading h2">{{ 'search.general.title' | t }}</h1>
-
-        <form class="main-search__form" action="{{ routes.search_url }}" method="get">
-          <button class="main-search__submit tap-area" type="submit">{%- render 'icon' with 'header-search' -%}</button>
-          <input class="main-search__input input__field" type="search" name="q" autocomplete="off" autocorrect="off" aria-label="{{ 'search.general.title' | t }}" placeholder="{{ 'search.general.search_placeholder' | t }}">
-        </form>
-      </div>
-    </div>
-  {%- endif -%}
-</section>
+  </section>
+{%- endif -%}
+</div>
 
 {% schema %}
 {

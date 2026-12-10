@@ -1,5 +1,19 @@
 {{ 'c_try-on.css' | asset_url | stylesheet_tag }}
 
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.background | default: 'transparent' }};
+    padding-top: {% if section.settings.padding_top == 34 or section.settings.padding_top == blank %}clamp(16px, 2.4vw, 34px){% else %}{{ section.settings.padding_top | default: 34 }}px{% endif %};
+    padding-bottom: {% if section.settings.padding_bottom == 100 or section.settings.padding_bottom == blank %}clamp(48px, 7vw, 100px){% else %}{{ section.settings.padding_bottom | default: 100 }}px{% endif %};
+  }
+  @media screen and (max-width: 740px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {% if section.settings.padding_top_sp == 16 or section.settings.padding_top_sp == blank %}clamp(16px, 2.4vw, 34px){% else %}{{ section.settings.padding_top_sp | default: 16 }}px{% endif %};
+      padding-bottom: {% if section.settings.padding_bottom_sp == 48 or section.settings.padding_bottom_sp == blank %}clamp(48px, 7vw, 100px){% else %}{{ section.settings.padding_bottom_sp | default: 48 }}px{% endif %};
+    }
+  }
+{%- endstyle -%}
+
 {%- liquid
   assign product_image = section.settings.detail_image | default: images['fs-272y-1.jpg']
   assign flow_id = 'TryOnFlow-' | append: section.id
@@ -143,7 +157,13 @@
     { "type": "text", "id": "faq_heading", "label": "よくあるご質問の見出し", "default": "よくあるご質問" },
     { "type": "text", "id": "contact_text", "label": "お問い合わせの案内文", "default": "サイズ選びや試着サービスについてご不明な点は、お問い合わせください。" },
     { "type": "text", "id": "contact_label", "label": "お問い合わせボタンの文言", "default": "お問い合わせ" },
-    { "type": "url", "id": "contact_url", "label": "お問い合わせ先" }
+    { "type": "url", "id": "contact_url", "label": "お問い合わせ先" },
+    {"type": "color", "id": "background", "label": "背景色", "info": "未設定の場合は透明になります。"},
+    {"type": "header", "content": "上下の余白"},
+    {"type": "range", "id": "padding_top", "label": "上部の余白（PC）", "info": "初期値のままの場合は、画面幅に合わせて自動調整します。", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 34},
+    {"type": "range", "id": "padding_bottom", "label": "下部の余白（PC）", "info": "初期値のままの場合は、画面幅に合わせて自動調整します。", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 100},
+    {"type": "range", "id": "padding_top_sp", "label": "上部の余白（SP）", "info": "初期値のままの場合は、画面幅に合わせて自動調整します。", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 16},
+    {"type": "range", "id": "padding_bottom_sp", "label": "下部の余白（SP）", "info": "初期値のままの場合は、画面幅に合わせて自動調整します。", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 48}
   ],
   "blocks": [
     {

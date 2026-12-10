@@ -152,7 +152,7 @@
           count.setAttribute('role', 'status');
           bar.prepend(count);
         }
-        const label = '全' + countText + '件';
+        const label = '全' + countText + '商品';
         if (count.textContent !== label) count.textContent = label;
       }
     }

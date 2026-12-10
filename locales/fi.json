@@ -435,6 +435,8 @@
       "terms": "Hakutulokset sanalle \"{{terms}}\"",
       "search_placeholder": "Mitä etsit?",
       "no_results": "Ei tuloksia.",
+      "no_results_message": "Ei tuloksia.",
+      "no_results_link": "Siirry ostoksille",
       "new_search": "Uusi haku",
       "view_all_results": "Näytä kaikki hakutulokset",
       "products": "Tuotteet",

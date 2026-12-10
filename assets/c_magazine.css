@@ -8,7 +8,7 @@
 
 .c_magazine__inner {
   position: relative;
-  padding: 92px 0 60px;
+  padding: 110px 0 60px;
   overflow: hidden;
   background: var(--c-magazine-band, var(--c-color-blue));
 }
@@ -34,6 +34,13 @@
   height: 100%;
 }
 
+.c_magazine__mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--c-magazine-mask-color), transparent var(--c-magazine-mask-width));
+  pointer-events: none;
+}
+
 .c_magazine__placeholder {
   fill: var(--c-color-gray600);
 }
@@ -46,7 +53,7 @@
 .c_magazine__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  gap: 35px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -57,7 +64,7 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 3px;
   background: var(--c-color-white);
   color: var(--c-color-ink);
   text-decoration: none;
@@ -84,7 +91,7 @@ a.c_magazine__card:hover .c_magazine__image {
 
 .c_magazine__body {
   display: block;
-  padding: 18px 30px 22px;
+  padding: 18px 30px 20px;
 }
 
 .c_magazine__date {

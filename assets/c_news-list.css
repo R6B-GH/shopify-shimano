@@ -3,7 +3,7 @@
    ========================================================================== */
 .c_news-list__inner {
   display: grid;
-  grid-template-columns: 305px minmax(0, 1fr);
+  grid-template-columns: calc(25% + 12px) minmax(0, 1fr);
   gap: 0;
 }
 
@@ -37,7 +37,7 @@
   display: flex;
   align-items: baseline;
   gap: 24px;
-  padding: 25px 0;
+  padding: 27px 0;
   color: var(--c-color-ink);
   text-decoration: none;
 }
@@ -47,7 +47,7 @@ a.c_news-list__link:hover .c_news-list__title {
 }
 
 .c_news-list__date {
-  flex: 0 0 85px;
+  flex: 0 0 98px;
   color: var(--c-color-gray600);
   font-size: 11px;
   line-height: 1.6;

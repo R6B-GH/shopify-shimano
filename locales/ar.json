@@ -435,6 +435,8 @@
       "terms": "نتائج  \"{{terms}}\"",
       "search_placeholder": "عن ماذا تبحث؟ ",
       "no_results": "لا توجد نتائج يمكن العثور عليها",
+      "no_results_message": "لا توجد نتائج يمكن العثور عليها",
+      "no_results_link": "ابدأ التسوق ",
       "new_search": "بحث جديد",
       "view_all_results": "عرض جميع النتائج",
       "products": "منتجات ",

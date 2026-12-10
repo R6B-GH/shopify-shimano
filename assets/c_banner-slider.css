@@ -1,6 +1,10 @@
 /* ==========================================================================
    c_banner-slider.css  カスタム:フリーバナー
    ========================================================================== */
+.c_section--banner-slider {
+  box-shadow: 0 1px 0 var(--c-banner-slider-bg-bottom, transparent);
+}
+
 .c_banner-slider {
   position: relative;
 }
@@ -16,9 +20,24 @@
   padding-inline: var(--c-gutter);
   overflow-x: auto;
 }
+@media screen and (max-width: 740px) {
+  .c_banner-slider__slider.is-static .splide__list {
+    gap: 15px;
+  }
+}
 
 .c_banner-slider__slider.is-static .splide__slide {
   flex: 0 0 calc((100% - 35px * 3 - var(--c-gutter) * 2) / 4);
+}
+@media screen and (max-width: 1199px) {
+  .c_banner-slider__slider.is-static .splide__slide {
+    flex-basis: 343px;
+  }
+}
+@media screen and (max-width: 740px) {
+  .c_banner-slider__slider.is-static .splide__slide {
+    flex-basis: 219px;
+  }
 }
 
 .c_banner-slider__link {
@@ -26,7 +45,6 @@
   overflow: hidden;
   border-radius: 2px;
   aspect-ratio: 16 / 9;
-  background: var(--c-color-gray100);
 }
 
 .c_banner-slider__image {
@@ -42,11 +60,6 @@ a.c_banner-slider__link:hover .c_banner-slider__image {
 }
 
 .c_banner-slider__placeholder {
+  background: var(--c-color-gray100);
   fill: var(--c-color-gray400);
-}
-
-@media screen and (max-width: 740px) {
-  .c_banner-slider__slider.is-static .splide__slide {
-    flex-basis: 80%;
-  }
 }

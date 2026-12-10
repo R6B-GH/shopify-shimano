@@ -444,6 +444,8 @@
       "terms": "Wyniki wyszukiwania dla \"{{terms}}\"",
       "search_placeholder": "Czego szukasz?",
       "no_results": "Nie znaleziono wyników.",
+      "no_results_message": "Nie znaleziono wyników.",
+      "no_results_link": "Rozpocznij zakupy",
       "new_search": "Nowe wyszukiwanie",
       "view_all_results": "Zobacz wszystkie wyniki",
       "products": "Produkty",

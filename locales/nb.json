@@ -435,6 +435,8 @@
       "terms": "Søkeresultater for \"{{terms}}\"",
       "search_placeholder": "Hva ser du etter?",
       "no_results": "Vi fant ingen resultater.",
+      "no_results_message": "Vi fant ingen resultater.",
+      "no_results_link": "Begynn din handel",
       "new_search": "Nytt søk",
       "view_all_results": "Se alle resultater",
       "products": "Produkter",

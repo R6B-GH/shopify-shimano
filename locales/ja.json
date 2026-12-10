@@ -19,7 +19,7 @@
     },
     "breadcrumb": {
       "title": "パンくず",
-      "home": "ホーム"
+      "home": "HOME"
     },
     "pagination": {
       "previous_page": "前のページ",
@@ -399,6 +399,8 @@
       "terms": "「{{terms}}」の検索結果",
       "search_placeholder": "商品名や品番で検索",
       "no_results": "該当する検索結果はありません。",
+      "no_results_message": "「{{terms}}」に一致する商品が見つかりませんでした。",
+      "no_results_link": "すべての商品を見る",
       "new_search": "新規検索",
       "view_all_results": "検索結果をすべて見る",
       "products": "商品",

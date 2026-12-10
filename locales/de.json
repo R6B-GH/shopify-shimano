@@ -435,6 +435,8 @@
       "terms": "Ergebnisse für \"{{terms}}\"",
       "search_placeholder": "Nach was suchst Du?",
       "no_results": "Es konnten keine Ergebnisse gefunden werden.",
+      "no_results_message": "Es konnten keine Ergebnisse gefunden werden.",
+      "no_results_link": "Jetzt einkaufen",
       "new_search": "Neue Suche",
       "view_all_results": "Alle Ergebnisse anzeigen",
       "products": "Produkte",

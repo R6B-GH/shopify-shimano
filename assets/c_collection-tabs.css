@@ -2,13 +2,73 @@
    c_collection-tabs.css  カスタム:商品一覧タブ
    ========================================================================== */
 .c_collection-tabs {
+  --c-collection-tabs-gap: 35px;
   display: block;
+}
+@media screen and (max-width: 1199px) {
+  .c_collection-tabs {
+    --c-collection-tabs-gap: 16px;
+  }
+}
+
+.c_collection-tabs .c_section__header:has(.c_section__tabs) {
+  display: grid;
+  grid-template-columns: minmax(max-content, calc((100% - 3 * var(--c-collection-tabs-gap)) / 4)) minmax(0, 1fr) auto;
+  column-gap: var(--c-collection-tabs-gap);
+}
+@media screen and (max-width: 1199px) {
+  .c_collection-tabs .c_section__header:has(.c_section__tabs) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 24px;
+    margin-bottom: 25px;
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  .c_collection-tabs .c_section__header:has(.c_section__tabs) .c_section__link {
+    grid-area: 1 / 2;
+  }
+}
+
+.c_collection-tabs .c_section__tabs {
+  gap: 10px;
+}
+@media screen and (max-width: 1199px) {
+  .c_collection-tabs .c_section__tabs {
+    grid-area: 2 / 1 / auto / -1;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: calc(100% + var(--c-gutter));
+    margin-right: calc(var(--c-gutter) * -1);
+    padding-bottom: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  .c_collection-tabs .c_section__tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.c_collection-tabs .c_section__tab-btn {
+  min-height: 36px;
+  padding: 7px 15px;
+  line-height: 1.4;
+}
+@media screen and (max-width: 1199px) {
+  .c_collection-tabs .c_section__tab-btn {
+    flex-shrink: 0;
+    min-height: 31px;
+    padding: 0 14px;
+  }
 }
 
 .c_collection-tabs__list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 35px;
+  gap: var(--c-collection-tabs-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -16,12 +76,6 @@
 
 .c_collection-tabs__panel[hidden] {
   display: none;
-}
-
-@media screen and (max-width: 1199px) {
-  .c_collection-tabs__list {
-    gap: 16px;
-  }
 }
 
 @media screen and (max-width: 740px) {

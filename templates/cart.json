@@ -41,7 +41,8 @@
     "cart-recommendations": {
       "type": "cart-recommendations",
       "settings": {
-        "title": "おすすめの商品"
+        "subheading": "おすすめ商品",
+        "title": "RECOMMEND"
       }
     }
   },

@@ -1,17 +1,60 @@
-<div class="c_container">
-  <div class="c_page-guide__body" data-wishlist-page>
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.background | default: 'transparent' }};
+    padding-top: {{ section.settings.padding_top | default: 0 }}px;
+    padding-bottom: {% if section.settings.padding_bottom == 100 or section.settings.padding_bottom == blank %}var(--c-section-space){% else %}{{ section.settings.padding_bottom | default: 100 }}px{% endif %};
+  }
+  @media screen and (max-width: 740px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_sp | default: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_sp | default: 60 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="c_container" data-wishlist-page data-wishlist-root="{{ routes.root_url }}">
+  <div class="c_page-guide__body">
     <p role="status" aria-live="polite">お気に入りを読み込んでいます。</p>
+    <p data-wishlist-delete-error role="alert" hidden>削除できませんでした。時間をおいてもう一度お試しください。</p>
     <p data-wishlist-fallback hidden>
       <a href="{{ request.path }}" class="c_page-guide__link">ページを再読み込み</a>
     </p>
-    <ul class="c_wishlist-grid" role="list"></ul>
-    <a href="{{ routes.all_products_collection_url }}" class="c_page-guide__link">商品一覧を見る</a>
   </div>
+  <ul class="c_wishlist-grid" role="list"></ul>
+  <div class="c_page-guide__body">
+    <a href="{{ routes.all_products_collection_url }}" class="c_button-outline c_button-outline--dark c_wishlist__all-products">商品一覧を見る</a>
+  </div>
+  <template data-wishlist-card>
+    <li>
+      <div class="c_product-item">
+        <a class="c_product-item__image" tabindex="-1" aria-hidden="true">
+          {{- 'product-1' | placeholder_svg_tag -}}
+        </a>
+        <div class="c_product-item__meta">
+          <span></span>
+          <button class="c_product-item__fav c_wishlist__remove" type="button">
+            <svg viewBox="0 0 14.3529 11.82" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M7.18 11.82a.28.28 0 0 1-.2-.08L1.05 5.99a3.46 3.46 0 0 1 0-4.96 3.66 3.66 0 0 1 5.09 0l1.04 1 1.03-1a3.66 3.66 0 0 1 5.09 0 3.46 3.46 0 0 1 0 4.96l-5.93 5.75a.28.28 0 0 1-.19.08z"/>
+            </svg>
+          </button>
+        </div>
+        <a class="c_product-item__title"></a>
+      </div>
+    </li>
+  </template>
 </div>
 {% schema %}
 {
   "name": "お気に入り一覧",
-  "settings": [{"type":"text","id":"unavailable","label":"読み込めないときの案内","default":"現在、お気に入り一覧を表示できません。時間をおいてもう一度お試しください。"}],
+  "settings": [
+    {"type":"text","id":"unavailable","label":"読み込めないときの案内","default":"現在、お気に入り一覧を表示できません。時間をおいてもう一度お試しください。"},
+    {"type": "color", "id": "background", "label": "背景色", "info": "未設定の場合は透明になります。"},
+    {"type": "header", "content": "上下の余白"},
+    {"type": "range", "id": "padding_top", "label": "上部の余白（PC）", "info": "PCでのセクション上部の余白。", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 0},
+    {"type": "range", "id": "padding_bottom", "label": "下部の余白（PC）", "info": "初期値のままの場合は、タブレットで80pxになります。", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 100},
+    {"type": "range", "id": "padding_top_sp", "label": "上部の余白（SP）", "info": "スマートフォンでのセクション上部の余白。", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0},
+    {"type": "range", "id": "padding_bottom_sp", "label": "下部の余白（SP）", "info": "スマートフォンでのセクション下部の余白。", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 60}
+  ],
   "presets": [{"name":"お気に入り一覧"}]
 }
 {% endschema %}

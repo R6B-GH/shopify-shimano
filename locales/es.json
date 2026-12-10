@@ -435,6 +435,8 @@
       "terms": "Resultados para \"{{terms}}\"",
       "search_placeholder": "¿Qué busca?",
       "no_results": "No se han encontrado resultados.",
+      "no_results_message": "No se han encontrado resultados.",
+      "no_results_link": "Empezar a comprar",
       "new_search": "Nueva búsqueda",
       "view_all_results": "Ver todos los resultados",
       "products": "Productos",

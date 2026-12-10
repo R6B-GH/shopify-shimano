@@ -4,7 +4,6 @@
   --fit-space: clamp(48px, 7vw, 100px);
   --fit-inset: clamp(20px, 4vw, 52px);
   --fit-body-size: clamp(14px, 1.1vw, 16px);
-  padding-block: clamp(16px, 2.4vw, 34px) var(--fit-space);
   font-family: var(--c-font-jp);
   font-size: var(--fit-body-size);
   line-height: 1.8;
@@ -15,7 +14,7 @@
   flex-wrap: wrap;
   gap: 6px;
   margin-block-end: clamp(18px, 3vw, 36px);
-  color: var(--c-color-gray900);
+  color: #555;
   font-size: 12px;
 }
 

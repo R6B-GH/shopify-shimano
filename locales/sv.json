@@ -429,6 +429,8 @@
       "terms": "Resultat för \"{{terms}}\"",
       "search_placeholder": "Vad letar du efter?",
       "no_results": "Inga resultat kunde hittas.",
+      "no_results_message": "Inga resultat kunde hittas.",
+      "no_results_link": "Börja shoppa",
       "new_search": "Ny sökning",
       "view_all_results": "Visa alla resultat",
       "products": "Produkter",
