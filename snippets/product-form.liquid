@@ -12,6 +12,9 @@
       {%- endcomment -%}
       {%- when 'catalog_details' -%}
         {%- if catalog_detail -%}
+          {%- if section.settings.show_share_buttons -%}
+            <div class="product-meta__aside c_product-share">{%- render 'c_product-share', product: product -%}</div>
+          {%- endif -%}
           <div {{ block.shopify_attributes }}>{% render 'c_product-details', product: product %}</div>
         {%- endif -%}
 
@@ -64,7 +67,7 @@
 
               <div class="product-form__option-selector" data-selector-type="{{ selector_type | replace: '_', '-' | escape }}">
                 <div class="product-form__option-info">
-                  <span class="product-form__option-name">{{ option.name | escape }}{% unless request.locale.iso_code == 'ja' %}:{% endunless %}</span>
+                  <span class="product-form__option-name">{{ option.name | escape }}{% if request.locale.iso_code == 'ja' %}：{% else %}:{% endif %}</span>
 
                   {%- if selector_type != 'dropdown' -%}
                     <span id="{{ option_id }}-value" class="product-form__option-value">{{ option.selected_value }}</span>
@@ -303,19 +306,19 @@
       {%- when 'quantity_selector' -%}
         {%- if request.page_type != 'password' and product.available -%}
           <div data-block-type="quantity-selector" data-block-id="{{ block.id }}" class="product-form__quantity" {{ block.shopify_attributes }}>
-            <span class="product-form__quantity-label">{{ 'product.form.quantity' | t }}{% unless request.locale.iso_code == 'ja' %}:{% endunless %}</span>
+            {%- unless catalog_detail -%}<span class="product-form__quantity-label">{{ 'product.form.quantity' | t }}</span>{%- endunless -%}
 
             <quantity-selector class="quantity-selector">
               <button type="button" class="quantity-selector__button">
                 <span class="visually-hidden">{{ 'cart.general.decrease_quantity' | t }}</span>
-                {%- render 'icon' with 'minus-big' -%}
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-linecap="round"/></svg>
               </button>
 
               <input type="number" form="{{ product_form_id }}" is="input-number" class="quantity-selector__input" inputmode="numeric" name="quantity" autocomplete="off" value="{{ product.selected_or_first_available_variant.quantity_rule.min | default: 1 }}" step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}" min="{{ product.selected_or_first_available_variant.quantity_rule.min }}" {% if product.selected_or_first_available_variant.quantity_rule.max != nil %}max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"{% endif %} aria-label="{{ 'product.form.quantity' | t | escape }}">
 
               <button type="button" class="quantity-selector__button">
                 <span class="visually-hidden">{{ 'cart.general.increase_quantity' | t }}</span>
-                {%- render 'icon' with 'plus-big' -%}
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8m-4-4v8" stroke="currentColor" stroke-linecap="round"/></svg>
               </button>
             </quantity-selector>
 

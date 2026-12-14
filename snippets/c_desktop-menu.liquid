@@ -37,7 +37,7 @@
                 {%- capture image_push -%}
                   <div class="mega-menu__image-wrapper">
                     {%- assign menu_image = mega_menu_block.settings[image_setting] -%}
-                    {{ menu_image | image_url: width: menu_image.width | image_tag: loading: 'lazy', sizes: '240px', sizes: '240,480,720', class: 'mega-menu__image' }}
+                    {{ menu_image | image_url: width: menu_image.width | image_tag: loading: 'lazy', sizes: '240px', widths: '240,480,720', class: 'mega-menu__image' }}
                   </div>
 
                   {%- if mega_menu_block.settings[image_heading_setting] != '' -%}
@@ -99,7 +99,7 @@
                           {%- else -%}
                             <a href="{{ sub_link.url }}" class="mega-menu__title heading heading--small">{{ sub_link.title }}</a>
                           {%- endif -%}
-                          <ul class="linklist list--unstyled" role="list">
+                          <ul class="linklist list--unstyled" role="list"{% if sub_link.links.size > 8 %} style="--category-rows: {{ sub_link.links.size | plus: 1 | divided_by: 2 }}"{% endif %}>
                             {%- for sub_sub_link in sub_link.links -%}
                               <li class="linklist__item">
                                 <a href="{{ sub_sub_link.url }}" class="link--faded">{{ sub_sub_link.title }}</a>

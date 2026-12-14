@@ -56,3 +56,34 @@ if (document.body.dataset.pageType === 'product' && document.documentElement.lan
     }
   }).observe(document.body, {childList: true, subtree: true});
 }
+
+if (document.body.dataset.pageType === 'product' && document.documentElement.lang.startsWith('ja')) {
+  const widget = document.querySelector('.jdgm-review-widget');
+  if (widget) {
+    const formatReviews = () => {
+      widget.querySelectorAll('.jm-reviewer-info__name, .jdgm-rev__author').forEach(name => {
+        const reviewer = name.closest('.jm-reviewer-info, .jdgm-rev__header');
+        const label = name.textContent.trim();
+        if (!reviewer || !label) return;
+        const date = [...reviewer.querySelectorAll('time, .jm-text, .jdgm-rev__timestamp')].find(element =>
+          /^\d{4}\.\d{2}\.\d{2}$/.test(element.textContent.trim())
+        );
+        if (!date) return;
+        const displayName = label.endsWith('さん') ? label : label + 'さん';
+        name.dataset.reviewAuthor = displayName + ' / ' + date.textContent.trim();
+        date.dataset.reviewDate = '';
+      });
+      widget.querySelectorAll('.jm-histogram-row').forEach(row => {
+        const percentage = row.getAttribute('aria-label')?.match(/^\d+%/);
+        const frequency = row.querySelector('.jm-histogram-row__frequency');
+        if (frequency && percentage) frequency.dataset.reviewPercentage = percentage[0];
+      });
+      widget.querySelectorAll('.jm-average-rating-display__review-count, .jdgm-rev-widg__summary-text').forEach(count => {
+        const value = count.textContent.trim().match(/[\d,]+/);
+        if (value) count.dataset.reviewCountText = value[0] + '件のレビュー';
+      });
+    };
+    new MutationObserver(formatReviews).observe(widget, { childList: true, characterData: true, subtree: true });
+    formatReviews();
+  }
+}

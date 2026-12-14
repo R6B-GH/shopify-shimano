@@ -157,6 +157,9 @@
     "general": {
       "filters": "Filter",
       "show_filters": "Visa filter",
+      "apply_conditions": "Använd filter",
+      "price_min_placeholder": "Inget minimipris",
+      "price_max_placeholder": "Inget maxpris",
       "all_products": "Alla produkter",
       "view_results": "Se resutat",
       "apply_filters": "Använd filter",
@@ -196,6 +199,7 @@
     "general": {
       "description": "Beskrivning",
       "reviews": "Omdömen ({{ rating_count }})",
+      "catalog_rating": "{{ rating }} ({{ count }})",
       "sku": "Art.nr:",
       "regular_price": "Pris",
       "sale_price": "Rea-pris",

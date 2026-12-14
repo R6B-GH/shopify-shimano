@@ -376,3 +376,12 @@
   color: var(--c-footer-link, #aaa);
   font-size: 10px;
 }
+
+.c_footer__newsletter-title { font-weight: 600; }
+.c_footer__newsletter-text { color: #999; }
+.c_footer__links { gap: 0; }
+.c_footer__links > li { line-height: 26.4px; }
+.c_footer__link { display: block; line-height: inherit; }
+@media (max-width: 740px) {
+  .c_footer__tagline { font-size: 10px; }
+}

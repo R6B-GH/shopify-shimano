@@ -146,7 +146,7 @@
       {%- if section.settings.enable_image_zoom -%}
         <button {% if selected_media.media_type != 'image' %}hidden{% endif %} is="toggle-button" aria-controls="product-{{ section.id }}-{{ product.id }}-zoom" aria-expanded="false" class="tap-area product__zoom-button">
           <span class="visually-hidden">{{ 'product.general.zoom' | t }}</span>
-          {%- render 'icon' with 'image-zoom' -%}
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-linecap="round"/></svg>
         </button>
       {%- endif -%}
     </div>

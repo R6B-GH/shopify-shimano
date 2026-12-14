@@ -56,21 +56,72 @@
   {%- endif -%}
 
   <div class="container">
+    {%- liquid
+      assign product_collection_handles = product.collections | map: 'handle'
+      assign current_group = nil
+      assign current_subcategory = nil
+      assign fallback_group = nil
+      assign fallback_subcategory = nil
+      for navigation_link in linklists['global-nav'].links
+        assign navigation_label = navigation_link.title | strip | downcase
+        if navigation_label == 'category'
+          assign category_navigation = navigation_link
+          break
+        endif
+      endfor
+      for category_group in category_navigation.links
+        for category_link in category_group.links
+          assign category_collection = category_link.object
+          if category_link.type != 'collection_link'
+            assign category_handle = category_link.url | split: '?' | first | split: '/collections/' | last
+            assign category_collection = collections[category_handle]
+          endif
+          unless category_collection != blank and product_collection_handles contains category_collection.handle
+            continue
+          endunless
+          if fallback_subcategory == blank
+            assign fallback_group = category_group
+            assign fallback_subcategory = category_link
+          endif
+          if collection.handle == category_collection.handle or collection.handle == category_group.object.handle
+            assign current_group = category_group
+            assign current_subcategory = category_link
+            break
+          endif
+        endfor
+        if current_subcategory != blank
+          break
+        endif
+      endfor
+      assign current_group = current_group | default: fallback_group
+      assign current_subcategory = current_subcategory | default: fallback_subcategory
+    -%}
     <nav aria-label="{{ 'general.breadcrumb.title' | t }}" class="breadcrumb text--xsmall text--subdued hidden-phone">
       <ol class="breadcrumb__list" role="list">
         <li class="breadcrumb__item">
           <a class="breadcrumb__link" href="{{ routes.root_url }}">{% if request.locale.iso_code == 'ja' %}HOME{% else %}{{ 'general.breadcrumb.home' | t }}{% endif %}</a>
         </li>
 
-        {%- if collection -%}
+        {%- if current_subcategory != blank -%}
           <li class="breadcrumb__item">
-            <a class="breadcrumb__link" href="{{ collection.url }}">{{- collection.title -}}</a>
+            {%- if current_group.url == '#' or current_group.url == blank -%}
+              <span class="breadcrumb__link">{{ current_group.title | escape }}</span>
+            {%- else -%}
+              <a class="breadcrumb__link" href="{{ current_group.url }}">{{ current_group.title | escape }}</a>
+            {%- endif -%}
+          </li>
+          <li class="breadcrumb__item">
+            <a class="breadcrumb__link" href="{{ current_subcategory.url }}">{{ current_subcategory.title | escape }}</a>
+          </li>
+        {%- elsif collection != blank -%}
+          <li class="breadcrumb__item">
+            <a class="breadcrumb__link" href="{{ collection.url }}">{{ collection.title | escape }}</a>
+          </li>
+        {%- else -%}
+          <li class="breadcrumb__item">
+            <span class="breadcrumb__link" aria-current="page">{{ product.title | escape }}</span>
           </li>
         {%- endif -%}
-
-        <li class="breadcrumb__item">
-          <span class="breadcrumb__link" aria-current="page">{{ product.title }}</span>
-        </li>
       </ol>
     </nav>
 

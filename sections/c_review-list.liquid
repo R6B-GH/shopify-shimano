@@ -142,7 +142,7 @@
             <article class="c_review-list__card">
               <p class="c_review-list__stars" aria-label="5段階中{{ rating }}">
                 {%- for i in (1..5) -%}
-                  <span class="c_review-list__star{% if i <= rating %} is-filled{% endif %}" aria-hidden="true">★</span>
+                  <span class="c_review-list__star{% if i <= rating %} is-filled{% endif %}" aria-hidden="true"></span>
                 {%- endfor -%}
               </p>
               {%- if block.settings.title != blank -%}

@@ -201,7 +201,7 @@
         "mask_height_sp": 32,
         "padding_top": 130,
         "padding_bottom": 50,
-        "padding_top_sp": 50,
+        "padding_top_sp": 88,
         "padding_bottom_sp": 30
       }
     },
@@ -267,9 +267,9 @@
         "products_count": 12,
         "link_text": "VIEW MORE",
         "background": "rgba(0,0,0,0)",
-        "padding_top": 50,
+        "padding_top": 78,
         "padding_bottom": 50,
-        "padding_top_sp": 30,
+        "padding_top_sp": 57,
         "padding_bottom_sp": 30
       }
     },
@@ -335,8 +335,8 @@
         "products_count": 12,
         "link_text": "VIEW MORE",
         "background": "rgba(0,0,0,0)",
-        "padding_top": 50,
-        "padding_bottom": 100,
+        "padding_top": 78,
+        "padding_bottom": 130,
         "padding_top_sp": 30,
         "padding_bottom_sp": 30
       }
@@ -447,7 +447,7 @@
         "products_count": 12,
         "link_text": "",
         "background": "rgba(0,0,0,0)",
-        "padding_top": 100,
+        "padding_top": 130,
         "padding_bottom": 50,
         "padding_top_sp": 30,
         "padding_bottom_sp": 30
@@ -515,7 +515,7 @@
         "products_count": 12,
         "link_text": "VIEW MORE",
         "background": "rgba(0,0,0,0)",
-        "padding_top": 50,
+        "padding_top": 78,
         "padding_bottom": 50,
         "padding_top_sp": 30,
         "padding_bottom_sp": 30
@@ -609,7 +609,7 @@
         "link_url": "",
         "background": "rgba(0,0,0,0)",
         "padding_top": 50,
-        "padding_bottom": 100,
+        "padding_bottom": 120,
         "padding_top_sp": 30,
         "padding_bottom_sp": 60
       }
@@ -683,8 +683,8 @@
         "link_text": "VIEW MORE",
         "link_url": "",
         "background": "rgba(0,0,0,0)",
-        "padding_top": 100,
-        "padding_bottom": 76,
+        "padding_top": 128,
+        "padding_bottom": 154,
         "padding_top_sp": 60,
         "padding_bottom_sp": 40
       }

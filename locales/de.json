@@ -158,6 +158,9 @@
     "general": {
       "filters": "Filter",
       "show_filters": "Filter anzeigen",
+      "apply_conditions": "Filter anwenden",
+      "price_min_placeholder": "Kein Mindestpreis",
+      "price_max_placeholder": "Kein Höchstpreis",
       "all_products": "Alle Produkte",
       "view_results": "Ergebnisse anzeigen",
       "apply_filters": "Filter anwenden",
@@ -198,6 +201,7 @@
     "general": {
       "description": "Beschreibung",
       "reviews": "Bewertungen ({{ rating_count }})",
+      "catalog_rating": "{{ rating }} ({{ count }})",
       "sku": "SKU:",
       "regular_price": "Regulärer Preis",
       "sale_price": "Angebotspreis",

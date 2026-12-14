@@ -132,6 +132,15 @@
 
     disconnectedCallback() {
       this.controller?.abort();
+      this.mobile?.removeEventListener('change', this.updateCarousel);
+      this.carousel?.destroy(true);
+      if (this.carouselShell) {
+        this.carouselShell.replaceWith(this.carouselList);
+        this.carouselList.classList.remove('splide__list');
+        this.carouselList.querySelectorAll('.splide__slide').forEach(slide => slide.classList.remove('splide__slide'));
+        this.carouselShell = null;
+      }
+      this.carousel = null;
     }
 
     async renderReviews(list, template, signal) {
@@ -169,6 +178,39 @@
         append(featuredReviews(this));
         list.hidden = list.childElementCount === 0;
       }
+      if (!signal.aborted && list.childElementCount > 1 && window.Splide) this.enableCarousel(list);
+    }
+
+    enableCarousel(list) {
+      this.mobile = window.matchMedia('(max-width: 740px)');
+      this.carouselList = list;
+      this.updateCarousel = () => {
+        if (!this.mobile.matches && this.carouselShell) {
+          this.carousel.destroy(true);
+          this.carouselShell.replaceWith(list);
+          list.classList.remove('splide__list');
+          list.querySelectorAll('.splide__slide').forEach(slide => slide.classList.remove('splide__slide'));
+          this.carousel = null;
+          this.carouselShell = null;
+        }
+        if (!this.mobile.matches || this.carouselShell) return;
+        const carousel = document.createElement('div');
+        const track = document.createElement('div');
+        carousel.className = 'splide c_review-list__carousel';
+        carousel.setAttribute('aria-label', this.closest('.c_review-list')?.querySelector('h2')?.textContent.trim() || 'Reviews');
+        track.className = 'splide__track';
+        list.classList.add('splide__list');
+        list.querySelectorAll('.c_review-list__item').forEach(slide => slide.classList.add('splide__slide'));
+        list.replaceWith(carousel);
+        carousel.appendChild(track).appendChild(list);
+        this.carouselShell = carousel;
+        this.carousel = new window.Splide(carousel, {
+          type: 'loop', focus: 'center', gap: 10, fixedWidth: 'min(300px, 82vw)', arrows: false, pagination: false
+        });
+        this.carousel.mount();
+      };
+      this.mobile.addEventListener('change', this.updateCarousel);
+      this.updateCarousel();
     }
 
     async fetchPage(page, signal) {
@@ -196,7 +238,6 @@
         const star = document.createElement('span');
         star.className = `c_review-list__star${i <= review.rating ? ' is-filled' : ''}`;
         star.setAttribute('aria-hidden', 'true');
-        star.textContent = '★';
         stars.appendChild(star);
       }
 

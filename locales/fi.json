@@ -158,6 +158,9 @@
     "general": {
       "filters": "Rajaa",
       "show_filters": "Näytä rajaukset",
+      "apply_conditions": "Käytä suodattimia",
+      "price_min_placeholder": "Ei vähimmäishintaa",
+      "price_max_placeholder": "Ei enimmäishintaa",
       "all_products": "Kaikki tuotteet",
       "view_results": "Näytä tulokset",
       "apply_filters": "Päivitä rajaukset",
@@ -198,6 +201,7 @@
     "general": {
       "description": "Tuotekuvaus",
       "reviews": "{{ rating_count }} arvostelu",
+      "catalog_rating": "{{ rating }} ({{ count }})",
       "sku": "SKU:",
       "regular_price": "Normaalihinta",
       "sale_price": "Alennushinta",

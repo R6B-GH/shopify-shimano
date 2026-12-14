@@ -1,6 +1,26 @@
 (() => {
   const main = document.getElementById('main');
   if (!main) return;
+  const isCollection = document.body.dataset.pageType === 'collection';
+  const mobile = window.matchMedia('(max-width: 740px)');
+  const facetRanks = new Map([
+    ['販売タイプ', 1], ['販売種別', 1], ['在庫状況', 2], ['性別', 3],
+    ['カテゴリー', 4], ['カテゴリ', 4], ['価格', 5], ['カラー', 6], ['色', 6], ['サイズ', 7]
+  ]);
+  const indexedFacetRanks = { stock_status: 2, product_type: 4, price: 5,
+    filter_option_2c9f66a4492e0de878125477485d750b: 6, filter_option_832d2f57baf6787cabbf861eb6b07253: 7 };
+  const listedColors = new Map();
+  const collapsedMobileFacets = new Set();
+  const colorSettings = document.getElementById('c-catalog-colors');
+  if (isCollection && colorSettings) {
+    for (const line of (JSON.parse(colorSettings.textContent) || '').split('\n')) {
+      const separator = line.indexOf(':');
+      if (separator < 0) continue;
+      const name = line.slice(0, separator).trim().toLowerCase();
+      const color = line.slice(separator + 1).trim();
+      if (CSS.supports('color', color)) listedColors.set(name, color);
+    }
+  }
   let root;
   const queryInput = main.querySelector('#catalog-query');
   if (queryInput) {
@@ -76,9 +96,38 @@
       const header = document.createElement('header');
       const heading = document.createElement('strong');
       heading.textContent = '絞り込み';
-      header.append(heading, button('閉じる', 'c_filter-close'));
+      const close = button('閉じる', 'c_filter-close');
+      if (isCollection) {
+        const clear = button('条件をクリア', 'c_filter-clear');
+        clear.onclick = () => root.querySelector('.snize-product-filters-reset-all')?.click();
+        close.textContent = '×';
+        close.setAttribute('aria-label', '閉じる');
+        header.append(heading, clear, close);
+      } else {
+        header.append(heading, close);
+      }
       sidebar.prepend(header);
-      sidebar.append(button('結果を表示する', 'c_filter-apply'));
+      sidebar.append(button(isCollection ? '絞り込む' : '結果を表示する', 'c_filter-apply'));
+    }
+    if (isCollection) {
+      const originalChips = [...root.querySelectorAll('.snize-filter-button:not(.snize-clear-all-button)')];
+      let chips = sidebar.querySelector('.c_catalog-filter-chips');
+      if (!chips) {
+        chips = document.createElement('div');
+        chips.className = 'c_catalog-filter-chips';
+        sidebar.querySelector('header').after(chips);
+      }
+      const labels = originalChips.map(item => item.querySelector('.snize-clear-the-filter')?.textContent.trim() || '');
+      const signature = JSON.stringify(labels);
+      if (chips.dataset.values !== signature) {
+        chips.dataset.values = signature;
+        chips.replaceChildren(...labels.map((label, index) => {
+          const chip = button(label + ' ×', 'c_catalog-filter-chip');
+          chip.onclick = () => [...root.querySelectorAll('.snize-filter-button:not(.snize-clear-all-button)')][index]
+            ?.querySelector('.snize-product-filters-clear')?.click();
+          return chip;
+        }));
+      }
     }
   }
   function hideFilters() {
@@ -97,7 +146,7 @@
       document.documentElement.classList.add('c_catalog-drawer-open');
       updateDrawer();
       root.querySelector('.c_filter-close')?.focus();
-    } else if (filtersOpen && (!event.target.closest('.snize-filters-sidebar') || event.target.closest('.c_filter-close,.c_filter-apply'))) {
+    } else if (filtersOpen && (!event.target.closest('.snize-filters-sidebar,.snize-product-filters-reset-all') || event.target.closest('.c_filter-close,.c_filter-apply'))) {
       hideFilters();
     }
   });
@@ -112,10 +161,74 @@
       }
     }
   });
+  function styleCollectionFilters(dialog) {
+    if (!isCollection || !dialog) return;
+    const groups = dialog.querySelectorAll('.snize-product-filters-block[id^="snize_filters_block_"], .snize-product-filters-header[id^="snize_product_filter_header_"]');
+    for (const group of groups) {
+      const mobileHeader = group.classList.contains('snize-product-filters-header');
+      const prefix = mobileHeader ? 'snize_product_filter_header_' : 'snize_filters_block_';
+      const key = group.id.slice(prefix.length);
+      const title = group.querySelector('.snize-product-filters-title > span, .snize-product-filters-title');
+      const name = title?.textContent.trim().replace(/[,，]\s*[￥¥]$/, '');
+      const rank = facetRanks.get(name) || indexedFacetRanks[key] || 0;
+      const panel = mobileHeader ? group.nextElementSibling : group;
+      group.dataset.catalogFacet = String(rank);
+      group.style.order = rank || 99;
+      if (mobileHeader && panel?.classList.contains('snize-product-filter-container')) {
+        panel.dataset.catalogFacet = String(rank);
+        panel.style.order = rank || 99;
+        if (rank && mobile.matches) {
+          const control = group.querySelector('.snize-product-filter-header-button');
+          const expanded = !collapsedMobileFacets.has(key);
+          const value = String(expanded);
+          if (control?.getAttribute('aria-expanded') !== value) control?.setAttribute('aria-expanded', value);
+          panel.classList.toggle('c_catalog-facet-expanded', expanded);
+        }
+      }
+      if (rank === 6) {
+        for (const input of panel?.querySelectorAll('input.snize-product-filters-checkbox') || []) {
+          const label = input.closest('label');
+          const color = listedColors.get(input.value.trim().toLowerCase());
+          if (!label || !color) continue;
+          label.classList.add('c_catalog-color-option');
+          label.style.setProperty('--catalog-swatch', color);
+          label.title = input.value;
+        }
+      }
+    }
+    for (const field of dialog.querySelectorAll('input.snize-price-range-input')) {
+      const placeholder = field.classList.contains('snize-range-min-price') ? '￥下限なし' : '￥上限なし';
+      if (field.placeholder !== placeholder) field.placeholder = placeholder;
+    }
+    for (const delimiter of dialog.querySelectorAll('.snize-range-divider')) {
+      if (delimiter.textContent !== '〜') delimiter.textContent = '〜';
+    }
+    const apply = dialog.querySelector('.snize-product-filters-show-products');
+    if (apply && apply.textContent !== '絞り込む') apply.textContent = '絞り込む';
+    const clear = dialog.querySelector('.snize-product-filters-buttons-container .snize-product-filters-reset-all');
+    if (clear && clear.textContent !== '条件をクリア') clear.textContent = '条件をクリア';
+  }
+
+  if (isCollection) {
+    document.addEventListener('click', event => {
+      const control = event.target.closest('#snize-modal-mobile-filters-dialog .snize-product-filter-header-button');
+      const group = control?.closest('[data-catalog-facet]');
+      if (!group || group.dataset.catalogFacet === '0' || !mobile.matches) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const key = group.id.slice('snize_product_filter_header_'.length);
+      if (collapsedMobileFacets.has(key)) collapsedMobileFacets.delete(key);
+      else collapsedMobileFacets.add(key);
+      styleCollectionFilters(group.closest('#snize-modal-mobile-filters-dialog'));
+    }, true);
+  }
+
   function updateControls() {
     root = main.querySelector('#snize_results');
     if (!root) return;
     updateDrawer();
+    styleCollectionFilters(root.querySelector(':scope > .snize-filters-sidebar'));
+    styleCollectionFilters(document.getElementById('snize-modal-mobile-filters-dialog'));
     for (const panel of root.querySelectorAll('.snize-horizontal-right,.snize-main-panel')) {
       const modes = panel.querySelector(':scope > .snize-main-panel-view-mode');
       if (!modes || modes.nextElementSibling?.classList.contains('c_catalog-view')) continue;
@@ -167,11 +280,11 @@
           .find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim() === input.value);
         if (text) text.textContent = japanese;
         const count = label.querySelector('.snize-filter-variant-count')?.textContent;
-        input.setAttribute('aria-label', count ? japanese + '、' + count + '件' : japanese);
+        input.setAttribute('aria-label', !isCollection && count ? japanese + '、' + count + '件' : japanese);
       }
       for (const field of scope.querySelectorAll('input.snize-price-range-input')) {
         const title = field.classList.contains('snize-range-min-price') ? '最低価格' : '最高価格';
-        field.placeholder = title;
+        if (!isCollection) field.placeholder = title;
         for (const label of field.labels || []) if (label.textContent !== title) label.textContent = title;
       }
     }

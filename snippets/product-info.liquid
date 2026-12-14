@@ -137,7 +137,7 @@
     </product-payment-terms>
 
     {%- capture product_meta_reference -%}
-      {%- if section.settings.show_product_rating -%}
+      {%- if section.settings.show_product_rating and catalog_detail != true -%}
         <span class="product-meta__reviews-badge hidden-lap-and-up">{%- render 'product-rating', product: product -%}</span>
         <span class="product-meta__reviews-badge hidden-pocket">{%- render 'product-rating', product: product -%}</span>
       {%- endif -%}
@@ -155,72 +155,45 @@
         {{- product_meta_reference -}}
       </div>
     {%- endif -%}
+    {%- if catalog_detail -%}
+      {%- liquid
+        assign review_count = product.metafields.reviews.rating_count.value | default: 0
+        assign rating = product.metafields.reviews.rating.value.rating
+      -%}
+      {%- if review_count > 0 and rating != blank -%}
+        {%- liquid
+          assign rating_tenths = rating | times: 10 | round
+          assign rating_units = rating_tenths | divided_by: 10
+          assign rating_decimal = rating_tenths | modulo: 10
+          assign rating_display = rating_units | append: '.' | append: rating_decimal
+          assign rating_percentage = rating | times: 20 | at_least: 0 | at_most: 100
+        -%}
+        <a href="#judgeme_product_reviews" class="c_product-rating" aria-label="{{ 'product.general.catalog_rating' | t: rating: rating_display, count: review_count | escape }}">
+          <span class="c_product-rating__stars" style="--rating-width: {{ rating_percentage }}%" aria-hidden="true">
+            <span class="c_product-rating__stars-layer">{%- for star in (1..5) -%}<span></span>{%- endfor -%}</span>
+            <span class="c_product-rating__stars-layer c_product-rating__stars-layer--filled">{%- for star in (1..5) -%}<span></span>{%- endfor -%}</span>
+          </span>
+          <span>{{ 'product.general.catalog_rating' | t: rating: rating_display, count: review_count }}</span>
+        </a>
+      {%- endif -%}
+    {%- endif -%}
   </product-meta>
 
   {%- render 'product-form', catalog_detail: catalog_detail, product: product, product_form_id: product_form_id, update_url: update_url -%}
 
   {%- assign help_page = section.settings.help_page -%}
 
-  {%- if section.settings.show_share_buttons or help_page != blank -%}
+  {%- liquid
+    assign show_share_after_form = section.settings.show_share_buttons
+    assign description_block = section.blocks | where: 'type', 'catalog_details' | first
+    if catalog_detail and description_block
+      assign show_share_after_form = false
+    endif
+  -%}
+  {%- if show_share_after_form or help_page != blank -%}
     <div class="product-meta__aside">
-      {%- if section.settings.show_share_buttons -%}
-        <div class="product-meta__share text--subdued">
-          {%- assign share_url = shop.url | append: product.url -%}
-          {%- assign twitter_text = product.title | url_param_escape -%}
-          {%- assign pinterest_description = product.description | strip_html | truncatewords: 15 | url_param_escape -%}
-          {%- assign pinterest_image = product.featured_image | image_url: width: 800 | prepend: 'https:' -%}
-
-          <button is="share-toggle-button" share-url="{{ share_url | escape }}" share-title="{{ product.title | escape }}" class="product-meta__share-label link hidden-tablet-and-up" aria-controls="mobile-share-buttons-{{ section.id }}" aria-expanded="false">{{ 'product.general.share' | t }}</button>
-          <div class="product-meta__share-label hidden-phone">{{ 'product.general.share' | t }}</div>
-
-          <popover-content id="mobile-share-buttons-{{ section.id }}" class="popover hidden-tablet-and-up">
-            <span class="popover__overlay"></span>
-
-            <header class="popover__header">
-              <span class="popover__title heading h6">{{- 'article.general.share' | t -}}</span>
-
-              <button type="button" class="popover__close-button tap-area tap-area--large" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
-                {%- render 'icon' with 'close' -%}
-              </button>
-            </header>
-
-            <div class="mobile-share-buttons">
-              <a class="mobile-share-buttons__item mobile-share-buttons__item--facebook" href="https://www.facebook.com/sharer.php?u={{ share_url }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.facebook_share' | t }}">
-                {%- render 'icon' with 'facebook-share-mobile' -%} Facebook
-              </a>
-
-              <a class="mobile-share-buttons__item mobile-share-buttons__item--pinterest" href="https://pinterest.com/pin/create/button/?url={{ share_url }}{% if pinterest_image != blank %}&media={{ pinterest_image }}{% endif %}&description={{ pinterest_description }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.pinterest_pin' | t }}">
-                {%- render 'icon' with 'pinterest-share-mobile' -%} Pinterest
-              </a>
-
-              <a class="mobile-share-buttons__item mobile-share-buttons__item--twitter" href="https://twitter.com/intent/tweet?{% if twitter_text != blank %}text={{twitter_text}}&{% endif %}url={{ share_url }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.twitter_tweet' | t }}">
-                {%- render 'icon' with 'twitter-share-mobile' -%} Twitter
-              </a>
-
-              <a class="mobile-share-buttons__item mobile-share-buttons__item--mail" href="mailto:?&subject={{ article.title | escape }}&body={{ share_url }}" aria-label="{{ 'general.social.email_share' | t }}">
-                {%- render 'icon' with 'email-share-mobile' -%} {{ 'general.social.email_label' | t }}
-              </a>
-            </div>
-          </popover-content>
-
-          <div class="product-meta__share-button-list hidden-phone">
-            <a class="product-meta__share-button-item product-meta__share-button-item--facebook link tap-area" href="https://www.facebook.com/sharer.php?u={{ share_url }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.facebook_share' | t }}">
-              {%- render 'icon' with 'facebook', width: 8, height: 14 -%}
-            </a>
-
-            <a class="product-meta__share-button-item product-meta__share-button-item--pinterest link tap-area" href="https://pinterest.com/pin/create/button/?url={{ share_url }}{% if pinterest_image != blank %}&media={{ pinterest_image }}{% endif %}&description={{ pinterest_description }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.pinterest_pin' | t }}">
-              {%- render 'icon' with 'pinterest', width: 10, height: 14 -%}
-            </a>
-
-            <a class="product-meta__share-button-item product-meta__share-button-item--twitter link tap-area" href="https://twitter.com/intent/tweet?{% if twitter_text != blank %}text={{ twitter_text }}&{% endif %}url={{ share_url }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.twitter_tweet' | t }}">
-              {%- render 'icon' with 'twitter', width: 17, height: 14 -%}
-            </a>
-
-            <a class="product-meta__share-button-item product-meta__share-button-item--mail link tap-area" href="mailto:?&subject={{ product.title | escape }}&body={{ share_url }}" aria-label="{{ 'general.social.email_share' | t }}">
-              {%- render 'icon' with 'share', width: 13, height: 13 -%}
-            </a>
-          </div>
-        </div>
+      {%- if show_share_after_form -%}
+        {%- render 'c_product-share', product: product -%}
       {%- endif -%}
 
       {%- if help_page != blank -%}

@@ -6,6 +6,7 @@
   - メルマガアイコンをお気に入り（ハート）アイコンに置き換え
 {%- endcomment -%}
 {{ 'c_header.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'c_header-state.js' | asset_url }}" defer></script>
 
 {%- comment -%}
 IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of different layouts. In order to make
@@ -48,10 +49,6 @@ IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of
   {%- if request.page_type == 'index' and section.settings.enable_transparent_header -%}
     #shopify-section-{{ section.id }} {
       margin-bottom: calc(-1 * (var(--header-height, 0px) + var(--enable-sticky-announcement-bar, 0) * var(--announcement-bar-height, 0px)));
-    }
-
-    body:has(#main > .c_section--media-hero:first-child .c_media-hero--opening) #shopify-section-{{ section.id }} {
-      margin-bottom: calc(0px - var(--header-height, 0px) - var(--announcement-bar-height, 0px));
     }
 
     .js #shopify-section-{{ section.id }} .header--transparent {
@@ -144,12 +141,12 @@ IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of
           {%- if menu.links.size > 0 -%}
             <button is="toggle-button" class="header__icon-wrapper tap-area {% unless section.settings.header_layout == 'drawer' %}hidden-desk{% endunless %}" aria-controls="mobile-menu-drawer" aria-expanded="false">
               <span class="visually-hidden">{{ 'header.general.navigation' | t }}</span>
-              {%- render 'icon' with 'header-hamburger' -%}
+              <svg class="c_header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
             </button>
           {%- endif -%}
 
           <a href="{{ routes.search_url }}" is="toggle-link" class="header__icon-wrapper tap-area {% if section.settings.header_layout == 'logo_center_search_open' %}hidden-lap{% endif %} hidden-desk" aria-controls="search-drawer" aria-expanded="false" aria-label="{{ 'search.general.title' | t | escape }}">
-            {%- render 'icon' with 'header-search' -%}
+            <svg class="c_header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 20.5l-4.2-4.2M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
           </a>
         </div>
 
@@ -158,7 +155,7 @@ IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of
             <form class="predictive-search__form" action="{{ routes.search_url }}" method="get" role="search">
               <input type="hidden" name="type" value="product">
 
-              {%- render 'icon' with 'header-search' -%}
+              <svg class="c_header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 20.5l-4.2-4.2M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
               <input class="predictive-search__input" type="search" name="q" autocomplete="off" autocorrect="off" aria-label="{{ 'search.general.title' | t }}" placeholder="{{ 'search.general.search_placeholder' | t }}">
             </form>
           </div>
@@ -287,20 +284,20 @@ IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of
 
           {%- if section.settings.header_layout != 'logo_center_search_open' -%}
             <a href="{{ routes.search_url }}" is="toggle-link" class="header__icon-wrapper tap-area c_header__search {% unless section.settings.show_icons %}hidden-desk{% endunless %}" aria-label="{{ 'search.general.title' | t | escape }}" aria-controls="search-drawer" aria-expanded="false">
-              {%- render 'icon' with 'header-search' -%}
+              <svg class="c_header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 20.5l-4.2-4.2M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
             </a>
           {%- endif -%}
           
           {%- if shop.customer_accounts_enabled -%}
             <a class="header__icon-wrapper tap-area c_header__account-mobile" href="{{ routes.account_url }}" aria-label="マイページ">
-              {%- render 'icon' with 'header-customer' -%}
+              <svg class="c_header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v2m12-14a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
             </a>
             <div class="hidden-phone">
               {%- if customer -%}
                 <shopify-account menu="{{ section.settings.customer_account_menu }}"{% if section.settings.show_icons %} class="shopify-account--icons"{% endif %}></shopify-account>
               {%- else -%}
                 <a href="{{ routes.account_url }}" class="header__icon-wrapper tap-area {% unless section.settings.show_icons %}hidden-desk{% endunless %}" aria-label="ログイン・新規会員登録">
-                {%- render 'icon' with 'header-customer' -%}
+                <svg class="c_header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v2m12-14a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
                 </a>
               {%- endif -%}
             </div>
@@ -309,13 +306,13 @@ IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of
           <a href="{{ routes.cart_url }}" {% unless settings.cart_type == 'page' or request.page_type == 'cart' %}is="toggle-link" aria-controls="mini-cart" aria-expanded="false"{% endunless %} class="header__icon-wrapper tap-area {% unless section.settings.show_icons %}hidden-desk{% endunless %}" aria-label="{{ 'header.general.cart' | t | escape }}" data-no-instant>
             {%- case settings.cart_icon -%}
               {%- when 'shopping_bag' -%}
-                {%- render 'icon' with 'header-cart' -%}
+                <svg class="c_header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Zm4 0V6a4 4 0 0 1 8 0v2"/></svg>
 
               {%- when 'shopping_cart' -%}
-                {%- render 'icon' with 'header-shopping-cart' -%}
+                <svg class="c_header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h2l2.5 12h12l2-8H5m3 13h.1m9.9 0h.1"/></svg>
 
               {%- when 'tote_bag' -%}
-                {%- render 'icon' with 'header-tote-bag' -%}
+                <svg class="c_header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Zm4 0V6a4 4 0 0 1 8 0v2"/></svg>
             {%- endcase -%}
 
             <cart-count class="header__cart-count header__cart-count--floating bubble-count" aria-hidden="true">{{ cart.item_count }}</cart-count>

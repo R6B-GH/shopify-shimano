@@ -1,10 +1,59 @@
+{%- liquid
+  assign facet_order = 'sales,availability,gender,category,price,color,size' | split: ','
+  assign catalog_filters = collection.filters | where: 'param_name', '__omitted__'
+  for facet_group in facet_order
+    for filter in collection.filters
+      assign filter_kind = ''
+      assign filter_name = filter.label | strip | downcase
+      assign filter_key = filter.param_name | downcase
+      case filter_key
+        when 'filter.p.vendor', 'filter.p.tag'
+          continue
+        when 'filter.p.product_type'
+          if filter_name == '販売タイプ' or filter_name == 'sales type'
+            assign filter_kind = 'sales'
+          endif
+        when 'filter.v.availability'
+          assign filter_kind = 'availability'
+        when 'filter.p.t.category'
+          assign filter_kind = 'category'
+      endcase
+      if filter.type == 'price_range'
+        assign filter_kind = 'price'
+      elsif filter_kind == blank
+        case filter_name
+          when '販売タイプ', '販売種別', 'sales type'
+            assign filter_kind = 'sales'
+          when '在庫状況', 'availability'
+            assign filter_kind = 'availability'
+          when '性別', '対象性別', 'gender', 'target gender'
+            assign filter_kind = 'gender'
+          when 'カテゴリー', 'カテゴリ', '商品カテゴリー', 'category'
+            assign filter_kind = 'category'
+          when 'カラー', '色', 'color', 'colour'
+            assign filter_kind = 'color'
+          when 'サイズ', 'size'
+            assign filter_kind = 'size'
+        endcase
+      endif
+      if filter_kind == facet_group
+        assign matching_filter = collection.filters | where: 'param_name', filter.param_name
+        assign catalog_filters = catalog_filters | concat: matching_filter
+      endif
+    endfor
+  endfor
+-%}
 {%- assign collection_sort_by = collection.sort_by | default: collection.default_sort_by -%}
 {%- assign active_filters_count = 0 -%}
 
-{%- for filter in collection.filters -%}
+{%- for filter in catalog_filters -%}
   {%- if filter.type == 'list' -%}
     {%- assign active_filters_count = active_filters_count | plus: filter.active_values.size -%}
-  {%- elsif filter.type == 'price_range' and filter.min_value.value or filter.max_value.value -%}
+  {%- elsif filter.type == 'price_range' -%}
+    {%- if filter.min_value.value or filter.max_value.value -%}
+      {%- assign active_filters_count = active_filters_count | plus: 1 -%}
+    {%- endif -%}
+  {%- elsif filter.type == 'boolean' and filter.true_value.active -%}
     {%- assign active_filters_count = active_filters_count | plus: 1 -%}
   {%- endif -%}
 {%- endfor -%}
@@ -65,7 +114,7 @@
     layout file. However as section settings cannot be accessed outside the section itself, we simply hide them in CSS.
    */
 
-  {%- if section.settings.show_filters and collection.filters != empty and collection.products_count > 0 -%}
+  {%- if section.settings.show_filters and catalog_filters != empty and collection.products_count > 0 -%}
     .mobile-toolbar__item--filters {
       display: flex !important;
     }
@@ -77,7 +126,7 @@
     }
   {%- endif -%}
 
-  {%- if section.settings.show_sort_by or section.settings.show_filters and collection.filters != empty -%}
+  {%- if section.settings.show_sort_by or section.settings.show_filters and catalog_filters != empty -%}
     @media screen and (max-width: 999px) {
       :root {
         --anchor-offset: 60px;
@@ -89,8 +138,9 @@
 <section>
   <div class="container">
     <div id="snize_results" class="snize"></div>
+    <script type="application/json" id="c-catalog-colors">{{ settings.color_swatch_config | json | replace: '</', '<\/' }}</script>
     <product-facet section-id="{{ section.id }}" class="product-facet">
-      {%- if section.settings.show_filters and collection.filters != empty -%}
+      {%- if section.settings.show_filters and catalog_filters != empty -%}
         {%- if section.settings.filter_position == 'always_visible' -%}
           <div class="product-facet__aside">
             <safe-sticky offset="30" class="product-facet__aside-inner">
@@ -98,11 +148,11 @@
                 <p class="heading {% if settings.heading_text_transform == 'uppercase' %}h6{% else %}h5{% endif %}">{{ 'collection.general.filters' | t }}</p>
               </div>
 
-              {%- render 'facet-filters', filters: collection.filters, filters_position: section.settings.filter_position -%}
+              {%- render 'facet-filters', filters: catalog_filters, catalog_facets: true, filters_position: section.settings.filter_position -%}
             </safe-sticky>
           </div>
         {%- else -%}
-          {%- render 'facet-filters', filters: collection.filters, filters_position: section.settings.filter_position -%}
+          {%- render 'facet-filters', filters: catalog_filters, catalog_facets: true, filters_position: section.settings.filter_position -%}
         {%- endif -%}
       {%- endif -%}
 
@@ -158,7 +208,7 @@
 
         {%- if collection.products_count > 0 -%}
           <div class="product-facet__meta-bar anchor">
-            {%- if section.settings.filter_position == 'drawer' and section.settings.show_filters and collection.filters != empty -%}
+            {%- if section.settings.filter_position == 'drawer' and section.settings.show_filters and catalog_filters != empty -%}
               <button type="button" is="toggle-button" class="product-facet__meta-bar-item product-facet__meta-bar-item--filter" aria-controls="facet-filters" aria-expanded="false">
                 {%- render 'icon' with 'filters', inline: true -%} {{- 'collection.general.show_filters' | t -}} {% if active_filters_count > 0 %}<span class="product-facet__active-count bubble-count">{{ active_filters_count }}</span>{% endif %}
               </button>
@@ -216,13 +266,13 @@
 
           {%- if active_filters_count > 0 -%}
             <div class="product-facet__active-list tag-list hidden-tablet-and-up">
-              {%- render 'facet-active-filters', filters: collection.filters -%}
+              {%- render 'facet-active-filters', filters: catalog_filters, catalog_facets: true -%}
             </div>
           {%- endif -%}
 
           {%- paginate collection.products by section.settings.products_per_page -%}
             <product-list class="product-facet__product-list product-list anchor">
-              {%- if section.settings.filter_position == 'always_visible' and section.settings.show_filters and collection.filters != empty -%}
+              {%- if section.settings.filter_position == 'always_visible' and section.settings.show_filters and catalog_filters != empty -%}
                 {%- assign sidebar_width = 305 -%}
               {% else %}
                 {%- assign sidebar_width = 0 -%}

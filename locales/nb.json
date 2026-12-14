@@ -158,6 +158,9 @@
     "general": {
       "filters": "Filtre",
       "show_filters": "Vis filtre",
+      "apply_conditions": "Bruk filtre",
+      "price_min_placeholder": "Ingen minstepris",
+      "price_max_placeholder": "Ingen makspris",
       "all_products": "Alle produkter",
       "view_results": "Vis resultater",
       "apply_filters": "Legg til filtre",
@@ -198,6 +201,7 @@
     "general": {
       "description": "Beskrivelse",
       "reviews": "Anmeldelser ({{ rating_count }})",
+      "catalog_rating": "{{ rating }} ({{ count }})",
       "sku": "SKU:",
       "regular_price": "Ordinær pris",
       "sale_price": "Tilbud",

@@ -157,3 +157,9 @@ a.c_magazine__card:hover .c_magazine__image {
     scroll-snap-align: start;
   }
 }
+
+.c_magazine__date { color: #000; }
+@media (max-width: 740px) {
+  .c_magazine__item { flex: 0 0 252px; }
+  .c_magazine__card { min-height: 238px; }
+}

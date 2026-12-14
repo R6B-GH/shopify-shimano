@@ -88,7 +88,12 @@
 
         {%- if section.settings.show_social_media -%}
           <div class="c_footer__social">
-            {%- render 'social-media' -%}
+            <ul class="social-media list--unstyled" role="list">
+              <li><a class="social-media__link" href="{{ settings.social_facebook | default: shop.brand.metafields.social_links.facebook | default: 'https://www.facebook.com/fishing.shimano/' | escape }}" aria-label="Facebook">{% render 'icon' with 'facebook' %}</a></li>
+              <li><a class="social-media__link" href="https://content.fish.shimano.com/shimano-link" aria-label="SHIMANO LINK"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="m6.5 9.5 3-3m-5 2-1 1a2.8 2.8 0 0 0 4 4l2.5-2.5m-4-6 2.5-2.5a2.8 2.8 0 0 1 4 4l-1 1"/></svg></a></li>
+              <li><a class="social-media__link" href="{{ settings.social_instagram | default: shop.brand.metafields.social_links.instagram | default: 'https://www.instagram.com/shimanofishing_jp/' | escape }}" aria-label="Instagram">{% render 'icon' with 'instagram' %}</a></li>
+              <li><a class="social-media__link" href="{{ settings.social_youtube | default: shop.brand.metafields.social_links.youtube | default: 'https://www.youtube.com/channel/UCyQPjGIF39ZqBcXWiJcBWMg' | escape }}" aria-label="YouTube">{% render 'icon' with 'youtube' %}</a></li>
+            </ul>
           </div>
         {%- endif -%}
       </div>

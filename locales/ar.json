@@ -158,6 +158,9 @@
     "general": {
       "filters": "الفلاتر",
       "show_filters": "إظهار الفلاتر",
+      "apply_conditions": "تطبيق عوامل التصفية",
+      "price_min_placeholder": "بدون حد أدنى",
+      "price_max_placeholder": "بدون حد أقصى",
       "all_products": "جميع المنتجات",
       "view_results": "عرض النتائج ",
       "apply_filters": "تطبيق الفلاتر",
@@ -198,6 +201,7 @@
     "general": {
       "description": "الوصف",
       "reviews": "Reviews ({{ rating_count }})",
+      "catalog_rating": "{{ rating }} ({{ count }})",
       "sku": "SKU:",
       "regular_price": "السعر العادي",
       "sale_price": "السعر المخفَّض",

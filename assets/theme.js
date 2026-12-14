@@ -5973,7 +5973,15 @@ window.customElements.define("product-facet", ProductFacet);
 var FacetFilters = class extends DrawerContent {
   connectedCallback() {
     super.connectedCallback();
-    this.delegate.on("change", '[name^="filter."]', this._onFilterChanged.bind(this));
+    if (this.hasAttribute("apply-on-submit")) {
+      this.delegate.on("submit", "#facet-filters-form", (event) => {
+        event.preventDefault();
+        this._onFilterChanged();
+        this.open = false;
+      });
+    } else {
+      this.delegate.on("change", '[name^="filter."]', this._onFilterChanged.bind(this));
+    }
     this.rootDelegate.on("click", '[data-action="clear-filters"]', this._onFiltersCleared.bind(this));
     if (this.alwaysVisible) {
       this.matchMedia = window.matchMedia(window.themeVariables.breakpoints.pocket);
@@ -5990,6 +5998,11 @@ var FacetFilters = class extends DrawerContent {
   }
   _onFilterChanged() {
     const formData = new FormData(this.querySelector("#facet-filters-form"));
+    if (this.hasAttribute("apply-on-submit")) {
+      for (const name of ["filter.v.price.gte", "filter.v.price.lte"]) {
+        if (formData.get(name) === "") formData.delete(name);
+      }
+    }
     const searchParamsAsString = new URLSearchParams(formData).toString();
     triggerEvent(this, "facet:criteria-changed", { url: `${window.location.pathname}?${searchParamsAsString}` });
   }

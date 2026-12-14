@@ -81,3 +81,8 @@ a.c_news-list__link:hover .c_news-list__title {
     flex-basis: auto;
   }
 }
+
+.c_news-list__date { color: #000; }
+@media (max-width: 740px) {
+  .c_news-list__link { min-height: 90px; }
+}

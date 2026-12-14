@@ -9,8 +9,8 @@
 {%- for filter in filters -%}
   {%- if filter.type == 'list' -%}
     {%- assign active_filters_count = active_filters_count | plus: filter.active_values.size -%}
-  {%- elsif filter.type == 'price_range' and filter.min_value.value or filter.max_value.value -%}
-    {%- assign active_filters_count = active_filters_count | plus: 1 -%}
+  {%- elsif filter.type == 'price_range' -%}
+    {%- if filter.min_value.value or filter.max_value.value -%}{%- assign active_filters_count = active_filters_count | plus: 1 -%}{%- endif -%}
   {%- elsif filter.type == 'boolean' and filter.true_value.active -%}
     {%- assign active_filters_count = active_filters_count | plus: 1 -%}
   {%- endif -%}
@@ -31,7 +31,9 @@
         <div class="tag">
           <a href="{{ filter_value.url_to_remove }}" data-action="clear-filters" class="tag__icon tap-area" aria-label="{{ 'general.accessibility.delete' | t }}">{%- render 'icon' with 'close', width: 10, height: 10 -%}</a>
 
-          {%- if section.settings.show_filter_group_name -%}
+          {%- if catalog_facets -%}
+            {{- filter.label | escape }}：{{ filter_value.label | escape -}}
+          {%- elsif section.settings.show_filter_group_name -%}
             {{- filter.label }}: {{ filter_value.label -}}
           {%- else -%}
             {{- filter_value.label -}}
@@ -64,7 +66,7 @@
   {%- endcase -%}
 {%- endfor -%}
 
-{%- if active_filters_count > 1 -%}
+{%- if active_filters_count > 1 and catalog_facets != true -%}
   {%- if request.page_type == 'collection' -%}
     <a href="{{ page_url }}?sort_by={{ sort_by }}" data-action="clear-filters" class="tag-link link text--subdued">{{ 'collection.general.clear_filters' | t }}</a>
   {%- else -%}

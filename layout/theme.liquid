@@ -106,6 +106,22 @@ NOTE TO DEVELOPERS: welcome to Focal theme! We hope that you will enjoy editing 
 
     {% unless request.design_mode %}{% include 'wlm-head' %}{% endunless %}
 {{ content_for_header }}
+    {%- if request.page_type == 'product' -%}
+      <script>
+        if (window.jdgmSettings) {
+          Object.assign(window.jdgmSettings, {
+            review_widget_header_theme: 'standard',
+            widget_show_histogram: true,
+            widget_pagination_type: 'load_more',
+            review_date_format: 'yyyy.MM.dd'
+            {%- if request.locale.iso_code == 'ja' -%},
+            widget_show_more_text: 'もっと見る',
+            widget_load_more_text: 'もっと見る'
+            {%- endif %}
+          });
+        }
+      </script>
+    {%- endif -%}
   </head>
 
   {%- assign feature_classes = '' -%}

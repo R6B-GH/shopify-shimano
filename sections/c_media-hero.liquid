@@ -35,6 +35,8 @@
     --c-media-hero-top-mask-height: {{ top_mask_height }}%;
     --c-media-hero-bottom-mask-opacity: {{ bottom_mask_opacity | divided_by: 100.0 }};
     --c-media-hero-bottom-mask-height: {{ bottom_mask_height }}%;
+    --c-media-hero-opening-desktop-height: {{ aspect_ratio_height_pc }}px;
+    --c-media-hero-opening-mobile-height: {{ aspect_ratio_height_sp }}px;
     --c-media-hero-desktop-aspect-ratio: 1600 / {{ aspect_ratio_height_pc }};
     --c-media-hero-mobile-aspect-ratio: 375 / {{ aspect_ratio_height_sp }};
     padding-top: {{ section.settings.padding_top }}px;
@@ -148,7 +150,13 @@
                       {%- endif -%}
                       {%- if block.settings.title != blank -%}
                         {%- if forloop.first and section.index == 1 -%}
-                          <h1 class="c_media-hero__title c_media-hero__title--{{ block.settings.title_font }}">{{ block.settings.title | escape | newline_to_br }}</h1>
+                          <h1 class="c_media-hero__title c_media-hero__title--{{ block.settings.title_font }}">{%- assign opening_title = block.settings.title | strip -%}
+                            {%- if opening_title == 'NEW COLLECTION' -%}
+                              NEW<br class="c_media-hero__mobile-break"> COLLECTION
+                            {%- else -%}
+                              {{ block.settings.title | escape | newline_to_br }}
+                            {%- endif -%}
+                          </h1>
                         {%- else -%}
                           <h2 class="c_media-hero__title c_media-hero__title--{{ block.settings.title_font }}">{{ block.settings.title | escape | newline_to_br }}</h2>
                         {%- endif -%}
