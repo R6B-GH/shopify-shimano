@@ -1126,10 +1126,6 @@ body:has(#search-drawer:not([open]) input[aria-expanded="true"]):not(:has(input.
 .c_product-item__tax,
 #snize_results .c_product-item__tax { color: #666; }
 .product-facet__product-list :is(.c_product-item__title, .c_product-item__price) { color: #111; }
-[data-page-type="collection"] .c_product-item__rating,
-[data-page-type="index"] .c_product-item__rating,
-[data-page-type="product"] .c_product-item__rating,
-#snize_results .c_product-item__rating { display: none; }
 .c_tricolor > span { height: 7px; }
 @media (max-width: 740px) {
   .c_section__footer .c_button-outline {
