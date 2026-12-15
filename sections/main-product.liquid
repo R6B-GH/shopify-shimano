@@ -96,7 +96,7 @@
       assign current_group = current_group | default: fallback_group
       assign current_subcategory = current_subcategory | default: fallback_subcategory
     -%}
-    <nav aria-label="{{ 'general.breadcrumb.title' | t }}" class="breadcrumb text--xsmall text--subdued hidden-phone">
+    <nav aria-label="{{ 'general.breadcrumb.title' | t }}" class="breadcrumb text--xsmall text--subdued">
       <ol class="breadcrumb__list" role="list">
         <li class="breadcrumb__item">
           <a class="breadcrumb__link" href="{{ routes.root_url }}">{% if request.locale.iso_code == 'ja' %}HOME{% else %}{{ 'general.breadcrumb.home' | t }}{% endif %}</a>

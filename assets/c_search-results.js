@@ -3,6 +3,10 @@
   if (!main) return;
   const isCollection = document.body.dataset.pageType === 'collection';
   const mobile = window.matchMedia('(max-width: 740px)');
+  const FILTER_LABELS = new Map([
+    ['In Stock', '在庫あり'], ['Out of Stock', '在庫なし'], ['Out of stock', '在庫なし'],
+    ['Pre-order', '予約'], ['No discount', '割引なし']
+  ]);
   const facetRanks = new Map([
     ['販売タイプ', 1], ['販売種別', 1], ['在庫状況', 2], ['性別', 3],
     ['カテゴリー', 4], ['カテゴリ', 4], ['価格', 5], ['カラー', 6], ['色', 6], ['サイズ', 7]
@@ -84,6 +88,7 @@
     element.textContent = text;
     return element;
   };
+  const firstFilterSelector = isCollection ? '.c_filter-clear' : '.c_filter-close';
   let filtersOpen = false;
   function updateDrawer() {
     const sidebar = root?.querySelector(':scope > .snize-filters-sidebar');
@@ -117,7 +122,10 @@
         chips.className = 'c_catalog-filter-chips';
         sidebar.querySelector('header').after(chips);
       }
-      const labels = originalChips.map(item => item.querySelector('.snize-clear-the-filter')?.textContent.trim() || '');
+      const labels = originalChips.map(item => {
+        const label = item.querySelector('.snize-clear-the-filter')?.textContent.trim() || '';
+        return FILTER_LABELS.get(label) || label;
+      });
       const signature = JSON.stringify(labels);
       if (chips.dataset.values !== signature) {
         chips.dataset.values = signature;
@@ -145,7 +153,7 @@
       filtersOpen = true;
       document.documentElement.classList.add('c_catalog-drawer-open');
       updateDrawer();
-      root.querySelector('.c_filter-close')?.focus();
+      root.querySelector(firstFilterSelector)?.focus();
     } else if (filtersOpen && (!event.target.closest('.snize-filters-sidebar,.snize-product-filters-reset-all') || event.target.closest('.c_filter-close,.c_filter-apply'))) {
       hideFilters();
     }
@@ -154,7 +162,8 @@
     if (!filtersOpen) return;
     if (event.key === 'Escape') hideFilters();
     if (event.key === 'Tab') {
-      const first = root.querySelector('.c_filter-close'), last = root.querySelector('.c_filter-apply');
+      const first = root.querySelector(firstFilterSelector);
+      const last = root.querySelector('.c_filter-apply');
       if ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
         event.preventDefault();
         (event.shiftKey ? last : first)?.focus();
@@ -272,8 +281,7 @@
     for (const sort of root.querySelectorAll('.snize-main-panel-dropdown-button')) sort.setAttribute('aria-label', '並べ替え');
     for (const scope of [root, document.querySelector('#snize-modal-mobile-filters-dialog')].filter(Boolean)) {
       for (const input of scope.querySelectorAll('input.snize-product-filters-checkbox')) {
-        const labels = {'In Stock':'在庫あり','Out of Stock':'在庫なし','Out of stock':'在庫なし','No discount':'割引なし'};
-        const japanese = labels[input.value];
+        const japanese = FILTER_LABELS.get(input.value);
         const label = input.closest('label');
         if (!japanese || !label) continue;
         const text = Array.from(label.querySelectorAll('span.needsclick')).flatMap(span => Array.from(span.childNodes))
@@ -285,7 +293,7 @@
       for (const field of scope.querySelectorAll('input.snize-price-range-input')) {
         const title = field.classList.contains('snize-range-min-price') ? '最低価格' : '最高価格';
         if (!isCollection) field.placeholder = title;
-        for (const label of field.labels || []) if (label.textContent !== title) label.textContent = title;
+        field.setAttribute('aria-label', title);
       }
     }
     for (const item of root.querySelectorAll('li.snize-product')) {
