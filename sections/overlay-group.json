@@ -13,12 +13,23 @@
   "sections": {
     "newsletter-popup": {
       "type": "newsletter-popup",
-      "settings": {}
+      "settings": {
+        "apparition_delay": 5,
+        "show_only_on_index": true,
+        "show_only_for_visitors": true,
+        "show_only_once": true,
+        "image_position": "left",
+        "title": "MAIL MAGAZINE",
+        "content": "<p>新商品・限定商品の情報をお届けします。</p>"
+      }
     },
     "privacy-banner": {
       "type": "privacy-banner",
       "disabled": true,
-      "settings": {}
+      "settings": {
+        "cookie_bar_title": "Cookie policy",
+        "cookie_bar_content": "<p>I agree to the processing of my data in accordance with the conditions set out in the policy of Privacy.</p>"
+      }
     }
   },
   "order": [
