@@ -133,6 +133,15 @@
       }
     }
   {%- endif -%}
+
+  /* Searchanise の一覧表示時だけ、重複するテーマ標準の商品一覧とモバイルツールバーを隠す */
+  #snize_results.snize-collection-mode ~ product-facet {
+    display: none;
+  }
+
+  body:has(#snize_results.snize-collection-mode) .mobile-toolbar {
+    display: none !important;
+  }
 </style>
 
 <section>
