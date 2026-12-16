@@ -183,6 +183,7 @@ body[data-page-type="collection"] #facet-filters.drawer {
   width: auto;
   height: auto;
   border: 0;
+  box-shadow: inset 0 0 0 .5px #0002;
 }
 .shopify-section--main-product .product-form__variants .color-swatch__item::after {
   inset: -4px;
