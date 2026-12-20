@@ -782,7 +782,7 @@ nav.c_try-on__breadcrumb {
 @media screen and (max-width: 740px) {
   .c_wishlist-grid .c_product-item:has(.c_product-item__rating) { padding-bottom: 9px; }
 }
-.c_product-item__fav.c_wishlist__remove { position: relative; }
+.c_product-item__fav.c_wishlist__remove { position: relative; z-index: 1; }
 .c_wishlist__remove:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .c_wishlist__all-products {
   display: flex;
@@ -974,6 +974,11 @@ body .c_news-list__title, body .c_magazine__title {
 .article__prev-next .section__header {
   margin-inline: 0;
   text-align: start;
+}
+@media screen and (max-width: 999px) {
+  .shopify-section--blog-post-prev-next .article__prev-next > .container {
+    --container-gutter: var(--c-gutter);
+  }
 }
 .article__prev-next .article-list {
   max-width: 1000px;
