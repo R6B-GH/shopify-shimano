@@ -1143,3 +1143,17 @@ body:has(#search-drawer:not([open]) input[aria-expanded="true"]):not(:has(input.
 @media (min-width: 741px) {
   [data-page-type="index"] .c_section--news-list:has(+ .c_section--banner-slider) { --c-news-bottom-offset: 1px; }
 }
+
+@media screen and (max-width: 699px) {
+  #mini-cart .line-item__quantity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  #mini-cart .line-item__remove-button {
+    margin-inline-start: 0;
+    white-space: nowrap;
+  }
+}
