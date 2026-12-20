@@ -52,3 +52,59 @@
   font-size: 11px;
   line-height: 1.6;
 }
+
+/* Gift Options uses its own widget and modal typography. Match the mobile theme. */
+@media screen and (max-width: 699px) {
+  .gop-modal-shell__root,
+  [id^="dw-widget-"] {
+    font-family: var(--c-font-jp, sans-serif) !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  .gop-modal-shell__root .gop-modal-shell__title {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+
+  .gop-modal-shell__root :is(.gop-modal-shell__bodyContent, .gop-checkbox__root, .gop-button__root),
+  [id^="dw-widget-"] :is(.gop-checkbox__root, .gop-select__root) {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  .gop-modal-shell__root :is(.gop-modal-shell__header, .gop-modal-shell__body, .gop-modal-shell__footer) {
+    padding: 16px !important;
+  }
+
+  .gop-modal-shell__root .gop-modal-shell__footerActions {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  .gop-modal-shell__root .gop-button__root {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    white-space: normal;
+  }
+
+  .gop-modal-shell__root .gop-modal-shell__closeButton {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  [id^="dw-widget-"] :is(.gop-select-type__dropdownSelect, .gop-select__wrapper, .gop-select__root) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  [id^="dw-widget-"] img.option-image[src*="/img/no-option-image.png"] {
+    display: none;
+  }
+}
