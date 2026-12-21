@@ -527,6 +527,11 @@ body[data-page-type="collection"] #facet-filters.drawer {
     top: var(--gallery-top);
   }
 
+  /* Lift the sticky gallery above the header and product details while the zoom viewer is open. */
+  .shopify-section--main-product .product__media:has(.pswp--open) {
+    z-index: 1500;
+  }
+
   .shopify-section--main-product .product__media-image-wrapper {
     padding-bottom: min(calc(100% / var(--aspect-ratio, 1)), var(--gallery-room)) !important;
   }
