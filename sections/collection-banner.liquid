@@ -18,7 +18,7 @@
   {%- if collection.handle == 'all' -%}
     {%- assign display_title = 'collection.general.all_products' | t -%}
   {%- else -%}
-    {%- assign display_title = collection.title | replace: '/', '・' -%}
+    {%- assign display_title = collection.title -%}
   {%- endif -%}
 
   {%- capture breadcrumb -%}
