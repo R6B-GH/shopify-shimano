@@ -42,15 +42,18 @@
         "links-legal"
       ],
       "settings": {
-        "tagline": "シマノ公式オンラインショップ",
+        "logo": "shopify://shop_images/c_logo-shimano-white.png",
+        "logo_width": 140,
+        "tagline": "シマノ公式フィッシングオンラインストア",
+        "show_newsletter": true,
         "newsletter_title": "MAIL MAGAZINE",
         "newsletter_text": "新商品・限定商品の情報をお届けします。",
         "newsletter_placeholder": "メールアドレス",
+        "show_social_media": true,
         "copyright": "© SHIMANO INC. All Rights Reserved.",
         "background": "#000000",
         "text_color": "#ffffff",
-        "link_color": "#aaaaaa",
-        "logo": "shopify://shop_images/c_logo-shimano-white.png"
+        "link_color": "#aaaaaa"
       }
     }
   },
