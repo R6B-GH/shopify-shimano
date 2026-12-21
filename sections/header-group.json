@@ -21,7 +21,8 @@
             "learn_more_text": "",
             "title": "",
             "content": "",
-            "button_text": ""
+            "button_text": "",
+            "button_link": ""
           }
         }
       },
@@ -41,23 +42,6 @@
     },
     "header": {
       "type": "c_header",
-      "settings": {
-        "enable_sticky_header": true,
-        "logo": "shopify://shop_images/c_logo-shimano-blue.png",
-        "logo_max_width": 115,
-        "mobile_logo_max_width": 80,
-        "navigation_menu": "global-nav",
-        "header_layout": "logo_left_navigation_center",
-        "show_icons": true,
-        "reduce_desktop_padding": false,
-        "show_locale_selector": false,
-        "show_country_selector": false,
-        "enable_transparent_header": true,
-        "transparent_header_text_color": "#ffffff",
-        "search_menu": "search",
-        "favorite_url": "shopify://pages/wishlist",
-        "transparent_logo": "shopify://shop_images/c_logo-shimano-white.png"
-      },
       "blocks": {
         "mega-category": {
           "type": "mega_menu",
@@ -71,13 +55,44 @@
             "image_2": "shopify://shop_images/c_banner-02.jpg",
             "image_2_heading": "26 AUTUMN/WINTER STYLE LAYERING",
             "image_2_text": "",
-            "image_2_link": ""
+            "image_2_link": "",
+            "image_3_heading": "",
+            "image_3_text": "",
+            "image_3_link": "",
+            "image_4_heading": "",
+            "image_4_text": "",
+            "image_4_link": "",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
           }
         }
       },
       "block_order": [
         "mega-category"
-      ]
+      ],
+      "settings": {
+        "favorite_url": "shopify://pages/wishlist",
+        "enable_sticky_header": true,
+        "logo": "shopify://shop_images/logo_light-blue.png",
+        "logo_max_width": 115,
+        "mobile_logo_max_width": 80,
+        "navigation_menu": "global-nav",
+        "sidebar_navigation_menu": "",
+        "header_layout": "logo_left_navigation_center",
+        "show_icons": true,
+        "reduce_desktop_padding": false,
+        "show_locale_selector": false,
+        "show_country_selector": false,
+        "enable_transparent_header": true,
+        "transparent_header_text_color": "#ffffff",
+        "transparent_logo": "shopify://shop_images/c_logo-shimano-white.png",
+        "search_menu": "",
+        "customer_account_menu": "customer-account-main-menu"
+      }
     }
   },
   "order": [
