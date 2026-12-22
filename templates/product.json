@@ -82,6 +82,10 @@
         "show_product_sections": true
       }
     },
+    "product_features": {
+      "type": "c_product-features",
+      "settings": {}
+    },
     "product-recommendations": {
       "type": "product-recommendations",
       "settings": {
@@ -171,6 +175,7 @@
   },
   "order": [
     "main",
+    "product_features",
     "history",
     "product-recommendations",
     "footer_banners"

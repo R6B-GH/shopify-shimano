@@ -1,0 +1,178 @@
+{%- assign features = product.metafields.custom.features.value -%}
+{%- assign feature_count = 0 -%}
+{%- for feature in features -%}
+  {%- if feature.image.value == blank and feature.text.value == blank -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- assign feature_count = feature_count | plus: 1 -%}
+{%- endfor -%}
+
+{%- assign technologies = product.metafields.custom.technologies.value -%}
+{%- assign technology_count = 0 -%}
+{%- for technology in technologies -%}
+  {%- if technology.name.value == blank and technology.logo.value == blank -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- assign technology_count = technology_count | plus: 1 -%}
+{%- endfor -%}
+
+{%- capture feature_cards -%}
+  {%- for feature in features -%}
+    {%- if feature.image.value == blank and feature.text.value == blank -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign feature_image = feature.image.value -%}
+    <li class="c_product-features__card">
+      {%- if feature_image != blank -%}
+        {{- feature_image | image_url: width: 1248 | image_tag: loading: 'lazy', widths: '304,416,608,832,1248', sizes: '(max-width: 740px) 304px, 416px' -}}
+      {%- endif -%}
+      {%- if feature.text.value != blank -%}
+        <p>{{ feature.text.value | escape | newline_to_br }}</p>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture technology_tabs -%}
+  {%- if technology_count > 1 -%}
+    <div class="c_product-features__tabs" role="tablist" aria-label="{{ section.settings.technology_subtitle | default: section.settings.technology_title | default: 'テクノロジー' | escape }}">
+      {%- assign technology_index = 0 -%}
+      {%- for technology in technologies -%}
+        {%- if technology.name.value == blank and technology.logo.value == blank -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign technology_index = technology_index | plus: 1 -%}
+        {%- assign logo = technology.logo.value -%}
+        {%- assign fallback_label = 'テクノロジー ' | append: technology_index -%}
+        {%- assign logo_alt = technology.name.value | default: logo.alt | default: fallback_label -%}
+        <button
+          type="button"
+          class="c_product-features__tab"
+          role="tab"
+          id="technology-tab-{{ section.id }}-{{ technology_index }}"
+          aria-controls="technology-panel-{{ section.id }}-{{ technology_index }}"
+          aria-selected="{% if technology_index == 1 %}true{% else %}false{% endif %}"
+          tabindex="{% if technology_index == 1 %}0{% else %}-1{% endif %}"
+        >
+          {%- if logo != blank -%}
+            {{- logo | image_url: width: 264 | image_tag: loading: 'lazy', widths: '88,176,264', sizes: '88px', alt: logo_alt -}}
+          {%- else -%}
+            <span class="c_product-features__tab-label">{{ technology.name.value | escape }}</span>
+          {%- endif -%}
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture technology_panels -%}
+  {%- assign technology_index = 0 -%}
+  {%- for technology in technologies -%}
+    {%- if technology.name.value == blank and technology.logo.value == blank -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign technology_index = technology_index | plus: 1 -%}
+    <div
+      class="c_product-features__detail"
+      {% if technology_count > 1 %}
+        role="tabpanel"
+        id="technology-panel-{{ section.id }}-{{ technology_index }}"
+        aria-labelledby="technology-tab-{{ section.id }}-{{ technology_index }}"
+        tabindex="0"
+        {% unless technology_index == 1 %}hidden{% endunless %}
+      {% endif %}
+    >
+      {%- if technology.name.value != blank -%}
+        <h3>{{ technology.name.value | escape }}</h3>
+      {%- elsif technology_count == 1 -%}
+        {{- technology.logo.value | image_url: width: 264 | image_tag: loading: 'lazy', width: 88 -}}
+      {%- endif -%}
+      {%- if technology.description.value != blank -%}
+        <p>{{ technology.description.value | escape | newline_to_br }}</p>
+      {%- endif -%}
+      {%- if technology.link.value != blank -%}
+        <a href="{{ technology.link.value | escape }}">{{ technology.name.value | escape }}について詳しく見る</a>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if feature_count > 0 or technology_count > 0 -%}
+  {{- 'c_product-features.css' | asset_url | stylesheet_tag -}}
+  {%- if feature_count > 1 or technology_count > 1 -%}
+    <script src="{{ 'c_product-features.js' | asset_url }}" defer></script>
+  {%- endif -%}
+  {%- style -%}
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    @media screen and (max-width: 740px) {
+      #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top_sp }}px;
+        padding-bottom: {{ section.settings.padding_bottom_sp }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <c-product-features class="c_product-features c_container">
+    {%- if feature_count > 0 -%}
+      <section>
+        <div class="c_product-features__heading">
+          {%- render 'c_section__header', title: section.settings.feature_title, subtitle: section.settings.feature_subtitle -%}
+          {%- if feature_count > 1 -%}
+            <div class="c_product-features__controls">
+              <button type="button" data-previous aria-controls="features-{{ section.id }}" disabled>
+                <span class="visually-hidden">{{ 'general.accessibility.previous' | t }}</span>
+                {%- render 'icon' with 'nav-arrow-left', block: true -%}
+              </button>
+              <button type="button" data-next aria-controls="features-{{ section.id }}" disabled>
+                <span class="visually-hidden">{{ 'general.accessibility.next' | t }}</span>
+                {%- render 'icon' with 'nav-arrow-right', block: true -%}
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+        <ul
+          class="c_product-features__track"
+          id="features-{{ section.id }}"
+          role="list"
+          tabindex="0"
+          aria-label="{{ section.settings.feature_subtitle | default: section.settings.feature_title | default: '特徴' | escape }}"
+        >
+          {{- feature_cards -}}
+        </ul>
+      </section>
+    {%- endif -%}
+
+    {%- if technology_count > 0 -%}
+      <section class="c_product-features__technology">
+        {%- render 'c_section__header', title: section.settings.technology_title, subtitle: section.settings.technology_subtitle -%}
+        <div>
+          {{- technology_tabs -}}
+          {{- technology_panels -}}
+        </div>
+      </section>
+    {%- endif -%}
+  </c-product-features>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "カスタム:商品の特徴とテクノロジー",
+  "class": "c_section c_section--product-features",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "feature_title", "label": "特徴の見出し（英字）", "default": "FEATURE" },
+    { "type": "text", "id": "feature_subtitle", "label": "特徴のサブ見出し（日本語）", "default": "特徴" },
+    { "type": "text", "id": "technology_title", "label": "テクノロジーの見出し（英字）", "default": "TECHNOLOGY" },
+    { "type": "text", "id": "technology_subtitle", "label": "テクノロジーのサブ見出し（日本語）", "default": "テクノロジー" },
+    { "type": "header", "content": "余白" },
+    { "type": "range", "id": "padding_top", "label": "上部の余白（PC）", "min": 0, "max": 200, "step": 2, "default": 50, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "下部の余白（PC）", "min": 0, "max": 200, "step": 2, "default": 50, "unit": "px" },
+    { "type": "range", "id": "padding_top_sp", "label": "上部の余白（SP）", "min": 0, "max": 100, "step": 1, "default": 30, "unit": "px" },
+    { "type": "range", "id": "padding_bottom_sp", "label": "下部の余白（SP）", "min": 0, "max": 100, "step": 1, "default": 30, "unit": "px" }
+  ],
+  "presets": [{ "name": "カスタム:商品の特徴とテクノロジー", "category": "カスタムパーツ" }]
+}
+{% endschema %}
