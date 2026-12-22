@@ -1139,7 +1139,6 @@ body:has(#search-drawer:not([open]) input[aria-expanded="true"]):not(:has(input.
     height: 40px;
     min-height: 40px;
     border: 1px solid currentColor;
-    border-radius: 4px;
   }
   .c_section__tab-btn { font-size: 11px; }
   [data-page-type="collection"] .c_product-item__badge:not(.c_product-item__badge--rank) { font-size: 8px; }
