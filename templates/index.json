@@ -12,26 +12,13 @@
     "main_visual": {
       "type": "c_media-hero",
       "blocks": {
-        "slide-1": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/c_hero-08-pc.jpg",
-            "image_sp": "shopify://shop_images/c_hero-08-sp.jpg",
-            "text_position": "bottom_left",
-            "label": "",
-            "title": "NEW COLLECTION",
-            "title_font": "en",
-            "text": "今季の新作を、いち早くお届けします。",
-            "button_text": "VIEW MORE",
-            "button_link": "shopify://collections/all",
-            "link": ""
-          }
-        },
         "slide-2": {
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "video_url": "",
+            "video_url_sp": "",
+            "video_crop": 0,
             "image": "shopify://shop_images/c_hero-06-pc.jpg",
             "image_sp": "shopify://shop_images/c_hero-06-sp.jpg",
             "text_position": "bottom_left",
@@ -48,6 +35,9 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "video_url": "",
+            "video_url_sp": "",
+            "video_crop": 0,
             "image": "shopify://shop_images/c_hero-04-pc.jpg",
             "image_sp": "shopify://shop_images/c_hero-04-sp.jpg",
             "text_position": "bottom_left",
@@ -64,6 +54,9 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "video_url": "",
+            "video_url_sp": "",
+            "video_crop": 0,
             "image": "shopify://shop_images/c_hero-02-pc.jpg",
             "image_sp": "shopify://shop_images/c_hero-02-sp.jpg",
             "text_position": "bottom_left",
@@ -80,6 +73,9 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "video_url": "",
+            "video_url_sp": "",
+            "video_crop": 0,
             "image": "shopify://shop_images/c_hero-07-pc.jpg",
             "image_sp": "shopify://shop_images/c_hero-07-sp.jpg",
             "text_position": "bottom_left",
@@ -96,6 +92,9 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "video_url": "",
+            "video_url_sp": "",
+            "video_crop": 0,
             "image": "shopify://shop_images/c_hero-03-pc.jpg",
             "image_sp": "shopify://shop_images/c_hero-03-sp.jpg",
             "text_position": "bottom_left",
@@ -112,6 +111,9 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "video_url": "",
+            "video_url_sp": "",
+            "video_crop": 0,
             "image": "shopify://shop_images/c_hero-05-pc.jpg",
             "image_sp": "shopify://shop_images/c_hero-05-sp.jpg",
             "text_position": "bottom_left",
@@ -128,8 +130,30 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "video_url": "",
+            "video_url_sp": "",
+            "video_crop": 0,
             "image": "shopify://shop_images/c_hero-01-pc.jpg",
             "image_sp": "shopify://shop_images/c_hero-01-sp.jpg",
+            "text_position": "bottom_left",
+            "label": "",
+            "title": "NEW COLLECTION",
+            "title_font": "en",
+            "text": "今季の新作を、いち早くお届けします。",
+            "button_text": "VIEW MORE",
+            "button_link": "shopify://collections/all",
+            "link": ""
+          }
+        },
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "video_url": "",
+            "video_url_sp": "",
+            "video_crop": 0,
+            "image": "shopify://shop_images/c_hero-08-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-08-sp.jpg",
             "text_position": "bottom_left",
             "label": "",
             "title": "NEW COLLECTION",
@@ -142,14 +166,14 @@
         }
       },
       "block_order": [
-        "slide-1",
         "slide-2",
         "slide-3",
         "slide-4",
         "slide-5",
         "slide-6",
         "slide-7",
-        "slide-8"
+        "slide-8",
+        "slide-1"
       ],
       "settings": {
         "aria_label": "メインビジュアル",
@@ -493,6 +517,8 @@
         "overlay_color": "#000000",
         "overlay_opacity": 0,
         "top_mask_opacity": 0,
+        "top_mask_height": 18,
+        "top_mask_height_sp": 15,
         "bottom_mask_opacity": 50,
         "bottom_mask_height": 62,
         "bottom_mask_height_sp": 56,
