@@ -147,6 +147,7 @@
         },
         "slide-1": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "media_type": "image",
             "video_url": "",
