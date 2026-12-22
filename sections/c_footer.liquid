@@ -37,6 +37,15 @@
         {%- for block in section.blocks -%}
           {%- if block.type != 'links' -%}{%- continue -%}{%- endif -%}
           {%- assign menu = block.settings.menu -%}
+          {%- capture footer_links -%}
+            {%- for link in menu.links -%}
+              {%- capture link_hidden -%}{%- render 'c_link-hidden', link: link -%}{%- endcapture -%}
+              {%- assign link_hidden = link_hidden | strip -%}
+              {%- if link_hidden == 'true' -%}{%- continue -%}{%- endif -%}
+              <li><a class="c_footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if footer_links == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
           <div class="c_footer__column" {{ block.shopify_attributes }}>
             <details class="c_footer__accordion" open>
               <summary class="c_footer__heading">
@@ -45,13 +54,11 @@
               </summary>
               <div class="c_footer__accordion-body">
                 <div class="c_footer__accordion-body-inner">
-                  {%- if menu.links.size > 0 -%}
+                  {%- if footer_links != blank -%}
                     <ul class="c_footer__links" role="list">
-                      {%- for link in menu.links -%}
-                        <li><a class="c_footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
-                      {%- endfor -%}
+                      {{- footer_links -}}
                     </ul>
-                  {%- elsif request.design_mode -%}
+                  {%- elsif request.design_mode and menu == blank -%}
                     <p class="c_footer__link">メニューを選択してください</p>
                   {%- endif -%}
                 </div>

@@ -1,0 +1,37 @@
+{%- doc -%}
+  公開商品が0件のコレクションへのリンクにだけ true を返す。
+  @param {link} link - 判定するメニュー項目
+{%- enddoc -%}
+
+{%- assign linked_collection = nil -%}
+{%- if link.type == 'collection_link' -%}
+  {%- assign linked_collection = link.object -%}
+{%- elsif link.type == 'http_link' -%}
+  {%- assign link_path = link.url | split: '?' | first | split: '#' | first -%}
+  {%- assign url_parts = link_path | split: '/' -%}
+  {%- assign url_scheme = url_parts.first | downcase -%}
+  {%- assign url_start = link_path | slice: 0, 1 -%}
+  {%- assign url_prefix = link_path | slice: 0, 2 -%}
+  {%- assign is_shop_link = false -%}
+  {%- if url_scheme == 'http:' or url_scheme == 'https:' -%}
+    {%- assign link_domain = url_parts[2] | split: '\' | first | split: '@' | last | split: ':' | first | downcase -%}
+    {%- assign shop_url_parts = shop.url | split: '/' -%}
+    {%- assign shop_domains = shop_url_parts[2] | append: ',' | append: shop.permanent_domain | downcase | split: ',' -%}
+  {%- endif -%}
+  {%- if url_start == '/' and url_prefix != '//' -%}
+    {%- assign is_shop_link = true -%}
+  {%- elsif url_parts[1] == '' and link_domain != blank and shop_domains contains link_domain -%}
+    {%- assign is_shop_link = true -%}
+  {%- endif -%}
+
+  {%- assign path_parts = link_path | split: '/collections/' -%}
+  {%- assign collection_path = path_parts.last | split: '/' -%}
+  {%- assign collection_handle = collection_path.first -%}
+  {%- if is_shop_link and path_parts.size == 2 and collection_path.size == 1 and collection_handle != 'all' -%}
+    {%- assign linked_collection = collections[collection_handle] -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if linked_collection != nil and linked_collection.handle != 'all' and linked_collection.all_products_count == 0 -%}
+  true
+{%- endif -%}

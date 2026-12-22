@@ -1,3 +1,29 @@
+{%- capture category_tiles -%}
+  {%- for block in section.blocks -%}
+    {%- assign tile_collection = block.settings.collection -%}
+    {%- if request.design_mode == false and block.settings.link == blank and tile_collection != blank and tile_collection.all_products_count == 0 -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign tile_image = block.settings.image | default: tile_collection.featured_image -%}
+    {%- assign tile_title = block.settings.title | default: tile_collection.title -%}
+    {%- assign tile_link = block.settings.link | default: tile_collection.url -%}
+    <li class="c_category-tiles__item" {{ block.shopify_attributes }}>
+      <a class="c_category-tiles__link" href="{{ tile_link | default: '#' }}">
+        <span class="c_category-tiles__media">
+          {%- if tile_image != blank -%}
+            {{- tile_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(max-width: 740px) 40vw, 230px', widths: '200,300,400,500,600', class: 'c_category-tiles__image', alt: '' -}}
+          {%- else -%}
+            {%- capture placeholder_name -%}collection-{{ forloop.index | modulo: 6 | plus: 1 }}{%- endcapture -%}
+            {{- placeholder_name | placeholder_svg_tag: 'c_category-tiles__image c_category-tiles__placeholder' -}}
+          {%- endif -%}
+        </span>
+        <span class="c_category-tiles__title">{{ tile_title | default: 'カテゴリー名' | escape }}</span>
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if category_tiles != blank or request.design_mode -%}
 {%- comment -%}
 --------------------------------------------------------
   CSS
@@ -41,29 +67,9 @@
       link_text: section.settings.link_text
     %}
 
-    {%- if section.blocks.size > 0 -%}
+    {%- if category_tiles != blank -%}
       <ul class="c_category-tiles__list" role="list">
-        {%- for block in section.blocks -%}
-          {%- liquid
-            assign tile_collection = block.settings.collection
-            assign tile_image = block.settings.image | default: tile_collection.featured_image
-            assign tile_title = block.settings.title | default: tile_collection.title
-            assign tile_link = block.settings.link | default: tile_collection.url
-          -%}
-          <li class="c_category-tiles__item" {{ block.shopify_attributes }}>
-            <a class="c_category-tiles__link" href="{{ tile_link | default: '#' }}">
-              <span class="c_category-tiles__media">
-                {%- if tile_image != blank -%}
-                  {{- tile_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(max-width: 740px) 40vw, 230px', widths: '200,300,400,500,600', class: 'c_category-tiles__image', alt: '' -}}
-                {%- else -%}
-                  {%- capture placeholder_name -%}collection-{{ forloop.index | modulo: 6 | plus: 1 }}{%- endcapture -%}
-                  {{- placeholder_name | placeholder_svg_tag: 'c_category-tiles__image c_category-tiles__placeholder' -}}
-                {%- endif -%}
-              </span>
-              <span class="c_category-tiles__title">{{ tile_title | default: 'カテゴリー名' | escape }}</span>
-            </a>
-          </li>
-        {%- endfor -%}
+        {{- category_tiles -}}
       </ul>
     {%- elsif request.design_mode -%}
       <p>カテゴリーを追加してください</p>
@@ -72,6 +78,7 @@
     {% render 'c_section__footer', link_url: section.settings.link_url, link_text: section.settings.link_text %}
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {

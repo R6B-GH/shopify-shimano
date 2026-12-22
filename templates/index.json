@@ -129,7 +129,7 @@
         "category-1": {
           "type": "category",
           "settings": {
-            "collection": "wear",
+            "collection": "apparel-footwear",
             "image": "shopify://shop_images/c_category-01.jpg",
             "title": "ウェア・フットウェア",
             "link": ""
@@ -156,7 +156,7 @@
         "category-4": {
           "type": "category",
           "settings": {
-            "collection": "wear",
+            "collection": "apparel-footwear",
             "image": "shopify://shop_images/c_category-01.jpg",
             "title": "ウェア・フットウェア",
             "link": ""
@@ -224,7 +224,7 @@
           "settings": {
             "title": "ウェア・フットウェア",
             "filter_tag": "ウェア/フットウェア",
-            "category_collection": "wear",
+            "category_collection": "apparel-footwear",
             "collection": "apparel-footwear",
             "link_url": "",
             "is_default": false
@@ -292,7 +292,7 @@
           "settings": {
             "title": "ウェア・フットウェア",
             "filter_tag": "ウェア/フットウェア",
-            "category_collection": "wear",
+            "category_collection": "apparel-footwear",
             "collection": "",
             "link_url": "",
             "is_default": false
@@ -404,7 +404,7 @@
           "settings": {
             "title": "ウェア・フットウェア",
             "filter_tag": "ウェア/フットウェア",
-            "category_collection": "wear",
+            "category_collection": "apparel-footwear",
             "collection": "",
             "link_url": "",
             "is_default": false
@@ -472,7 +472,7 @@
           "settings": {
             "title": "ウェア・フットウェア",
             "filter_tag": "ウェア/フットウェア",
-            "category_collection": "wear",
+            "category_collection": "apparel-footwear",
             "collection": "",
             "link_url": "",
             "is_default": false

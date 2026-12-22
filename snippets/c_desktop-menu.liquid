@@ -15,134 +15,165 @@
         {%- endif -%}
       {%- endfor -%}
 
-      <li class="header__linklist-item {% if link.links.size > 0 or mega_menu_block != '' %}has-dropdown{% endif %}" data-item-title="{{ link.title | escape }}">
-        <a class="header__linklist-link link--animated" href="{{ link.url }}" {% if link.links.size > 0 or mega_menu_block != '' %}aria-controls="desktop-menu-{{ forloop.index }}" aria-expanded="false"{% endif %}>
-          {{- link.title -}}
-        </a>
+      {%- if mega_menu_block != '' -%}
+        {%- assign images_count = 0 -%}
 
-        {%- if mega_menu_block != '' -%}
-          {%- assign images_count = 0 -%}
+        {%- capture mega_menu_images -%}
+          {%- for i in (1..6) -%}
+            {%- capture image_setting -%}image_{{ i }}{%- endcapture -%}
 
-          {%- capture mega_menu_images -%}
-            {%- for i in (1..6) -%}
-              {%- capture image_setting -%}image_{{ i }}{%- endcapture -%}
+            {%- if mega_menu_block.settings[image_setting] != blank -%}
+              {%- assign images_count = images_count | plus: 1 -%}
 
-              {%- if mega_menu_block.settings[image_setting] != blank -%}
-                {%- assign images_count = images_count | plus: 1 -%}
+              {%- capture image_heading_setting -%}image_{{ i }}_heading{%- endcapture -%}
+              {%- capture image_text_setting -%}image_{{ i }}_text{%- endcapture -%}
+              {%- capture image_link_setting -%}image_{{ i }}_link{%- endcapture -%}
 
-                {%- capture image_heading_setting -%}image_{{ i }}_heading{%- endcapture -%}
-                {%- capture image_text_setting -%}image_{{ i }}_text{%- endcapture -%}
-                {%- capture image_link_setting -%}image_{{ i }}_link{%- endcapture -%}
+              {%- capture image_push -%}
+                <div class="mega-menu__image-wrapper">
+                  {%- assign menu_image = mega_menu_block.settings[image_setting] -%}
+                  {{ menu_image | image_url: width: menu_image.width | image_tag: loading: 'lazy', sizes: '240px', widths: '240,480,720', class: 'mega-menu__image' }}
+                </div>
 
-                {%- capture image_push -%}
-                  <div class="mega-menu__image-wrapper">
-                    {%- assign menu_image = mega_menu_block.settings[image_setting] -%}
-                    {{ menu_image | image_url: width: menu_image.width | image_tag: loading: 'lazy', sizes: '240px', widths: '240,480,720', class: 'mega-menu__image' }}
-                  </div>
-
-                  {%- if mega_menu_block.settings[image_heading_setting] != '' -%}
-                    <p class="mega-menu__heading heading heading--small">{{ mega_menu_block.settings[image_heading_setting] }}</p>
-                  {%- endif -%}
-
-                  {%- if mega_menu_block.settings[image_text_setting] != '' -%}
-                    <span class="mega-menu__text">{{ mega_menu_block.settings[image_text_setting] }}</span>
-                  {%- endif -%}
-                {%- endcapture -%}
-
-                {%- if mega_menu_block.settings[image_link_setting] != blank -%}
-                  <a href="{{ mega_menu_block.settings[image_link_setting] }}" class="mega-menu__image-push image-zoom">
-                    {{- image_push -}}
-                  </a>
-                {%- else -%}
-                  <div class="mega-menu__image-push image-zoom">
-                    {{- image_push -}}
-                  </div>
+                {%- if mega_menu_block.settings[image_heading_setting] != '' -%}
+                  <p class="mega-menu__heading heading heading--small">{{ mega_menu_block.settings[image_heading_setting] }}</p>
                 {%- endif -%}
+
+                {%- if mega_menu_block.settings[image_text_setting] != '' -%}
+                  <span class="mega-menu__text">{{ mega_menu_block.settings[image_text_setting] }}</span>
+                {%- endif -%}
+              {%- endcapture -%}
+
+              {%- if mega_menu_block.settings[image_link_setting] != blank -%}
+                <a href="{{ mega_menu_block.settings[image_link_setting] }}" class="mega-menu__image-push image-zoom">
+                  {{- image_push -}}
+                </a>
+              {%- else -%}
+                <div class="mega-menu__image-push image-zoom">
+                  {{- image_push -}}
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+      {%- endif -%}
+
+      {%- assign quick_links = '' -%}
+      {%- capture submenu_items -%}
+        {%- for sub_link in link.links -%}
+          {%- assign child_count = 0 -%}
+          {%- capture child_links -%}
+            {%- for sub_sub_link in sub_link.links -%}
+              {%- capture child_hidden -%}{%- render 'c_link-hidden', link: sub_sub_link -%}{%- endcapture -%}
+              {%- assign child_hidden = child_hidden | strip -%}
+              {%- if child_hidden == 'true' -%}{%- continue -%}{%- endif -%}
+              {%- assign child_count = child_count | plus: 1 -%}
+              {%- if mega_menu_block != '' -%}
+                <li class="linklist__item">
+                  <a href="{{ sub_sub_link.url }}" class="link--faded">{{ sub_sub_link.title }}</a>
+                </li>
+              {%- else -%}
+                <li class="nav-dropdown__item">
+                  <a class="nav-dropdown__link link--faded" href="{{ sub_sub_link.url }}">{{ sub_sub_link.title }}</a>
+                </li>
               {%- endif -%}
             {%- endfor -%}
           {%- endcapture -%}
 
-          {%- if link.links.size > 0 or mega_menu_images != blank -%}
-            <div hidden id="desktop-menu-{{ forloop.index }}" class="mega-menu" {{ mega_menu_block.shopify_attributes }}>
-              <div class="container">
-                <div class="mega-menu__inner">
-                  {%- if mega_menu_block.settings.images_position == 'left' and mega_menu_images != blank -%}
-                    <div class="mega-menu__images-wrapper {% if images_count >= 3 %}mega-menu__images-wrapper--tight{% endif %}">
-                      {{- mega_menu_images -}}
-                    </div>
-                  {%- endif -%}
+          {%- capture parent_hidden -%}{%- render 'c_link-hidden', link: sub_link -%}{%- endcapture -%}
+          {%- assign parent_hidden = parent_hidden | strip -%}
+          {%- assign parent_is_heading = false -%}
+          {%- if parent_hidden == 'true' or sub_link.url == '#' or sub_link.url == blank -%}
+            {%- assign parent_is_heading = true -%}
+          {%- endif -%}
+          {%- if child_count == 0 and parent_is_heading -%}{%- continue -%}{%- endif -%}
 
-                  {%- if link.links.size > 0 -%}
-                    {%- comment -%}
-                      カスタム：子を持たない第2階層（新着商品・近日発売・全ての商品など）は1列にまとめて表示。
-                      子が多い列（9件以上）は2列で表示。
-                    {%- endcomment -%}
-                    <div class="mega-menu__columns-wrapper c_mega-menu__columns">
-                      {%- capture quick_links -%}
-                        {%- for sub_link in link.links -%}
-                          {%- if sub_link.links.size == 0 -%}
-                            <li><a href="{{ sub_link.url }}" class="c_mega-menu__quick-link">{{ sub_link.title }}</a></li>
-                          {%- endif -%}
-                        {%- endfor -%}
-                      {%- endcapture -%}
-                      {%- if quick_links != blank -%}
-                        <div class="mega-menu__column c_mega-menu__quick">
-                          <ul class="list--unstyled" role="list">{{ quick_links }}</ul>
-                        </div>
-                      {%- endif -%}
+          {%- comment -%} 表示する子がないリンクはメガメニューの左端にまとめる。 {%- endcomment -%}
+          {%- if mega_menu_block != '' and child_count == 0 -%}
+            {%- capture quick_links -%}
+              {{- quick_links -}}
+              <li><a href="{{ sub_link.url }}" class="c_mega-menu__quick-link">{{ sub_link.title }}</a></li>
+            {%- endcapture -%}
+            {%- continue -%}
+          {%- endif -%}
 
-                      {%- for sub_link in link.links -%}
-                        {%- if sub_link.links.size == 0 -%}{%- continue -%}{%- endif -%}
-                        <div class="mega-menu__column{% if sub_link.links.size > 8 %} c_mega-menu__column--wide{% endif %}">
-                          {%- if sub_link.url == '#' -%}
-                            <span class="mega-menu__title heading heading--small">{{ sub_link.title }}</span>
-                          {%- else -%}
-                            <a href="{{ sub_link.url }}" class="mega-menu__title heading heading--small">{{ sub_link.title }}</a>
-                          {%- endif -%}
-                          <ul class="linklist list--unstyled" role="list"{% if sub_link.links.size > 8 %} style="--category-rows: {{ sub_link.links.size | plus: 1 | divided_by: 2 }}"{% endif %}>
-                            {%- for sub_sub_link in sub_link.links -%}
-                              <li class="linklist__item">
-                                <a href="{{ sub_sub_link.url }}" class="link--faded">{{ sub_sub_link.title }}</a>
-                              </li>
-                            {%- endfor -%}
-                          </ul>
-                        </div>
-                      {%- endfor -%}
-                    </div>
-                  {%- endif -%}
+          {%- if mega_menu_block != '' -%}
+            <div class="mega-menu__column{% if child_count > 8 %} c_mega-menu__column--wide{% endif %}">
+              {%- if parent_is_heading -%}
+                <span class="mega-menu__title heading heading--small">{{ sub_link.title }}</span>
+              {%- else -%}
+                <a href="{{ sub_link.url }}" class="mega-menu__title heading heading--small">{{ sub_link.title }}</a>
+              {%- endif -%}
+              <ul class="linklist list--unstyled" role="list"{% if child_count > 8 %} style="--category-rows: {{ child_count | plus: 1 | divided_by: 2 }}"{% endif %}>
+                {{- child_links -}}
+              </ul>
+            </div>
+            {%- continue -%}
+          {%- endif -%}
 
-                  {%- if mega_menu_block.settings.images_position == 'right' and mega_menu_images != blank -%}
-                    <div class="mega-menu__images-wrapper {% if images_count >= 3 %}mega-menu__images-wrapper--tight{% endif %}">
-                      {{- mega_menu_images -}}
-                    </div>
-                  {%- endif -%}
-                </div>
+          {%- capture dropdown_id -%}desktop-menu-{{ forloop.parentloop.index }}-{{ forloop.index }}{%- endcapture -%}
+          {%- capture dropdown_title -%}
+            {{- sub_link.title -}}
+            {%- if child_count > 0 -%}
+              {% render 'icon' with 'dropdown-arrow-right', direction_aware: true %}
+            {%- endif -%}
+          {%- endcapture -%}
+          <li class="nav-dropdown__item {% if child_count > 0 %}has-dropdown{% endif %}">
+            {%- if parent_is_heading -%}
+              <span class="nav-dropdown__link link--faded" tabindex="0" aria-controls="{{ dropdown_id }}" aria-expanded="false">{{ dropdown_title }}</span>
+            {%- else -%}
+              <a class="nav-dropdown__link link--faded" href="{{ sub_link.url }}" {% if child_count > 0 %}aria-controls="{{ dropdown_id }}" aria-expanded="false"{% endif %}>{{ dropdown_title }}</a>
+            {%- endif -%}
+            {%- if child_count > 0 -%}
+              <ul hidden id="{{ dropdown_id }}" class="nav-dropdown list--unstyled" role="list">
+                {{- child_links -}}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- endcapture -%}
+
+      {%- assign has_dropdown = false -%}
+      {%- if quick_links != blank or submenu_items != blank or mega_menu_images != blank -%}
+        {%- assign has_dropdown = true -%}
+      {%- endif -%}
+      <li class="header__linklist-item {% if has_dropdown %}has-dropdown{% endif %}" data-item-title="{{ link.title | escape }}">
+        <a class="header__linklist-link link--animated" href="{{ link.url }}" {% if has_dropdown %}aria-controls="desktop-menu-{{ forloop.index }}" aria-expanded="false"{% endif %}>
+          {{- link.title -}}
+        </a>
+
+        {%- if has_dropdown and mega_menu_block != '' -%}
+          <div hidden id="desktop-menu-{{ forloop.index }}" class="mega-menu" {{ mega_menu_block.shopify_attributes }}>
+            <div class="container">
+              <div class="mega-menu__inner">
+                {%- if mega_menu_block.settings.images_position == 'left' and mega_menu_images != blank -%}
+                  <div class="mega-menu__images-wrapper {% if images_count >= 3 %}mega-menu__images-wrapper--tight{% endif %}">
+                    {{- mega_menu_images -}}
+                  </div>
+                {%- endif -%}
+
+                {%- if quick_links != blank or submenu_items != blank -%}
+                  <div class="mega-menu__columns-wrapper c_mega-menu__columns">
+                    {%- if quick_links != blank -%}
+                      <div class="mega-menu__column c_mega-menu__quick">
+                        <ul class="list--unstyled" role="list">{{ quick_links }}</ul>
+                      </div>
+                    {%- endif -%}
+                    {{- submenu_items -}}
+                  </div>
+                {%- endif -%}
+
+                {%- if mega_menu_block.settings.images_position == 'right' and mega_menu_images != blank -%}
+                  <div class="mega-menu__images-wrapper {% if images_count >= 3 %}mega-menu__images-wrapper--tight{% endif %}">
+                    {{- mega_menu_images -}}
+                  </div>
+                {%- endif -%}
               </div>
             </div>
-          {%- endif -%}
-        {%- elsif link.links.size > 0 -%}
+          </div>
+        {%- elsif submenu_items != blank -%}
           <ul hidden id="desktop-menu-{{ forloop.index }}" class="nav-dropdown {% if link.levels == 1 %}nav-dropdown--restrict{% endif %} list--unstyled" role="list">
-            {%- for sub_link in link.links -%}
-              <li class="nav-dropdown__item {% if sub_link.links.size > 0 %}has-dropdown{% endif %}">
-                <a class="nav-dropdown__link link--faded" href="{{ sub_link.url }}" {% if sub_link.links.size > 0 %}aria-controls="desktop-menu-{{ forloop.parentloop.index }}-{{ forloop.index }}" aria-expanded="false"{% endif %}>
-                  {{- sub_link.title -}}
-
-                  {%- if sub_link.links.size > 0 -%}
-                    {% render 'icon' with 'dropdown-arrow-right', direction_aware: true %}
-                  {%- endif -%}
-                </a>
-
-                {%- if sub_link.links.size > 0 -%}
-                  <ul hidden id="desktop-menu-{{ forloop.parentloop.index }}-{{ forloop.index }}" class="nav-dropdown list--unstyled" role="list">
-                    {%- for sub_sub_link in sub_link.links -%}
-                      <li class="nav-dropdown__item">
-                        <a class="nav-dropdown__link link--faded" href="{{ sub_sub_link.url }}">{{ sub_sub_link.title }}</a>
-                      </li>
-                    {%- endfor -%}
-                  </ul>
-                {%- endif -%}
-              </li>
-            {%- endfor -%}
+            {{- submenu_items -}}
           </ul>
         {%- endif -%}
       </li>
