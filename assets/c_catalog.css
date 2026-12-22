@@ -668,6 +668,7 @@ body[data-page-type="collection"] #facet-filters.drawer {
 .shopify-section--main-product .product-form__quantity .quantity-selector {
   width: 100px;
   height: 40px;
+  --quantity-selector-height: 38px;
   display: inline-grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-radius: 4px;
