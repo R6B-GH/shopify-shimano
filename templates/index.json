@@ -15,11 +15,121 @@
         "slide-1": {
           "type": "slide",
           "settings": {
-            "media_type": "video",
-            "video": "shopify://files/videos/マイムービー 25.mp4.mp4",
-            "video_url": "",
-            "video_url_sp": "",
-            "video_crop": 3,
+            "media_type": "image",
+            "image": "shopify://shop_images/c_hero-08-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-08-sp.jpg",
+            "text_position": "bottom_left",
+            "label": "",
+            "title": "NEW COLLECTION",
+            "title_font": "en",
+            "text": "今季の新作を、いち早くお届けします。",
+            "button_text": "VIEW MORE",
+            "button_link": "shopify://collections/all",
+            "link": ""
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/c_hero-06-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-06-sp.jpg",
+            "text_position": "bottom_left",
+            "label": "",
+            "title": "NEW COLLECTION",
+            "title_font": "en",
+            "text": "今季の新作を、いち早くお届けします。",
+            "button_text": "VIEW MORE",
+            "button_link": "shopify://collections/all",
+            "link": ""
+          }
+        },
+        "slide-3": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/c_hero-04-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-04-sp.jpg",
+            "text_position": "bottom_left",
+            "label": "",
+            "title": "NEW COLLECTION",
+            "title_font": "en",
+            "text": "今季の新作を、いち早くお届けします。",
+            "button_text": "VIEW MORE",
+            "button_link": "shopify://collections/all",
+            "link": ""
+          }
+        },
+        "slide-4": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/c_hero-02-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-02-sp.jpg",
+            "text_position": "bottom_left",
+            "label": "",
+            "title": "NEW COLLECTION",
+            "title_font": "en",
+            "text": "今季の新作を、いち早くお届けします。",
+            "button_text": "VIEW MORE",
+            "button_link": "shopify://collections/all",
+            "link": ""
+          }
+        },
+        "slide-5": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/c_hero-07-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-07-sp.jpg",
+            "text_position": "bottom_left",
+            "label": "",
+            "title": "NEW COLLECTION",
+            "title_font": "en",
+            "text": "今季の新作を、いち早くお届けします。",
+            "button_text": "VIEW MORE",
+            "button_link": "shopify://collections/all",
+            "link": ""
+          }
+        },
+        "slide-6": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/c_hero-03-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-03-sp.jpg",
+            "text_position": "bottom_left",
+            "label": "",
+            "title": "NEW COLLECTION",
+            "title_font": "en",
+            "text": "今季の新作を、いち早くお届けします。",
+            "button_text": "VIEW MORE",
+            "button_link": "shopify://collections/all",
+            "link": ""
+          }
+        },
+        "slide-7": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/c_hero-05-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-05-sp.jpg",
+            "text_position": "bottom_left",
+            "label": "",
+            "title": "NEW COLLECTION",
+            "title_font": "en",
+            "text": "今季の新作を、いち早くお届けします。",
+            "button_text": "VIEW MORE",
+            "button_link": "shopify://collections/all",
+            "link": ""
+          }
+        },
+        "slide-8": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/c_hero-01-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-01-sp.jpg",
             "text_position": "bottom_left",
             "label": "",
             "title": "NEW COLLECTION",
@@ -32,7 +142,14 @@
         }
       },
       "block_order": [
-        "slide-1"
+        "slide-1",
+        "slide-2",
+        "slide-3",
+        "slide-4",
+        "slide-5",
+        "slide-6",
+        "slide-7",
+        "slide-8"
       ],
       "settings": {
         "aria_label": "メインビジュアル",
@@ -138,7 +255,7 @@
         "category-2": {
           "type": "category",
           "settings": {
-            "collection": "cooler-box",
+            "collection": "coolers",
             "image": "shopify://shop_images/c_category-02.jpg",
             "title": "クーラーボックス",
             "link": ""
@@ -147,7 +264,7 @@
         "category-3": {
           "type": "category",
           "settings": {
-            "collection": "bag-case",
+            "collection": "bags-cases-storage",
             "image": "shopify://shop_images/c_category-03.jpg",
             "title": "バッグ・ケース・収納用品",
             "link": ""
@@ -165,7 +282,7 @@
         "category-5": {
           "type": "category",
           "settings": {
-            "collection": "cooler-box",
+            "collection": "coolers",
             "image": "shopify://shop_images/c_category-02.jpg",
             "title": "クーラーボックス",
             "link": ""
@@ -174,7 +291,7 @@
         "category-6": {
           "type": "category",
           "settings": {
-            "collection": "bag-case",
+            "collection": "bags-cases-storage",
             "image": "shopify://shop_images/c_category-03.jpg",
             "title": "バッグ・ケース・収納用品",
             "link": ""
@@ -225,7 +342,7 @@
             "title": "ウェア・フットウェア",
             "filter_tag": "ウェア/フットウェア",
             "category_collection": "apparel-footwear",
-            "collection": "apparel-footwear",
+            "collection": "",
             "link_url": "",
             "is_default": false
           }
@@ -235,7 +352,7 @@
           "settings": {
             "title": "クーラーボックス",
             "filter_tag": "クーラーボックス",
-            "category_collection": "cooler-box",
+            "category_collection": "coolers",
             "collection": "",
             "link_url": "",
             "is_default": false
@@ -246,7 +363,7 @@
           "settings": {
             "title": "バッグ・ケース・収納用品",
             "filter_tag": "バッグ/ケース/収納用品",
-            "category_collection": "bag-case",
+            "category_collection": "bags-cases-storage",
             "collection": "",
             "link_url": "",
             "is_default": false
@@ -303,7 +420,7 @@
           "settings": {
             "title": "クーラーボックス",
             "filter_tag": "クーラーボックス",
-            "category_collection": "cooler-box",
+            "category_collection": "coolers",
             "collection": "",
             "link_url": "",
             "is_default": false
@@ -314,7 +431,7 @@
           "settings": {
             "title": "バッグ・ケース・収納用品",
             "filter_tag": "バッグ/ケース/収納用品",
-            "category_collection": "bag-case",
+            "category_collection": "bags-cases-storage",
             "collection": "",
             "link_url": "",
             "is_default": false
@@ -415,7 +532,7 @@
           "settings": {
             "title": "クーラーボックス",
             "filter_tag": "クーラーボックス",
-            "category_collection": "cooler-box",
+            "category_collection": "coolers",
             "collection": "",
             "link_url": "",
             "is_default": false
@@ -426,7 +543,7 @@
           "settings": {
             "title": "バッグ・ケース・収納用品",
             "filter_tag": "バッグ/ケース/収納用品",
-            "category_collection": "bag-case",
+            "category_collection": "bags-cases-storage",
             "collection": "",
             "link_url": "",
             "is_default": false
@@ -483,7 +600,7 @@
           "settings": {
             "title": "クーラーボックス",
             "filter_tag": "クーラーボックス",
-            "category_collection": "cooler-box",
+            "category_collection": "coolers",
             "collection": "",
             "link_url": "",
             "is_default": false
@@ -494,7 +611,7 @@
           "settings": {
             "title": "バッグ・ケース・収納用品",
             "filter_tag": "バッグ/ケース/収納用品",
-            "category_collection": "bag-case",
+            "category_collection": "bags-cases-storage",
             "collection": "",
             "link_url": "",
             "is_default": false

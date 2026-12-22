@@ -206,6 +206,15 @@ body[data-page-type="collection"] #facet-filters.drawer {
 .c_product-details summary::-webkit-details-marker { display: none; }
 .c_product-details summary::after { content: '+'; font-size: 17px; font-weight: 400; }
 .c_product-details details[open] summary::after { content: '−'; }
+.c_product-details__video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
 .c_product-details .rte { padding-bottom: 28px; overflow-wrap: anywhere; font-size: 14px; line-height: 1.85; }
 .c_product-details .rte :is(img, iframe, video) { max-width: 100%; }
 .c_product-details .rte { overflow-x: auto; }

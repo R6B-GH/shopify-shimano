@@ -23,155 +23,124 @@
   }
 {%- endstyle -%}
 
-{%- comment -%}
---------------------------------------------------------
-  初期表示タブの決定（「初期表示」にチェックしたタブ → 最初のタブ）
-{%- endcomment -%}
-{%- liquid
-  assign active_block = section.blocks.first
-  for block in section.blocks
-    if block.settings.is_default
-      assign active_block = block
-      break
-    endif
-  endfor
-  assign active_link = active_block.settings.link_url | default: active_block.settings.collection.url | default: active_block.settings.category_collection.url | default: section.settings.collection.url
-  assign products_limit = section.settings.products_count
--%}
+{%- assign products_limit = section.settings.products_count -%}
+{%- assign visible_blocks = '' | split: ',' -%}
+{%- assign default_block = nil -%}
+{%- capture panel_separator -%}<!-- panel-{{ section.id }} -->{%- endcapture -%}
 
-{%- comment -%}
---------------------------------------------------------
-  HTML
-{%- endcomment -%}
+{%- comment -%}表示できるタブが揃ってから初期選択とARIA属性を決めるため、パネルの中身だけ先に作る。{%- endcomment -%}
+{%- capture panel_contents -%}
+  {%- for block in section.blocks -%}
+    {%- assign tab_collection = block.settings.collection | default: section.settings.collection -%}
+    {%- assign category_handle = block.settings.category_collection.handle -%}
+    {%- assign filter_tag = '' -%}
+    {%- if block.settings.collection != blank -%}
+      {%- assign category_handle = '' -%}
+    {%- elsif category_handle == blank -%}
+      {%- assign filter_tag = block.settings.filter_tag | strip -%}
+    {%- endif -%}
+
+    {%- assign total = 0 -%}
+    {%- assign category_match = true -%}
+    {%- capture items_html -%}
+      {%- if tab_collection != blank -%}
+        {%- paginate tab_collection.products by 250 -%}
+          {%- for product in tab_collection.products -%}
+            {%- if product.handle == 'gift-wrapping' -%}{%- continue -%}{%- endif -%}
+            {%- if category_handle != blank -%}
+              {%- assign category_match = product.collections | find: 'handle', category_handle -%}
+            {%- endif -%}
+            {%- unless category_match -%}{%- continue -%}{%- endunless -%}
+            {%- unless filter_tag == blank or product.tags contains filter_tag -%}{%- continue -%}{%- endunless -%}
+            {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
+            {%- assign wlm_visibility = wlm_visibility | strip -%}
+            {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
+            {%- assign total = total | plus: 1 -%}
+            <li class="c_collection-tabs__item">
+              {%- render 'c_product-item', product: product, badge: section.settings.badge, index: total -%}
+            </li>
+            {%- if total >= products_limit -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endpaginate -%}
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- unless total > 0 or request.design_mode -%}{%- continue -%}{%- endunless -%}
+    {%- assign current_block = section.blocks | where: 'id', block.id -%}
+    {%- assign visible_blocks = visible_blocks | concat: current_block -%}
+    {%- if block.settings.is_default and default_block == nil -%}
+      {%- assign default_block = block -%}
+    {%- endif -%}
+    {%- if total >= 4 -%}
+      <product-list class="product-list c_collection-tabs__slider">
+        <div class="scroller">
+          <ul class="product-list__inner product-list__inner--scroller hide-scrollbar" role="list">
+            {{- items_html -}}
+          </ul>
+        </div>
+
+        {%- if total > 4 -%}
+          <prev-next-buttons class="product-list__prev-next hidden-pocket">
+            <button type="button" class="product-list__arrow prev-next-button prev-next-button--prev" disabled>
+              <span class="visually-hidden">{{ 'general.accessibility.previous' | t }}</span>
+              {%- render 'icon' with 'nav-arrow-left', block: true, direction_aware: true -%}
+            </button>
+            <button type="button" class="product-list__arrow prev-next-button prev-next-button--next">
+              <span class="visually-hidden">{{ 'general.accessibility.next' | t }}</span>
+              {%- render 'icon' with 'nav-arrow-right', block: true, direction_aware: true -%}
+            </button>
+          </prev-next-buttons>
+        {%- endif -%}
+      </product-list>
+    {%- elsif total > 0 -%}
+      <ul class="c_collection-tabs__list" role="list">
+        {{- items_html -}}
+      </ul>
+    {%- else -%}
+      <p class="c_collection-tabs__empty">現在、該当する商品はありません。</p>
+    {%- endif -%}
+    {{- panel_separator -}}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign panels = panel_contents | split: panel_separator -%}
+{%- assign active_block = default_block | default: visible_blocks.first -%}
+{%- if active_block -%}
+  {%- assign active_link = active_block.settings.link_url | default: active_block.settings.collection.url | default: active_block.settings.category_collection.url | default: section.settings.collection.url -%}
+{%- endif -%}
+
 <c-collection-tabs id="c_collection-tabs-{{ section.id }}" class="c_collection-tabs c_section" data-section-id="{{ section.id }}">
   <div class="c_container">
-    {% render 'c_section__header',
+    {%- render 'c_section__header',
       title: section.settings.title,
       subtitle: section.settings.subtitle,
-      tabs: section.blocks,
+      tabs: visible_blocks,
       active_block_id: active_block.id,
       section_id: section.id,
       link_url: active_link,
       link_text: section.settings.link_text
-    %}
+    -%}
 
-    {%- if section.blocks.size > 0 -%}
-      {%- for block in section.blocks -%}
-        {%- liquid
-          assign is_active = false
-          if block.id == active_block.id
-            assign is_active = true
-          endif
+    {%- for block in visible_blocks -%}
+      {%- assign tab_link = block.settings.link_url | default: block.settings.collection.url | default: block.settings.category_collection.url | default: section.settings.collection.url -%}
+      <div
+        class="c_collection-tabs__panel"
+        id="c_panel-{{ section.id }}-{{ block.id }}"
+        {% if visible_blocks.size > 1 %}role="tabpanel" aria-labelledby="c_tab-{{ section.id }}-{{ block.id }}"{% else %}{{ block.shopify_attributes }}{% endif %}
+        data-panel-id="{{ block.id }}"
+        data-panel-link="{{ tab_link | escape }}"
+        {% unless block.id == active_block.id %}hidden{% endunless %}
+      >
+        {{- panels[forloop.index0] -}}
+      </div>
+    {%- else -%}
+      {%- if request.design_mode -%}
+        <p>タブ（コレクション）を追加してください</p>
+      {%- else -%}
+        <p class="c_collection-tabs__empty">現在、該当する商品はありません。</p>
+      {%- endif -%}
+    {%- endfor -%}
 
-          comment
-            表示する商品の決め方
-            1. タブに「コレクション」があればそのコレクションの商品
-            2. なければセクションの「基準コレクション」の商品を「絞り込みタグ」で絞り込む（タグ未入力ならすべて）
-          endcomment
-          assign filter_tag = block.settings.filter_tag | strip
-          assign tab_collection = block.settings.collection
-          if tab_collection != blank
-            assign filter_tag = ''
-          else
-            assign tab_collection = section.settings.collection
-          endif
-
-          assign tab_link = block.settings.link_url
-          if tab_link == blank
-            if block.settings.collection != blank
-              assign tab_link = block.settings.collection.url
-            elsif filter_tag != blank and block.settings.category_collection != blank
-              assign tab_link = block.settings.category_collection.url
-            else
-              assign tab_link = section.settings.collection.url
-            endif
-          endif
-        -%}
-        <div
-          class="c_collection-tabs__panel"
-          id="c_panel-{{ section.id }}-{{ block.id }}"
-          {% if section.blocks.size > 1 %}role="tabpanel" aria-labelledby="c_tab-{{ section.id }}-{{ block.id }}"{% endif %}
-          data-panel-id="{{ block.id }}"
-          data-panel-link="{{ tab_link }}"
-          {% unless is_active %}hidden{% endunless %}
-        >
-          {%- if tab_collection != blank -%}
-            {%- comment -%} 表示件数を先に数える（4点以上ならFocal標準のスライダーにする） {%- endcomment -%}
-            {%- assign total = 0 -%}
-            {%- for product in tab_collection.products -%}
-              {%- if product.handle == 'gift-wrapping' -%}{%- continue -%}{%- endif -%}
-              {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
-              {%- assign wlm_visibility = wlm_visibility | strip -%}
-              {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
-              {%- if filter_tag != blank -%}
-                {%- unless product.tags contains filter_tag -%}{%- continue -%}{%- endunless -%}
-              {%- endif -%}
-              {%- if total >= products_limit -%}{%- break -%}{%- endif -%}
-              {%- assign total = total | plus: 1 -%}
-            {%- endfor -%}
-
-            {%- capture items_html -%}
-              {%- assign shown = 0 -%}
-              {%- for product in tab_collection.products -%}
-                {%- if product.handle == 'gift-wrapping' -%}{%- continue -%}{%- endif -%}
-                {%- capture wlm_visibility -%}{%- render 'wlm-product' with product, wlm_is_render: 'yes' -%}{%- endcapture -%}
-                {%- assign wlm_visibility = wlm_visibility | strip -%}
-                {%- if wlm_visibility == '' -%}{%- continue -%}{%- endif -%}
-                {%- if filter_tag != blank -%}
-                  {%- unless product.tags contains filter_tag -%}{%- continue -%}{%- endunless -%}
-                {%- endif -%}
-                {%- if shown >= products_limit -%}{%- break -%}{%- endif -%}
-                {%- assign shown = shown | plus: 1 -%}
-                <li class="c_collection-tabs__item">
-                  {%- render 'c_product-item', product: product, badge: section.settings.badge, index: shown -%}
-                </li>
-              {%- endfor -%}
-            {%- endcapture -%}
-
-            {%- if total >= 4 -%}
-              <product-list class="product-list c_collection-tabs__slider">
-                <div class="scroller">
-                  <ul class="product-list__inner product-list__inner--scroller hide-scrollbar" role="list">
-                    {{- items_html -}}
-                  </ul>
-                </div>
-
-                {%- if total > 4 -%}
-                  <prev-next-buttons class="product-list__prev-next hidden-pocket">
-                    <button type="button" class="product-list__arrow prev-next-button prev-next-button--prev" disabled>
-                      <span class="visually-hidden">{{ 'general.accessibility.previous' | t }}</span>
-                      {%- render 'icon' with 'nav-arrow-left', block: true, direction_aware: true -%}
-                    </button>
-                    <button type="button" class="product-list__arrow prev-next-button prev-next-button--next">
-                      <span class="visually-hidden">{{ 'general.accessibility.next' | t }}</span>
-                      {%- render 'icon' with 'nav-arrow-right', block: true, direction_aware: true -%}
-                    </button>
-                  </prev-next-buttons>
-                {%- endif -%}
-              </product-list>
-            {%- elsif total > 0 -%}
-              <ul class="c_collection-tabs__list" role="list">
-                {{- items_html -}}
-              </ul>
-            {%- else -%}
-              <p class="c_collection-tabs__empty">現在、該当する商品はありません。</p>
-            {%- endif -%}
-          {%- else -%}
-            <ul class="c_collection-tabs__list" role="list">
-              {%- for i in (1..products_limit) -%}
-                <li class="c_collection-tabs__item">
-                  {%- render 'c_product-item', product: blank, badge: section.settings.badge, index: forloop.index, placeholder_index: forloop.index -%}
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
-        </div>
-      {%- endfor -%}
-    {%- elsif request.design_mode -%}
-      <p>タブ（コレクション）を追加してください</p>
-    {%- endif -%}
-
-    {% render 'c_section__footer', link_url: active_link, link_text: section.settings.link_text %}
+    {%- render 'c_section__footer', link_url: active_link, link_text: section.settings.link_text -%}
   </div>
 </c-collection-tabs>
 
@@ -205,7 +174,7 @@
       "type": "collection",
       "id": "collection",
       "label": "基準コレクション",
-      "info": "近日発売・新着などのコレクション。各タブはこのコレクションを「絞り込みタグ」で絞り込んで表示します。"
+      "info": "各タブでカテゴリまたはタグを使って絞り込む商品一覧です。表示できる商品がないタブはストアで非表示になります。"
     },
     {
       "type": "select",
@@ -303,19 +272,19 @@
           "type": "text",
           "id": "filter_tag",
           "label": "絞り込みタグ",
-          "info": "基準コレクションの中から、このタグを持つ商品だけを表示します（例：ウェア/フットウェア）。空欄ならすべて表示。"
+          "info": "カテゴリ未指定時に、このタグを持つ商品だけを表示します。両方空欄なら基準コレクションの全商品が対象です。"
         },
         {
           "type": "collection",
           "id": "category_collection",
-          "label": "VIEW MOREのリンク先コレクション",
-          "info": "絞り込みタグ使用時のリンク先（例：ウェア/フットウェア）。"
+          "label": "絞り込みカテゴリ",
+          "info": "基準コレクションとこのカテゴリの両方に属する商品を表示します。タグより優先し、VIEW MOREのリンク先にも使います。"
         },
         {
           "type": "collection",
           "id": "collection",
           "label": "コレクション（個別指定）",
-          "info": "設定すると基準コレクション・絞り込みタグより優先して、このコレクションを表示します。"
+          "info": "設定すると基準コレクション・カテゴリ・タグより優先して、このコレクションを表示します。"
         },
         {
           "type": "url",

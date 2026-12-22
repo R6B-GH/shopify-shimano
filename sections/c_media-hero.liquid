@@ -102,29 +102,49 @@
               endif
               assign image_sp = block.settings.image_sp | default: block.settings.image
             -%}
+            {%- assign separate_mobile_media = has_video_sp -%}
+            {%- if has_video and block.settings.image_sp != blank -%}
+              {%- assign separate_mobile_media = true -%}
+            {%- endif -%}
+            {%- assign image_loading = 'lazy' -%}
+            {%- assign image_priority = 'auto' -%}
+            {%- if forloop.first and section.index == 1 -%}
+              {%- assign image_loading = 'eager' -%}
+              {%- assign image_priority = 'high' -%}
+            {%- endif -%}
             <li class="splide__slide c_media-hero__slide c_media-hero__slide--{{ position }}" {{ block.shopify_attributes }}>
               <div class="c_media-hero__media"{% if block.settings.video_crop > 0 %} style="--c-video-crop: {{ block.settings.video_crop | divided_by: 100.0 }};"{% endif %}>
-                {%- comment -%} PC用メディア {%- endcomment -%}
-                <div class="c_media-hero__media-item{% if has_video_sp or block.settings.image_sp != blank %} c_is-pc{% endif %}">
+                <div class="c_media-hero__media-item{% if separate_mobile_media %} c_is-pc{% endif %}">
                   {%- if has_video -%}
                     {%- if block.settings.video != blank -%}
                       {{- block.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '2400x', class: 'c_media-hero__video' -}}
                     {%- else -%}
                       <video class="c_media-hero__video" src="{{ block.settings.video_url }}" {% if block.settings.image != blank %}poster="{{ block.settings.image | image_url: width: 2400 }}"{% endif %} autoplay loop muted playsinline preload="metadata"></video>
                     {%- endif -%}
-                  {%- elsif block.settings.image != blank -%}
-                    {%- if forloop.first and section.index == 1 -%}
-                      {{- block.settings.image | image_url: width: 3000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '800,1200,1600,2000,2400,3000', class: 'c_media-hero__image', alt: block.settings.image.alt | default: block.settings.title -}}
-                    {%- else -%}
-                      {{- block.settings.image | image_url: width: 3000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '800,1200,1600,2000,2400,3000', class: 'c_media-hero__image', alt: block.settings.image.alt | default: block.settings.title -}}
-                    {%- endif -%}
+                  {%- elsif image_sp != blank -%}
+                    {%- assign hero_image = block.settings.image | default: image_sp -%}
+                    {%- assign hero_alt = hero_image.alt | default: block.settings.title -%}
+                    <picture>
+                      {%- if block.settings.image_sp != blank and separate_mobile_media == false -%}
+                        <source
+                          media="(max-width: 740px)"
+                          sizes="100vw"
+                          srcset="{{ image_sp | image_url: width: 400 }} 400w,
+                                  {{ image_sp | image_url: width: 600 }} 600w,
+                                  {{ image_sp | image_url: width: 800 }} 800w,
+                                  {{ image_sp | image_url: width: 1000 }} 1000w,
+                                  {{ image_sp | image_url: width: 1200 }} 1200w,
+                                  {{ image_sp | image_url: width: 1500 }} 1500w"
+                        >
+                      {%- endif -%}
+                      {{- hero_image | image_url: width: 3000 | image_tag: loading: image_loading, fetchpriority: image_priority, sizes: '100vw', widths: '800,1200,1600,2000,2400,3000', class: 'c_media-hero__image', alt: hero_alt -}}
+                    </picture>
                   {%- else -%}
                     {{- 'lifestyle-1' | placeholder_svg_tag: 'c_media-hero__placeholder' -}}
                   {%- endif -%}
                 </div>
 
-                {%- comment -%} SP用メディア（設定がある場合のみ） {%- endcomment -%}
-                {%- if has_video_sp or block.settings.image_sp != blank -%}
+                {%- if separate_mobile_media -%}
                   <div class="c_media-hero__media-item c_is-sp">
                     {%- if has_video_sp -%}
                       {%- if block.settings.video_sp != blank -%}
@@ -133,7 +153,8 @@
                         <video class="c_media-hero__video" src="{{ block.settings.video_url_sp }}" {% if image_sp != blank %}poster="{{ image_sp | image_url: width: 1200 }}"{% endif %} autoplay loop muted playsinline preload="metadata"></video>
                       {%- endif -%}
                     {%- else -%}
-                      {{- image_sp | image_url: width: 1500 | image_tag: loading: 'lazy', sizes: '100vw', widths: '400,600,800,1000,1200,1500', class: 'c_media-hero__image', alt: image_sp.alt | default: block.settings.title -}}
+                      {%- assign mobile_alt = image_sp.alt | default: block.settings.title -%}
+                      {{- image_sp | image_url: width: 1500 | image_tag: loading: image_loading, fetchpriority: image_priority, sizes: '100vw', widths: '400,600,800,1000,1200,1500', class: 'c_media-hero__image', alt: mobile_alt -}}
                     {%- endif -%}
                   </div>
                 {%- endif -%}
@@ -192,7 +213,7 @@
   "name": "カスタム:動画・画像メイン",
   "class": "c_section c_section--media-hero",
   "tag": "div",
-  "max_blocks": 6,
+  "max_blocks": 8,
   "disabled_on": {
     "groups": ["header", "footer", "custom.overlay"]
   },

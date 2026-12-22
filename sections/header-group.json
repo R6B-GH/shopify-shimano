@@ -89,7 +89,7 @@
         "show_country_selector": false,
         "enable_transparent_header": true,
         "transparent_header_text_color": "#ffffff",
-        "transparent_logo": "shopify://shop_images/c_logo-shimano-white.png",
+        "transparent_logo": "shopify://shop_images/logo_light-blue.png",
         "search_menu": "",
         "customer_account_menu": "customer-account-main-menu"
       }

@@ -1,8 +1,57 @@
+{%- assign product_video = product.metafields.custom.video.value -%}
+{%- assign youtube_url = product.metafields.custom.video_url.value | strip | split: '#' | first -%}
+{%- assign youtube_id = '' -%}
+{%- if product_video.media_type != 'video' and youtube_url != blank -%}
+  {%- assign url_parts = youtube_url | split: '?' -%}
+  {%- assign address = url_parts.first | split: '://' -%}
+  {%- assign video_path = address[1] | split: '/' -%}
+  {%- assign video_host = video_path.first | downcase -%}
+  {%- assign youtube_hosts = 'youtube.com,www.youtube.com,m.youtube.com' | split: ',' -%}
+  {%- assign video_routes = 'shorts,embed' | split: ',' -%}
+  {%- assign schemes = 'https,http' | split: ',' -%}
+  {%- unless schemes contains address.first and address.size == 2 -%}
+    {%- assign video_host = '' -%}
+  {%- endunless -%}
+
+  {%- if video_host == 'youtu.be' and video_path.size == 2 -%}
+    {%- assign youtube_id = video_path[1] -%}
+  {%- elsif youtube_hosts contains video_host and video_path[1] == 'watch' and video_path.size == 2 -%}
+    {%- assign query = url_parts[1] | prepend: '&' | split: '&v=' -%}
+    {%- assign youtube_id = query[1] | split: '&' | first -%}
+  {%- elsif youtube_hosts contains video_host and video_routes contains video_path[1] and video_path.size == 3 -%}
+    {%- assign youtube_id = video_path[2] -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if youtube_id.size != 11 -%}
+  {%- assign youtube_id = '' -%}
+{%- endif -%}
+{%- assign id_characters = youtube_id | split: '' -%}
+{%- for character in id_characters -%}
+  {%- unless 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-' contains character -%}
+    {%- assign youtube_id = '' -%}
+    {%- break -%}
+  {%- endunless -%}
+{%- endfor -%}
+
 <div class="c_product-details">
-  {%- if product.description != blank -%}
+  {%- if product.description != blank or product_video.media_type == 'video' or youtube_id != blank -%}
     <details open>
       <summary>商品説明</summary>
-      <div class="rte">{{ product.description }}</div>
+      {%- if product_video.media_type == 'video' -%}
+        {{ product_video | video_tag: class: 'c_product-details__video', controls: true, autoplay: false, playsinline: true, preload: 'metadata', image_size: '960x' }}
+      {%- elsif youtube_id != blank -%}
+        <iframe
+          class="c_product-details__video"
+          src="https://www.youtube-nocookie.com/embed/{{ youtube_id }}"
+          title="{{ product.title | escape }}"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+      {%- endif -%}
+      {%- if product.description != blank -%}
+        <div class="rte">{{ product.description }}</div>
+      {%- endif -%}
     </details>
   {%- endif -%}
   {%- if section.settings.specifications != blank or product.has_only_default_variant == false -%}

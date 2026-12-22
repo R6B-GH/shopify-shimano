@@ -12,7 +12,8 @@
     "policy": {
       "type": "c_store-policy",
       "settings": {
-        "policy_handle": "terms-of-service"
+        "policy_handle": "terms-of-service",
+        "notice": "<p>本ページは現在作成中です。内容は確定前のもので、今後変更される場合があります。</p>"
       }
     }
   },

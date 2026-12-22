@@ -10,6 +10,11 @@
       padding-bottom: {{ section.settings.padding_bottom_sp | default: 60 }}px;
     }
   }
+  #shopify-section-{{ section.id }} .c_page-guide__notice {
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    border: 1px solid var(--c-color-gray400);
+  }
 {%- endstyle -%}
 
 {%- assign policy_path = '/policies/' | append: section.settings.policy_handle -%}
@@ -24,6 +29,9 @@
     <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t | escape }}</a><span aria-hidden="true"> / </span><span aria-current="page">{{ page.title | escape }}</span>
   </nav>
   <h1>{{ page.title | escape }}</h1>
+  {%- if section.settings.notice != blank -%}
+    <div class="c_page-guide__notice rte">{{ section.settings.notice }}</div>
+  {%- endif -%}
   <div class="c_page-guide__body rte">
     {%- if selected_policy.body != blank -%}
       {{ selected_policy.body }}
@@ -45,6 +53,7 @@
         {"value": "legal-notice", "label": "特定商取引法に基づく表記"}
       ]
     },
+    {"type": "richtext", "id": "notice", "label": "本文の上の注意書き"},
     {"type": "color", "id": "background", "label": "背景色", "info": "未設定の場合は透明になります。"},
     {"type": "header", "content": "上下の余白"},
     {"type": "range", "id": "padding_top", "label": "上部の余白（PC）", "info": "PCでのセクション上部の余白。", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 28},
