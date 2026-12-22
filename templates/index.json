@@ -12,6 +12,25 @@
     "main_visual": {
       "type": "c_media-hero",
       "blocks": {
+        "slide-8": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "video_url": "",
+            "video_url_sp": "",
+            "video_crop": 0,
+            "image": "shopify://shop_images/c_hero-01-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-01-sp.jpg",
+            "text_position": "bottom_left",
+            "label": "",
+            "title": "NEW COLLECTION",
+            "title_font": "en",
+            "text": "今季の新作を、いち早くお届けします。",
+            "button_text": "VIEW MORE",
+            "button_link": "shopify://collections/all",
+            "link": ""
+          }
+        },
         "slide-2": {
           "type": "slide",
           "settings": {
@@ -50,15 +69,15 @@
             "link": ""
           }
         },
-        "slide-4": {
+        "slide-6": {
           "type": "slide",
           "settings": {
             "media_type": "image",
             "video_url": "",
             "video_url_sp": "",
             "video_crop": 0,
-            "image": "shopify://shop_images/c_hero-02-pc.jpg",
-            "image_sp": "shopify://shop_images/c_hero-02-sp.jpg",
+            "image": "shopify://shop_images/c_hero-03-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-03-sp.jpg",
             "text_position": "bottom_left",
             "label": "",
             "title": "NEW COLLECTION",
@@ -88,25 +107,6 @@
             "link": ""
           }
         },
-        "slide-6": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "video_url": "",
-            "video_url_sp": "",
-            "video_crop": 0,
-            "image": "shopify://shop_images/c_hero-03-pc.jpg",
-            "image_sp": "shopify://shop_images/c_hero-03-sp.jpg",
-            "text_position": "bottom_left",
-            "label": "",
-            "title": "NEW COLLECTION",
-            "title_font": "en",
-            "text": "今季の新作を、いち早くお届けします。",
-            "button_text": "VIEW MORE",
-            "button_link": "shopify://collections/all",
-            "link": ""
-          }
-        },
         "slide-7": {
           "type": "slide",
           "settings": {
@@ -126,15 +126,15 @@
             "link": ""
           }
         },
-        "slide-8": {
+        "slide-4": {
           "type": "slide",
           "settings": {
             "media_type": "image",
             "video_url": "",
             "video_url_sp": "",
             "video_crop": 0,
-            "image": "shopify://shop_images/c_hero-01-pc.jpg",
-            "image_sp": "shopify://shop_images/c_hero-01-sp.jpg",
+            "image": "shopify://shop_images/c_hero-02-pc.jpg",
+            "image_sp": "shopify://shop_images/c_hero-02-sp.jpg",
             "text_position": "bottom_left",
             "label": "",
             "title": "NEW COLLECTION",
@@ -167,13 +167,13 @@
         }
       },
       "block_order": [
+        "slide-8",
         "slide-2",
         "slide-3",
-        "slide-4",
-        "slide-5",
         "slide-6",
+        "slide-5",
         "slide-7",
-        "slide-8",
+        "slide-4",
         "slide-1"
       ],
       "settings": {
@@ -253,6 +253,7 @@
         "banner-4",
         "banner-5"
       ],
+      "disabled": true,
       "settings": {
         "aria_label": "おすすめバナー",
         "autoplay": true,
