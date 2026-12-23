@@ -96,8 +96,9 @@
     display: none;
   }
 
-  .c_collection-tabs__item {
+  .c_collection-tabs__list > .c_collection-tabs__item {
     flex: 0 0 min(248px, 72vw);
+    min-width: 0;
     scroll-snap-align: start;
   }
 }
@@ -134,8 +135,13 @@
 }
 
 @media screen and (max-width: 999px) {
+  .c_collection-tabs__slider .scroller {
+    scroll-padding-inline: var(--container-gutter);
+  }
+
   .c_collection-tabs__slider .product-list__inner--scroller {
     grid-auto-columns: min(248px, 72vw);
+    overflow: visible;
   }
 }
 
