@@ -6247,6 +6247,9 @@ var LineItemQuantity = class extends CustomHTMLElement {
     });
     if (response.ok) {
       if (window.themeVariables.settings.pageType === "cart") {
+        if (quantity === 0 && !document.dispatchEvent(new CustomEvent("cart:page-refresh", { cancelable: true }))) {
+          return;
+        }
         window.location.reload();
         return;
       }
