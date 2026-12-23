@@ -769,7 +769,6 @@
           "type": "card",
           "settings": {
             "article": "magazine/shore-wear",
-            "image": "shopify://shop_images/c_magazine-card-01.jpg",
             "date": "",
             "title": "",
             "link": ""
@@ -779,7 +778,6 @@
           "type": "card",
           "settings": {
             "article": "magazine/rock-wear",
-            "image": "shopify://shop_images/c_magazine-card-02.jpg",
             "date": "",
             "title": "",
             "link": ""
@@ -789,7 +787,6 @@
           "type": "card",
           "settings": {
             "article": "magazine/sole-care",
-            "image": "shopify://shop_images/c_magazine-card-03.jpg",
             "date": "",
             "title": "",
             "link": ""
