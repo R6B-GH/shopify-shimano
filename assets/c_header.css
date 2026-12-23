@@ -407,3 +407,29 @@
 .header .c_header__account-mobile svg * { stroke-width: 1.3px; }
 .header .c_header__account-mobile svg { width: 17px; height: 17px; }
 .header .shopify-account--icons { --shopify-account-component-size: 18px; }
+
+/* オンライン釣り大会メジャーの独立カテゴリー列を含む場合の幅調整 */
+.mega-menu .c_mega-menu__columns:has(> .c_mega-menu__column--standalone) {
+  gap: clamp(14px, 1.8vw, 36px);
+}
+.mega-menu .mega-menu__inner:has(.c_mega-menu__column--standalone) {
+  column-gap: clamp(16px, 2vw, 40px);
+}
+@media screen and (max-width: 1399px) {
+  .mega-menu .c_mega-menu__columns:has(> .c_mega-menu__column--standalone) {
+    gap: 14px;
+  }
+  .mega-menu .c_mega-menu__column--standalone .mega-menu__title {
+    max-width: 125px;
+    white-space: normal;
+  }
+  .mega-menu .mega-menu__inner:has(.c_mega-menu__column--standalone) {
+    column-gap: 16px;
+  }
+  .mega-menu .mega-menu__inner:has(.c_mega-menu__column--standalone) .mega-menu__images-wrapper {
+    gap: 14px;
+  }
+  .mega-menu .mega-menu__inner:has(.c_mega-menu__column--standalone) .mega-menu__image-push {
+    width: clamp(105px, 10vw, 140px);
+  }
+}
