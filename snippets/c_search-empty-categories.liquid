@@ -1,0 +1,93 @@
+{%- doc -%}
+  Searchanise のカテゴリ一覧から公開商品が0件のコレクションを除く。
+{%- enddoc -%}
+
+{%- assign separator = '' -%}
+{%- assign collections_page = current_page -%}
+{%- capture empty_collection_handles -%}
+  {%- if current_page == 1 -%}
+    {%- paginate collections by 250 -%}
+      {%- assign collections_page = paginate.current_page -%}
+      {%- for listed_collection in collections -%}
+        {%- unless collections_page == 1 and listed_collection.all_products_count == 0 -%}
+          {%- continue -%}
+        {%- endunless -%}
+        {{- separator -}}{{- listed_collection.handle | json -}}
+        {%- assign separator = ',' -%}
+      {%- endfor -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+
+  {%- if collections_page != 1 -%}
+    {%- for listed_collection in collections -%}
+      {%- unless listed_collection.all_products_count == 0 -%}
+        {%- continue -%}
+      {%- endunless -%}
+      {{- separator -}}{{- listed_collection.handle | json -}}
+      {%- assign separator = ',' -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if empty_collection_handles != blank -%}
+  <script>
+    document.addEventListener('Searchanise.Loaded', () => {
+      const $ = window.Searchanise.$;
+      const MAX_CATEGORY_RESULTS = 250;
+      const emptyCollectionHandles = new Set([{{ empty_collection_handles }}]);
+      const categoryRequests = new WeakMap();
+
+      // 言語付きURLからもコレクションのハンドルを取り出す。
+      function getCollectionHandle(link) {
+        if (typeof link !== 'string') return null;
+
+        try {
+          const { pathname } = new URL(link, window.location.origin);
+          const match = pathname.match(/\/collections\/([^/]+)\/?$/);
+          return match ? decodeURIComponent(match[1]) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      $(document).on('Searchanise.DataRequestBefore', (event, type, params) => {
+        if (!params?.categories || categoryRequests.has(params)) return;
+
+        const { categoriesMaxResults, categoryStartIndex } = params;
+        if (!Number.isFinite(categoriesMaxResults) || categoriesMaxResults <= 0) return;
+
+        categoryRequests.set(params, {
+          categoriesMaxResults,
+          categoryStartIndex,
+          hadCategoryStartIndex: Object.hasOwn(params, 'categoryStartIndex'),
+        });
+        params.categoriesMaxResults = MAX_CATEGORY_RESULTS;
+        params.categoryStartIndex = 0;
+      });
+
+      $(document).on('Searchanise.DataRequestEnd', (event, type, params, data) => {
+        const request = categoryRequests.get(params);
+        if (!request) return;
+
+        const { categoriesMaxResults, categoryStartIndex, hadCategoryStartIndex } = request;
+        categoryRequests.delete(params);
+        params.categoriesMaxResults = categoriesMaxResults;
+        if (hadCategoryStartIndex) {
+          params.categoryStartIndex = categoryStartIndex;
+        } else {
+          delete params.categoryStartIndex;
+        }
+
+        if (!Array.isArray(data?.categories)) return;
+
+        const categories = data.categories.filter((category) => {
+          return !emptyCollectionHandles.has(getCollectionHandle(category?.link));
+        });
+        const startIndex = Number(categoryStartIndex) || 0;
+        data.totalCategories = categories.length;
+        data.categoryStartIndex = startIndex;
+        data.categories = categories.slice(startIndex, startIndex + categoriesMaxResults);
+      });
+    }, { once: true });
+  </script>
+{%- endif -%}

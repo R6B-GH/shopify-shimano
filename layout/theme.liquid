@@ -21,6 +21,7 @@ NOTE TO DEVELOPERS: welcome to Focal theme! We hope that you will enjoy editing 
     <script>
       window.SearchaniseCustomerTags = [{% if customer.tags contains 'owner_sephia_limited' %}'owner_sephia_limited'{% endif %}];
     </script>
+    {% render 'c_search-empty-categories' %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="theme-color" content="{{ settings.header_background }}">
 
