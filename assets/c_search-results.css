@@ -312,6 +312,11 @@ html.c_catalog-drawer-open { overflow: hidden; }
   .shopify-section--collection-banner .page-header__text-wrapper h1 { margin-bottom: 18px; }
 }
 
+/* 説明文が表示されない一覧では、説明文用の高さを確保しない。 */
+.shopify-section--collection-banner .page-header__text-wrapper:has(> h1:only-child) {
+  min-height: 0;
+}
+
 #snize_results.snize-mobile-design .snize-main-panel > .snize-main-panel-mobile-filters {
   width: auto !important; padding: 0 !important;
 }
