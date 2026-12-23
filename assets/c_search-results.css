@@ -509,8 +509,13 @@ html.c_catalog-drawer-open { overflow: hidden; }
   max-width: 137px;
   min-width: 0;
   height: 40px;
-  padding-inline: 6px;
+  padding-inline: 10px !important;
   font-size: 13px;
+}
+[data-page-type="collection"] :is(#snize_results .snize-filters-sidebar, #snize-modal-mobile-filters-dialog) input.snize-price-range-input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: #111 !important;
 }
 [data-page-type="collection"] :is(#snize_results, #snize-modal-mobile-filters-dialog) [data-catalog-facet="6"] .snize-product-filters-list {
   display: flex;

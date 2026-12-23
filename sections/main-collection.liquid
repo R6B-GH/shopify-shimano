@@ -134,19 +134,50 @@
     }
   {%- endif -%}
 
-  /* Searchanise の一覧表示時だけ、重複するテーマ標準の商品一覧とモバイルツールバーを隠す */
-  #snize_results.snize-collection-mode ~ product-facet {
+  /* Searchanise の読み込み中は標準の商品一覧を非表示にする。 */
+  html.c_catalog-app #snize_results ~ product-facet,
+  html.c_catalog-app body:has(#snize_results) .mobile-toolbar,
+  html.c_catalog-native #snize_results {
+    display: none !important;
+  }
+
+  .c_catalog-loading {
     display: none;
   }
 
-  body:has(#snize_results.snize-collection-mode) .mobile-toolbar {
-    display: none !important;
+  html.c_catalog-app #snize_results:empty ~ .c_catalog-loading {
+    display: grid;
+    min-height: 320px;
+    place-items: center;
+    color: #666;
+    font-size: 13px;
   }
 </style>
+
+<script>
+  (() => {
+    const page = document.documentElement;
+    page.classList.add('c_catalog-app');
+
+    // アプリの初期結果が得られない場合は、標準一覧で閲覧を継続する。
+    const observer = new MutationObserver(() => {
+      const results = document.querySelector('#snize_results');
+      if (!results?.querySelector('.snize-search-results-content, .snize-no-products, .snize-no-products-found')) return;
+      observer.disconnect();
+      clearTimeout(timeout);
+    });
+    const timeout = setTimeout(() => {
+      observer.disconnect();
+      page.classList.replace('c_catalog-app', 'c_catalog-native');
+    }, 12000);
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  })();
+</script>
 
 <section>
   <div class="container">
     <div id="snize_results" class="snize"></div>
+    <div class="c_catalog-loading" role="status">商品一覧を読み込み中…</div>
     <script type="application/json" id="c-catalog-colors">{{ settings.color_swatch_config | json | replace: '</', '<\/' }}</script>
     <product-facet section-id="{{ section.id }}" class="product-facet">
       {%- if section.settings.show_filters and catalog_filters != empty -%}
