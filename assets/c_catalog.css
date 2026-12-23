@@ -677,6 +677,11 @@ body[data-page-type="collection"] #facet-filters.drawer {
 .shopify-section--main-product .product-form__quantity .quantity-selector__button { width: auto; height: 100%; padding: 0; }
 .shopify-section--main-product .product-form__payment-container wishlist-action { display: block; }
 .shopify-section--main-product .product-form__payment-container .c_product-item__fav:not([hidden]) { display: grid; border-color: #000; }
+.shopify-section--main-product .product-form__payment-container .c_product-item__fav:focus {
+  /* Swym が押下後に付ける輪（!important 付き）を打ち消す。 */
+  outline: none !important;
+  box-shadow: none !important;
+}
 .shopify-section--main-product .product__thumbnail-item:not([aria-current="true"]) .product__thumbnail {
   box-shadow: inset 0 0 0 1px #e5e5e5;
   border-radius: 4px;
