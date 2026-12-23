@@ -677,7 +677,10 @@
           "settings": {
             "show_sample_reviews": false,
             "reviews_selection": "all",
-            "products": [],
+            "products": [
+              "a15f900000e5jtwiab",
+              "a15f900000e4zjniar"
+            ],
             "filter_pinned": false,
             "filter_featured": false,
             "filter_custom_tags": "",
@@ -708,6 +711,7 @@
         },
         "review-1": {
           "type": "review",
+          "disabled": true,
           "settings": {
             "rating": 4,
             "title": "防水性と動きやすさが両立している",
@@ -719,6 +723,7 @@
         },
         "review-2": {
           "type": "review",
+          "disabled": true,
           "settings": {
             "rating": 4,
             "title": "サイズ感はやや大きめでした",
@@ -730,6 +735,7 @@
         },
         "review-3": {
           "type": "review",
+          "disabled": true,
           "settings": {
             "rating": 4,
             "title": "ソール交換がかんたんでグリップも良好",
@@ -749,7 +755,7 @@
       "settings": {
         "subtitle": "お客様のレビュー",
         "title": "REVIEW",
-        "source": "manual",
+        "source": "judgeme",
         "excluded_product_tag": "review-hide",
         "limit": 6,
         "show_product": true,
