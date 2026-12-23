@@ -88,8 +88,14 @@
           {%- endif -%}
           {%- if child_count == 0 and parent_is_heading -%}{%- continue -%}{%- endif -%}
 
-          {%- comment -%} 表示する子がないリンクはメガメニューの左端にまとめる。 {%- endcomment -%}
-          {%- if mega_menu_block != '' and child_count == 0 -%}
+          {%- assign sub_link_handle = sub_link.url | split: '?' | first | split: '/' | last -%}
+          {%- assign standalone_category = false -%}
+          {%- if link_title_downcase == 'category' and sub_link_handle == 'online-fishing-tournament-measure' -%}
+            {%- assign standalone_category = true -%}
+          {%- endif -%}
+
+          {%- comment -%} 独立カテゴリー以外で表示する子がないリンクは左端にまとめる。 {%- endcomment -%}
+          {%- if mega_menu_block != '' and child_count == 0 and standalone_category == false -%}
             {%- capture quick_links -%}
               {{- quick_links -}}
               <li><a href="{{ sub_link.url }}" class="c_mega-menu__quick-link">{{ sub_link.title }}</a></li>
@@ -98,15 +104,17 @@
           {%- endif -%}
 
           {%- if mega_menu_block != '' -%}
-            <div class="mega-menu__column{% if child_count > 8 %} c_mega-menu__column--wide{% endif %}">
+            <div class="mega-menu__column{% if child_count > 8 %} c_mega-menu__column--wide{% endif %}{% if standalone_category and child_count == 0 %} c_mega-menu__column--standalone{% endif %}">
               {%- if parent_is_heading -%}
                 <span class="mega-menu__title heading heading--small">{{ sub_link.title }}</span>
               {%- else -%}
                 <a href="{{ sub_link.url }}" class="mega-menu__title heading heading--small">{{ sub_link.title }}</a>
               {%- endif -%}
-              <ul class="linklist list--unstyled" role="list"{% if child_count > 8 %} style="--category-rows: {{ child_count | plus: 1 | divided_by: 2 }}"{% endif %}>
-                {{- child_links -}}
-              </ul>
+              {%- if child_count > 0 -%}
+                <ul class="linklist list--unstyled" role="list"{% if child_count > 8 %} style="--category-rows: {{ child_count | plus: 1 | divided_by: 2 }}"{% endif %}>
+                  {{- child_links -}}
+                </ul>
+              {%- endif -%}
             </div>
             {%- continue -%}
           {%- endif -%}
