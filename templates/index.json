@@ -672,8 +672,17 @@
     "review": {
       "type": "c_review-list",
       "blocks": {
+        "review_feed_pNYzE6": {
+          "type": "review_feed",
+          "settings": {
+            "scope": "all",
+            "collection": "",
+            "product": ""
+          }
+        },
         "judge_me_reviews_testimonials_carousel_daRHHc": {
           "type": "shopify://apps/judge-me-reviews/blocks/testimonials_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
           "settings": {
             "show_sample_reviews": false,
             "reviews_selection": "all",
@@ -705,49 +714,11 @@
             "show_average_rating": true,
             "rating_display": "default"
           }
-        },
-        "review-1": {
-          "type": "review",
-          "disabled": true,
-          "settings": {
-            "rating": 4,
-            "title": "防水性と動きやすさが両立している",
-            "body": "<p>レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。</p>",
-            "author": "ユーザー名",
-            "date": "2026.12.05",
-            "product": "fs-272y"
-          }
-        },
-        "review-2": {
-          "type": "review",
-          "disabled": true,
-          "settings": {
-            "rating": 4,
-            "title": "サイズ感はやや大きめでした",
-            "body": "<p>レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。</p>",
-            "author": "ユーザー名",
-            "date": "2026.12.05",
-            "product": ""
-          }
-        },
-        "review-3": {
-          "type": "review",
-          "disabled": true,
-          "settings": {
-            "rating": 4,
-            "title": "ソール交換がかんたんでグリップも良好",
-            "body": "<p>レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。レビュー本文が入ります。</p>",
-            "author": "ユーザー名",
-            "date": "2026.12.05",
-            "product": ""
-          }
         }
       },
       "block_order": [
-        "judge_me_reviews_testimonials_carousel_daRHHc",
-        "review-1",
-        "review-2",
-        "review-3"
+        "review_feed_pNYzE6",
+        "judge_me_reviews_testimonials_carousel_daRHHc"
       ],
       "settings": {
         "subtitle": "お客様のレビュー",
