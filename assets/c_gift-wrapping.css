@@ -108,3 +108,63 @@
     display: none;
   }
 }
+
+/* Cart drawer checkout confirmation: keep gift selection compact on every viewport. */
+.gop-modal-shell__root:has(#dw-embed-cart-drawer-mounts) {
+  font-family: var(--c-font-jp, sans-serif) !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+.gop-modal-shell__root:has(#dw-embed-cart-drawer-mounts) .gop-modal-shell__card {
+  --dw-modal-max-width-md: 448px;
+}
+
+.gop-modal-shell__root:has(#dw-embed-cart-drawer-mounts) .gop-modal-shell__title {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+
+.gop-modal-shell__root:has(#dw-embed-cart-drawer-mounts) :is(.gop-modal-shell__bodyContent, .gop-checkbox__root, .gop-select__root, .gop-button__root) {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+.gop-modal-shell__root:has(#dw-embed-cart-drawer-mounts) .gop-modal-shell__bodyContent > p {
+  margin: 0 0 12px;
+  font-size: 14px !important;
+  line-height: 1.6;
+}
+
+.gop-modal-shell__root:has(#dw-embed-cart-drawer-mounts) :is(.gop-modal-shell__header, .gop-modal-shell__body, .gop-modal-shell__footer) {
+  padding: 12px 16px !important;
+}
+
+.gop-modal-shell__root:has(#dw-embed-cart-drawer-mounts) .gop-button__root {
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+.gop-modal-shell__root #dw-embed-cart-drawer-mounts [data-dw-widget] {
+  --dw-size-base-font: 14px !important;
+  --dw-size-image: 72px !important;
+  --dw-max-width-option-type-select: 100%;
+  font-size: 14px !important;
+}
+
+.gop-modal-shell__root #dw-embed-cart-drawer-mounts .gop-option-form-layout__layout {
+  gap: 12px;
+}
+
+.gop-modal-shell__root #dw-embed-cart-drawer-mounts .gop-option-form-layout__layout:has(> .gop-option-form-layout__fields:empty) > .gop-option-form-layout__media {
+  flex: 1 1 100%;
+  max-width: 100%;
+}
+
+.gop-modal-shell__root #dw-embed-cart-drawer-mounts .gop-option-form-layout__fields:empty {
+  display: none;
+}
+
+.gop-modal-shell__root #dw-embed-cart-drawer-mounts img.option-image[src*="/img/no-option-image.png"] {
+  display: none;
+}
