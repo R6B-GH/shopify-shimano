@@ -666,3 +666,22 @@ html.c_catalog-drawer-open { overflow: hidden; }
   }
   [data-page-type="collection"] #snize-modal-mobile-filters-dialog :is(.snize-back-to-filters, .snize-product-filter-row:has([data-se-facet-attribute])) { display: none !important; }
 }
+
+[data-page-type="collection"] #snize_results [data-catalog-facet="6"] > .snize-product-filters-title[aria-expanded="true"] + .snize-product-filters-list,
+[data-page-type="collection"] #snize-modal-mobile-filters-dialog .snize-product-filter-container[data-catalog-facet="6"].c_catalog-facet-expanded .snize-product-filters-list {
+  display: flex !important;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 6px;
+  max-height: none;
+  overflow: visible;
+  padding: 3px !important;
+}
+[data-page-type="collection"] :is(#snize_results, #snize-modal-mobile-filters-dialog) [data-catalog-facet="6"] .snize-product-filters-list > li {
+  flex: 0 0 auto;
+  width: auto !important;
+  height: auto;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
