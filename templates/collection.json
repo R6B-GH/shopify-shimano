@@ -13,16 +13,40 @@
       "type": "collection-banner",
       "settings": {
         "show_collection_image": false,
-        "show_collection_description": true
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "text_width": "medium",
+        "section_height": "small",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
       }
     },
     "main": {
       "type": "main-collection",
       "settings": {
-        "filter_position": "drawer",
-        "show_filters": true,
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
         "desktop_products_per_row": 4,
-        "mobile_products_per_row": "2"
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": true,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "top",
+        "promotion_height": "small"
+      }
+    },
+    "history": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "subheading": "最近見た商品",
+        "title": "CHECKED ITEM",
+        "products_count": 8,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
       }
     },
     "recommend": {
@@ -46,7 +70,7 @@
       "settings": {
         "subtitle": "おすすめ商品",
         "title": "RECOMMEND",
-        "collection": "recommend",
+        "collection": "recommend-manual",
         "badge": "none",
         "products_count": 12,
         "link_text": "",
@@ -55,14 +79,6 @@
         "padding_bottom": 50,
         "padding_top_sp": 30,
         "padding_bottom_sp": 30
-      }
-    },
-    "history": {
-      "type": "recently-viewed-products",
-      "settings": {
-        "title": "CHECKED ITEM",
-        "subheading": "最近見た商品",
-        "products_count": 8
       }
     },
     "footer_banners": {
