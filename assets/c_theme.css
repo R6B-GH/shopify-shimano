@@ -735,7 +735,10 @@ nav.c_try-on__breadcrumb {
   padding-inline: var(--c-gutter);
 }
 #main .shopify-policy__container { padding-block-end: var(--c-section-space); }
-.shopify-policy__container .shopify-policy__title { text-align: start; }
+.shopify-policy__container .shopify-policy__title {
+  text-align: start;
+  margin-inline: 0;
+}
 .shopify-policy__body h2 { margin-top: 32px; }
 
 [data-wishlist-page] > .c_page-guide__body {
