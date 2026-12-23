@@ -749,9 +749,9 @@
       "settings": {
         "subtitle": "お客様のレビュー",
         "title": "REVIEW",
-        "source": "judgeme",
+        "source": "manual",
         "excluded_product_tag": "review-hide",
-        "limit": 3,
+        "limit": 6,
         "show_product": true,
         "link_text": "",
         "link_url": "",
