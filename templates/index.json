@@ -658,7 +658,7 @@
       "settings": {
         "subtitle": "おすすめ商品",
         "title": "RECOMMEND",
-        "collection": "recommend",
+        "collection": "recommend-manual",
         "badge": "none",
         "products_count": 12,
         "link_text": "VIEW MORE",
