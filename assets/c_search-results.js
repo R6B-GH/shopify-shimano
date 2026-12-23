@@ -231,8 +231,40 @@
       styleCollectionFilters(group.closest('#snize-modal-mobile-filters-dialog'));
     }, true);
   }
+  const observedPriceElements = new Set();
+  const priceSliderObserver = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      const wrapper = target.closest('.snize-price-range-slider');
+      const input = wrapper?.querySelector('input.snize-range-slider');
+      const slider = wrapper?.querySelector('.slider-container');
+      const pointer = slider?.querySelector('.pointer.high');
+      const searchanise = window.Searchanise?.$;
+      if (!input || !slider || !pointer || !searchanise?.fn?.jRange || !searchanise.data(input, 'plugin_jRange')) continue;
+      const width = Math.floor(wrapper.clientWidth - pointer.offsetWidth / 2);
+      if (width <= 0 || slider.offsetWidth === width) continue;
+      slider.style.width = `${width}px`;
+      searchanise(input).jRange('setValue', input.value);
+    }
+  });
+
+  function observePriceSliders() {
+    if (document.body.dataset.pageType !== 'collection') return;
+    const selector = ':is(#snize_results, #snize-modal-mobile-filters-dialog) .snize-price-range-slider';
+    const elements = new Set(document.querySelectorAll(`${selector}, ${selector} > .slider-container`));
+    for (const element of observedPriceElements) {
+      if (elements.has(element)) continue;
+      priceSliderObserver.unobserve(element);
+      observedPriceElements.delete(element);
+    }
+    for (const element of elements) {
+      if (observedPriceElements.has(element)) continue;
+      observedPriceElements.add(element);
+      priceSliderObserver.observe(element);
+    }
+  }
 
   function updateControls() {
+    observePriceSliders();
     root = main.querySelector('#snize_results');
     if (!root) return;
     updateDrawer();
