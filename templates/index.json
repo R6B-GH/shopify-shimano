@@ -298,6 +298,7 @@
         },
         "category-4": {
           "type": "category",
+          "disabled": true,
           "settings": {
             "collection": "apparel-footwear",
             "image": "shopify://shop_images/c_category-01.jpg",
@@ -307,6 +308,7 @@
         },
         "category-5": {
           "type": "category",
+          "disabled": true,
           "settings": {
             "collection": "coolers",
             "image": "shopify://shop_images/c_category-02.jpg",
@@ -316,6 +318,7 @@
         },
         "category-6": {
           "type": "category",
+          "disabled": true,
           "settings": {
             "collection": "bags-cases-storage",
             "image": "shopify://shop_images/c_category-03.jpg",
