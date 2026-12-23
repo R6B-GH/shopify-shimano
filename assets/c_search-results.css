@@ -685,3 +685,103 @@ html.c_catalog-drawer-open { overflow: hidden; }
   margin: 0 !important;
   padding: 0 !important;
 }
+
+/* 商品一覧のページネーション */
+[data-page-type="collection"] .shopify-section--main-collection {
+  --c-pagination-size: 45px;
+  --c-pagination-gap: 8px;
+  --c-pagination-top: 60px;
+}
+[data-page-type="collection"] #snize_results.snize .snize-pagination,
+[data-page-type="collection"] .product-facet__main .pagination {
+  display: flex;
+  justify-content: center;
+  width: 100% !important;
+  margin: var(--c-pagination-top) 0 0 !important;
+  padding: 0;
+  float: none;
+}
+[data-page-type="collection"] #snize_results.snize .snize-pagination > ul,
+[data-page-type="collection"] .product-facet__main .pagination__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--c-pagination-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-page-type="collection"] #snize_results.snize .snize-pagination > ul > li {
+  display: flex;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  float: none;
+}
+[data-page-type="collection"] #snize_results.snize .snize-pagination li > :is(a, span),
+[data-page-type="collection"] .product-facet__main .pagination__nav-item {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--c-pagination-size);
+  height: var(--c-pagination-size);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--c-color-gray200);
+  border-radius: 50%;
+  background: var(--c-color-white);
+  color: var(--c-color-black);
+  box-shadow: none;
+  font: 400 14px/1 var(--c-font-jp);
+  text-decoration: none;
+}
+[data-page-type="collection"] #snize_results.snize .snize-pagination li > :is(.active, [aria-current="page"]),
+[data-page-type="collection"] .product-facet__main .pagination__nav-item[aria-current="page"] {
+  border-color: var(--c-color-black);
+  background: var(--c-color-black);
+  color: var(--c-color-white);
+}
+[data-page-type="collection"] #snize_results.snize .snize-pagination li > span:not([class]):not([aria-current]),
+[data-page-type="collection"] .product-facet__main .pagination__nav-item:not(a):not([aria-current]) {
+  width: auto;
+  min-width: 10px;
+  border-color: transparent;
+}
+[data-page-type="collection"] .product-facet__main .pagination__nav-item[aria-current]::before {
+  content: none;
+}
+[data-page-type="collection"] #snize_results.snize .snize-pagination li > :is(.snize-pagination-prev, .snize-pagination-next),
+[data-page-type="collection"] .product-facet__main .pagination__nav-item:is([rel="prev"], [rel="next"]) {
+  border-color: var(--c-color-black);
+  background-image: none;
+  color: var(--c-color-black);
+}
+[data-page-type="collection"] #snize_results.snize .snize-pagination li > :is(.snize-pagination-prev, .snize-pagination-next)::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+}
+[data-page-type="collection"] #snize_results.snize .snize-pagination li > .snize-pagination-prev::before {
+  transform: rotate(135deg);
+}
+[data-page-type="collection"] #snize_results.snize .snize-pagination li > .disabled {
+  opacity: 1;
+  cursor: default;
+}
+@media screen and (max-width: 740px) {
+  [data-page-type="collection"] .shopify-section--main-collection {
+    --c-pagination-size: 37px;
+    --c-pagination-gap: 8px;
+    --c-pagination-top: 30px;
+  }
+  [data-page-type="collection"] #snize_results.snize .snize-pagination li > :is(a, span),
+  [data-page-type="collection"] .product-facet__main .pagination__nav-item {
+    font-size: 12px;
+  }
+}
