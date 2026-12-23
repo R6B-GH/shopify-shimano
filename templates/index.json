@@ -677,10 +677,7 @@
           "settings": {
             "show_sample_reviews": false,
             "reviews_selection": "all",
-            "products": [
-              "a15f900000e5jtwiab",
-              "a15f900000e4zjniar"
-            ],
+            "products": [],
             "filter_pinned": false,
             "filter_featured": false,
             "filter_custom_tags": "",
