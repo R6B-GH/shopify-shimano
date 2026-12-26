@@ -32,6 +32,12 @@
   {%- endif -%}
 {%- endif -%}
 
-{%- if linked_collection != nil and linked_collection.handle != 'all' and linked_collection.all_products_count == 0 -%}
+{%- assign hide_limited_collection = false -%}
+{%- if linked_collection.handle == 'limited-lure' -%}
+  {%- unless customer and customer.tags contains 'owner_sephia_limited' -%}{%- assign hide_limited_collection = true -%}{%- endunless -%}
+{%- endif -%}
+{%- if hide_limited_collection -%}
+  true
+{%- elsif linked_collection != nil and linked_collection.handle != 'all' and linked_collection.all_products_count == 0 -%}
   true
 {%- endif -%}

@@ -1,6 +1,9 @@
 {%- capture category_tiles -%}
   {%- for block in section.blocks -%}
     {%- assign tile_collection = block.settings.collection -%}
+    {%- if block.id == 'category-limited-lure' or tile_collection.handle == 'limited-lure' -%}
+      {%- unless customer and customer.tags contains 'owner_sephia_limited' and tile_collection != blank -%}{%- continue -%}{%- endunless -%}
+    {%- endif -%}
     {%- if request.design_mode == false and block.settings.link == blank and tile_collection != blank and tile_collection.all_products_count == 0 -%}
       {%- continue -%}
     {%- endif -%}

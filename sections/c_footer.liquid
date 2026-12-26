@@ -37,13 +37,19 @@
         {%- for block in section.blocks -%}
           {%- if block.type != 'links' -%}{%- continue -%}{%- endif -%}
           {%- assign menu = block.settings.menu -%}
+          {%- assign limited_link_present = false -%}
           {%- capture footer_links -%}
             {%- for link in menu.links -%}
+              {%- if link.url contains '/collections/limited-lure' -%}{%- assign limited_link_present = true -%}{%- endif -%}
               {%- capture link_hidden -%}{%- render 'c_link-hidden', link: link -%}{%- endcapture -%}
               {%- assign link_hidden = link_hidden | strip -%}
               {%- if link_hidden == 'true' -%}{%- continue -%}{%- endif -%}
               <li><a class="c_footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
             {%- endfor -%}
+            {%- assign limited_collection = collections['limited-lure'] -%}
+            {%- if menu.handle == 'footer-category' and limited_link_present == false and customer and customer.tags contains 'owner_sephia_limited' and limited_collection.all_products_count > 0 -%}
+              <li><a class="c_footer__link" href="{{ limited_collection.url }}">{{ limited_collection.title | escape }}</a></li>
+            {%- endif -%}
           {%- endcapture -%}
           {%- if footer_links == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
           <div class="c_footer__column" {{ block.shopify_attributes }}>

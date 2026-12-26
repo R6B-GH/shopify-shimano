@@ -170,3 +170,37 @@
     width: calc(100% + 56px);
   }
 }
+
+/* 商品画像を、画像の縦横比や端末のflex計算に左右されない正方形の枠に収める。 */
+.c_collection-tabs__item {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.c_collection-tabs .c_product-item__image {
+  align-self: stretch;
+  aspect-ratio: auto;
+  height: 0;
+  min-height: 0;
+  padding-bottom: calc(100% - var(--image-inset) - var(--image-inset));
+  overflow: hidden;
+}
+
+.c_collection-tabs .c_product-item__image > :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media screen and (max-width: 999px) {
+  .c_collection-tabs__slider .product-list__inner--scroller {
+    width: max-content;
+    min-width: 100%;
+    margin-inline: 0;
+    box-sizing: border-box;
+  }
+}

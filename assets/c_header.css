@@ -450,3 +450,15 @@
     width: clamp(212px, calc(22.5vw - 130px), 230px);
   }
 }
+
+/* 独立カテゴリーが2つ以上あるときは、バナーとの重なりを避けて折り返す。 */
+@media screen and (min-width: 1200px) {
+  .mega-menu .c_mega-menu__columns:has(> .c_mega-menu__column--standalone ~ .c_mega-menu__column--standalone) {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    min-width: 0;
+    align-content: flex-start;
+    row-gap: 20px;
+  }
+}

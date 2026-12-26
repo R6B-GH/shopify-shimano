@@ -59,8 +59,10 @@
       {%- endif -%}
 
       {%- assign quick_links = '' -%}
+      {%- assign limited_link_present = false -%}
       {%- capture submenu_items -%}
         {%- for sub_link in link.links -%}
+          {%- if sub_link.url contains '/collections/limited-lure' -%}{%- assign limited_link_present = true -%}{%- endif -%}
           {%- assign child_count = 0 -%}
           {%- capture child_links -%}
             {%- for sub_sub_link in sub_link.links -%}
@@ -90,8 +92,10 @@
 
           {%- assign sub_link_handle = sub_link.url | split: '?' | first | split: '/' | last -%}
           {%- assign standalone_category = false -%}
-          {%- if link_title_downcase == 'category' and sub_link_handle == 'online-fishing-tournament-measure' -%}
-            {%- assign standalone_category = true -%}
+          {%- if link_title_downcase == 'category' -%}
+            {%- if sub_link_handle == 'online-fishing-tournament-measure' or sub_link_handle == 'limited-lure' -%}
+              {%- assign standalone_category = true -%}
+            {%- endif -%}
           {%- endif -%}
 
           {%- comment -%} 独立カテゴリー以外で表示する子がないリンクは左端にまとめる。 {%- endcomment -%}
@@ -139,6 +143,14 @@
             {%- endif -%}
           </li>
         {%- endfor -%}
+        {%- assign limited_collection = collections['limited-lure'] -%}
+        {%- if link_title_downcase == 'category' and limited_link_present == false and customer and customer.tags contains 'owner_sephia_limited' and limited_collection.all_products_count > 0 -%}
+          {%- if mega_menu_block != '' -%}
+            <div class="mega-menu__column c_mega-menu__column--standalone"><a href="{{ limited_collection.url }}" class="mega-menu__title heading heading--small">{{ limited_collection.title | escape }}</a></div>
+          {%- else -%}
+            <li class="nav-dropdown__item"><a class="nav-dropdown__link link--faded" href="{{ limited_collection.url }}">{{ limited_collection.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endif -%}
       {%- endcapture -%}
 
       {%- assign has_dropdown = false -%}

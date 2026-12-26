@@ -296,6 +296,15 @@
             "link": ""
           }
         },
+        "category-limited-lure": {
+          "type": "category",
+          "settings": {
+            "collection": "limited-lure",
+            "image": "",
+            "title": "限定ルアー",
+            "link": ""
+          }
+        },
         "category-4": {
           "type": "category",
           "disabled": true,
@@ -331,6 +340,7 @@
         "category-1",
         "category-2",
         "category-3",
+        "category-limited-lure",
         "category-4",
         "category-5",
         "category-6"

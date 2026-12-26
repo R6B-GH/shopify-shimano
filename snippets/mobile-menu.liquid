@@ -86,9 +86,11 @@
           {%- endcapture -%}
         {%- endif -%}
 
+        {%- assign limited_link_present = false -%}
         {%- assign first_submenu = true -%}
         {%- capture submenu_items -%}
           {%- for sub_link in link.links -%}
+            {%- if sub_link.url contains '/collections/limited-lure' -%}{%- assign limited_link_present = true -%}{%- endif -%}
             {%- capture child_links -%}
               {%- for sub_sub_link in sub_link.links -%}
                 {%- capture child_hidden -%}{%- render 'c_link-hidden', link: sub_sub_link -%}{%- endcapture -%}
@@ -134,6 +136,10 @@
               {%- endif -%}
             </li>
           {%- endfor -%}
+          {%- assign limited_collection = collections['limited-lure'] -%}
+          {%- if link_title_downcase == 'category' and limited_link_present == false and customer and customer.tags contains 'owner_sephia_limited' and limited_collection.all_products_count > 0 -%}
+            <li class="mobile-nav__item" data-level="2"><a href="{{ limited_collection.url }}" class="mobile-nav__link">{{ limited_collection.title | escape }}</a></li>
+          {%- endif -%}
         {%- endcapture -%}
 
         <li class="mobile-nav__item" data-level="1">
