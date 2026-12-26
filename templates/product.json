@@ -54,12 +54,23 @@
             "show_shop_reviews": false,
             "empty_state": "empty_widget"
           }
+        },
+        "gift_options_product_widget": {
+          "type": "shopify://apps/gift-options/blocks/widget-app-block/ba590770-f4d9-482b-99e1-ba3dfe8ede5a",
+          "settings": {
+            "label": "ギフトラッピング",
+            "product": "",
+            "override_settings": false,
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
         }
       },
       "block_order": [
         "judge_me_reviews_preview_badge_XQxLGw",
         "variant_picker",
         "quantity_selector",
+        "gift_options_product_widget",
         "buy_buttons",
         "catalog_details",
         "judge_me_reviews_review_widget_Dw8iLy"

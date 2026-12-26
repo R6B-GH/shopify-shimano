@@ -1,0 +1,18 @@
+{%- doc -%}
+  Renders quantities of the product and wrapping that form a gift bundle.
+  @param {line_item} line_item - The cart line containing the bundled components
+{%- enddoc -%}
+{%- assign gift_component = nil -%}
+{%- for component in line_item.item_components -%}
+  {%- if component.product.handle == 'gift-wrapping' -%}
+    {%- assign gift_component = component -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if gift_component != nil -%}
+  <ul class="product-item-meta__property list--unstyled text--subdued text--xsmall" role="list" aria-label="ラッピング付きのセット内容">
+    {%- for component in line_item.item_components -%}
+      <li>{{ component.title | escape }} × {{ component.quantity }}</li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

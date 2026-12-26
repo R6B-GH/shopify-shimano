@@ -19,7 +19,13 @@
         {%- endif -%}
 
       {%- when '@app' -%}
-        {%- render block -%}
+        {%- if block.id contains 'gift_options_product_' -%}
+          {%- unless product.handle == 'gift-wrapping' or product.metafields.custom.gift_wrap_unavailable.value == true or product.gift_card? -%}
+            {%- if product.available -%}{%- render block -%}{%- endif -%}
+          {%- endunless -%}
+        {%- else -%}
+          {%- render block -%}
+        {%- endif -%}
 
       {%- comment -%}
       ----------------------------------------------------------------------------------------------------------------

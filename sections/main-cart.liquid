@@ -169,6 +169,8 @@
                             <a href="{{ line_item.url }}" class="product-item-meta__title text--small hidden-tablet-and-up">{{ line_item.product.title }}</a>
                             <a href="{{ line_item.url }}" class="product-item-meta__title hidden-phone">{{ line_item.product.title }}</a>
 
+                            {%- capture gift_cart_components -%}{%- render 'c_gift-cart-components', line_item: line_item -%}{%- endcapture -%}
+                            {%- assign gift_cart_components = gift_cart_components | strip -%}
                             {%- capture line_item_properties -%}
                               {%- unless line_item.product.has_only_default_variant -%}
                                 <span class="product-item-meta__property text--subdued text--xsmall">{{ line_item.variant.title }}</span>
@@ -178,6 +180,7 @@
                                 <span class="product-item-meta__property text--subdued text--xsmall">{{ line_item.selling_plan_allocation.selling_plan.name }}</span>
                               {%- endif -%}
 
+                              {{- gift_cart_components -}}
                               {%- unless line_item.properties == blank -%}
                                 <ul class="product-item-meta__property list--unstyled text--subdued text--xsmall" role="list">
                                   {%- for property in line_item.properties -%}
@@ -237,7 +240,9 @@
                           %}
 
                           {%- capture quantity_selector_inner -%}
-                            {%- if settings.use_gift_options_plus and line_item.product.handle == 'gift-wrapping' -%}
+                            {%- if gift_cart_components != blank -%}
+                              <span class="text--xsmall">ラッピング付きセット</span>
+                            {%- elsif settings.use_gift_options_plus and line_item.product.handle == 'gift-wrapping' -%}
                               <span>{{ line_item.quantity }}</span>
                             {%- else -%}
                             <div class="quantity-selector quantity-selector--small">
